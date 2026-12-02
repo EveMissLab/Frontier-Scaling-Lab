@@ -1,0 +1,668 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:evemisslab:dcq-oriit:observation:0.2",
+  "title": "DCQ-ORIIT v0.2 bounded observation snapshot",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "study": {
+      "type": "object",
+      "properties": {
+        "study_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+        },
+        "dataset_kind": {
+          "enum": [
+            "synthetic",
+            "recorded"
+          ]
+        },
+        "preregistration_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "registered_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "window_start": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "window_end": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "study_id",
+        "dataset_kind",
+        "preregistration_ref",
+        "source_revision",
+        "registered_at",
+        "window_start",
+        "window_end"
+      ],
+      "additionalProperties": false
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "track": {
+            "enum": [
+              "claim_registry",
+              "product_comparison",
+              "research_lineage",
+              "evaluator_quality"
+            ]
+          },
+          "subject_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "boundary_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "subject_scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true
+          },
+          "target_objects": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "O01",
+                "O02",
+                "O03",
+                "O04",
+                "O05",
+                "O06"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 6,
+            "uniqueItems": true
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "task_contract_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "budget_contract_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "visibility": {
+            "enum": [
+              "black_box",
+              "internal_documented",
+              "unknown"
+            ]
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            },
+            "minItems": 1,
+            "maxItems": 2000,
+            "uniqueItems": true
+          },
+          "arms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "arm_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "configuration_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "evaluator_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "actual_cost": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "arm_id",
+                "configuration_ref",
+                "evaluator_ref",
+                "actual_cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 8,
+            "uniqueItems": false
+          },
+          "cost_unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "budget_cap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "comparisons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "comparison_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "purpose": {
+                  "enum": [
+                    "task",
+                    "research_effect",
+                    "method_effect"
+                  ]
+                },
+                "reference_arm": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "candidate_arm": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "min_delta_bps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "contamination": {
+                  "enum": [
+                    "clean",
+                    "contaminated",
+                    "unknown"
+                  ]
+                },
+                "comparability": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "unknown"
+                  ]
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "comparison_id",
+                "purpose",
+                "reference_arm",
+                "candidate_arm",
+                "min_delta_bps",
+                "contamination",
+                "comparability",
+                "evidence_refs"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "frame_id",
+          "track",
+          "subject_ref",
+          "boundary_ref",
+          "subject_scope",
+          "target_objects",
+          "scope",
+          "task_contract_ref",
+          "budget_contract_ref",
+          "visibility",
+          "cases",
+          "arms",
+          "cost_unit",
+          "budget_cap",
+          "comparisons"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "frame_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "evidence_class": {
+            "enum": [
+              "unobserved",
+              "provider_claim",
+              "provider_demo",
+              "user_experience",
+              "synthetic_fixture",
+              "recorded_observational",
+              "repeatable_test",
+              "independent_replication"
+            ]
+          },
+          "occurred_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "available_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trial_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artifact_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "evidence_id",
+          "frame_id",
+          "evidence_class",
+          "occurred_at",
+          "available_at",
+          "recorded_at",
+          "source_ref",
+          "trial_ref",
+          "artifact_sha256",
+          "review_ref",
+          "depends_on",
+          "supports"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 5000,
+      "uniqueItems": false
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "arm_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "outcome": {
+            "enum": [
+              "qualified",
+              "unqualified",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "frame_id",
+          "arm_id",
+          "case_id",
+          "observed_at",
+          "outcome",
+          "evidence_refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 16000,
+      "uniqueItems": false
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "frame_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "depth": {
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "object_ids": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "O01",
+                "O02",
+                "O03",
+                "O04",
+                "O05",
+                "O06"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 6,
+            "uniqueItems": true
+          },
+          "subject_scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true
+          },
+          "research_comparison_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "method_comparison_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gate_records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "gate_id": {
+                  "enum": [
+                    "scope",
+                    "rights",
+                    "provenance",
+                    "evaluator_validity",
+                    "authorized_operation",
+                    "operation_receipt",
+                    "ai_research_contribution",
+                    "controlled_research",
+                    "result_receipt",
+                    "followup_research",
+                    "initial_research",
+                    "verified_successor_gain",
+                    "continuity",
+                    "successor_contribution",
+                    "matched_comparison",
+                    "positive_research_effect",
+                    "independent_review",
+                    "meta_object",
+                    "method_revision",
+                    "positive_method_effect",
+                    "cross_cycle_reliability",
+                    "evaluator_bridge"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "unknown"
+                  ]
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100,
+                  "uniqueItems": true
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "gate_id",
+                "status",
+                "evidence_refs",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 30,
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "claim_id",
+          "frame_id",
+          "depth",
+          "object_ids",
+          "subject_scope",
+          "research_comparison_id",
+          "method_comparison_id",
+          "gate_records"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "study",
+    "frames",
+    "evidence",
+    "observations",
+    "claims"
+  ],
+  "additionalProperties": false
+}

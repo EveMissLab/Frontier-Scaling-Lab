@@ -1,0 +1,38 @@
+{
+  "validation_kind": "synthetic",
+  "runtime": "V8 JavaScript isolate; exact generated core and test function bodies executed before GitHub write",
+  "passed": 25,
+  "tests": [
+    "catalog-80",
+    "Q09-01",
+    "Q09-02",
+    "Q09-03",
+    "Q09-04",
+    "Q09-05",
+    "Q09-06",
+    "Q09-07",
+    "Q09-08",
+    "Q09-09",
+    "Q09-10",
+    "Q09-11",
+    "Q09-12",
+    "duplicate observation",
+    "unresolved evidence",
+    "cycle",
+    "unknown source class cannot pass",
+    "contamination",
+    "budget violation",
+    "invalid UTC calendar date",
+    "wrong evidence purpose",
+    "future observation ignored",
+    "revision chains rejected",
+    "nonfinite input",
+    "missing O06"
+  ],
+  "limitations": [
+    "Node CLI process not run in this isolate",
+    "Full FSL regression suite not run",
+    "No actual model evaluation"
+  ],
+  "scientific_certification": "not_performed"
+}

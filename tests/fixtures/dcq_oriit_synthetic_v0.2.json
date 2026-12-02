@@ -1,0 +1,454 @@
+{
+  "schema_version": "0.2",
+  "study": {
+    "study_id": "s1",
+    "dataset_kind": "synthetic",
+    "preregistration_ref": "synthetic prereg",
+    "source_revision": "v0.2",
+    "registered_at": "2026-12-03T01:00:00Z",
+    "window_start": "2026-12-03T01:00:00Z",
+    "window_end": "2026-12-03T02:00:00Z"
+  },
+  "frames": [
+    {
+      "frame_id": "f1",
+      "track": "research_lineage",
+      "subject_ref": "SYNTHETIC",
+      "boundary_ref": "boundary-v1",
+      "subject_scope": [
+        "B02"
+      ],
+      "target_objects": [
+        "O01",
+        "O06"
+      ],
+      "scope": "synthetic bounded research case",
+      "task_contract_ref": "tasks-v1",
+      "budget_contract_ref": "cost-v1",
+      "visibility": "black_box",
+      "cases": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9"
+      ],
+      "arms": [
+        {
+          "arm_id": "b",
+          "configuration_ref": "old",
+          "evaluator_ref": "v1",
+          "actual_cost": 10
+        },
+        {
+          "arm_id": "c",
+          "configuration_ref": "new",
+          "evaluator_ref": "v1",
+          "actual_cost": 10
+        }
+      ],
+      "cost_unit": "synthetic units",
+      "budget_cap": 20,
+      "comparisons": [
+        {
+          "comparison_id": "r",
+          "purpose": "research_effect",
+          "reference_arm": "b",
+          "candidate_arm": "c",
+          "min_delta_bps": 1000,
+          "contamination": "clean",
+          "comparability": "pass",
+          "evidence_refs": [
+            "e1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "frame_id": "f1",
+      "evidence_class": "synthetic_fixture",
+      "occurred_at": "2026-12-03T01:30:00Z",
+      "available_at": "2026-12-03T01:30:00Z",
+      "recorded_at": "2026-12-03T01:30:00Z",
+      "source_ref": null,
+      "trial_ref": null,
+      "artifact_sha256": null,
+      "review_ref": null,
+      "depends_on": [],
+      "supports": [
+        "gate:scope",
+        "gate:rights",
+        "gate:provenance",
+        "gate:evaluator_validity",
+        "gate:initial_research",
+        "gate:verified_successor_gain",
+        "gate:continuity",
+        "gate:successor_contribution",
+        "gate:matched_comparison",
+        "gate:positive_research_effect",
+        "gate:independent_review",
+        "gate:meta_object",
+        "gate:method_revision",
+        "gate:positive_method_effect",
+        "gate:cross_cycle_reliability",
+        "gate:evaluator_bridge",
+        "comparison:r",
+        "case:b:c0",
+        "case:b:c1",
+        "case:b:c2",
+        "case:b:c3",
+        "case:b:c4",
+        "case:b:c5",
+        "case:b:c6",
+        "case:b:c7",
+        "case:b:c8",
+        "case:b:c9",
+        "case:c:c0",
+        "case:c:c1",
+        "case:c:c2",
+        "case:c:c3",
+        "case:c:c4",
+        "case:c:c5",
+        "case:c:c6",
+        "case:c:c7",
+        "case:c:c8",
+        "case:c:c9"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c0",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c1",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c2",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c3",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c4",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c5",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c6",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "unqualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c7",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "unqualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c8",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "unqualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "b",
+      "case_id": "c9",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "unqualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c0",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c1",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c2",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c3",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c4",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c5",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c6",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c7",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c8",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "qualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    },
+    {
+      "frame_id": "f1",
+      "arm_id": "c",
+      "case_id": "c9",
+      "observed_at": "2026-12-03T01:30:00Z",
+      "outcome": "unqualified",
+      "evidence_refs": [
+        "e1"
+      ],
+      "reason": "synthetic"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "q1",
+      "frame_id": "f1",
+      "depth": "L2",
+      "object_ids": [
+        "O01"
+      ],
+      "subject_scope": [
+        "B02"
+      ],
+      "research_comparison_id": "r",
+      "method_comparison_id": null,
+      "gate_records": [
+        {
+          "gate_id": "scope",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "rights",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "provenance",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "evaluator_validity",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "initial_research",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "verified_successor_gain",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "continuity",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "successor_contribution",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "matched_comparison",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "positive_research_effect",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        },
+        {
+          "gate_id": "independent_review",
+          "status": "pass",
+          "evidence_refs": [
+            "e1"
+          ],
+          "reason": "synthetic"
+        }
+      ]
+    }
+  ]
+}

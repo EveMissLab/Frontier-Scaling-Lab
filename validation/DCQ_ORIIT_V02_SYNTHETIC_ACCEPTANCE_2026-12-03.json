@@ -1,7 +1,7 @@
 {
   "validation_kind": "synthetic",
-  "runtime": "V8 JavaScript isolate; exact generated core and test function bodies executed before GitHub write",
-  "passed": 25,
+  "runtime": "V8 JavaScript isolate; generated repository core and test function bodies executed together after final hardening",
+  "passed": 29,
   "tests": [
     "catalog-80",
     "Q09-01",
@@ -27,12 +27,17 @@
     "future observation ignored",
     "revision chains rejected",
     "nonfinite input",
-    "missing O06"
+    "missing O06",
+    "cutoff does not leak later comparison failure",
+    "claim-specific receipt",
+    "L3 complete synthetic distinct contrast",
+    "L3 duplicate contrast rejected"
   ],
   "limitations": [
     "Node CLI process not run in this isolate",
     "Full FSL regression suite not run",
-    "No actual model evaluation"
+    "No actual model evaluation",
+    "Schema supported subset checked by runtime; no external JSON Schema validator invoked"
   ],
   "scientific_certification": "not_performed"
 }

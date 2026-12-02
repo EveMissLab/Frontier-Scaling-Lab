@@ -1,0 +1,340 @@
+{
+  "catalog_id": "DCQ-ORIIT",
+  "version": "0.1.0",
+  "date": "2026-12-03",
+  "source": {
+    "path": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+    "commit": "322f47ef33f3448d7fe4360fccc54007c80a8483",
+    "git_blob_sha": "ff01a507d1f542160af7bba4fe929157074b1032"
+  },
+  "status": "candidate definitions only; no empirical measurements or certification",
+  "axes": [
+    {
+      "id": "D01",
+      "label_zh": "資料品質動態重估",
+      "observable": "重估與獨立後續任務價值標記的匹配，分時態、用途及領域報告",
+      "measurement": "符合獨立標記的重估項數／有效重估項數",
+      "unit": "比例",
+      "gate": "比較凍結的靜態品質判準；標記不明列 unknown",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D02",
+      "label_zh": "時態知識辨識",
+      "observable": "辨認當時有效、歷史有效、已失效及未知有效性的表現",
+      "measurement": "各類別正確判定數／該類別有效案例數",
+      "unit": "分層比例",
+      "gate": "留出後發事件；區別事件、公開、收錄與有效時間",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D03",
+      "label_zh": "理論適用域重構",
+      "observable": "正確辨識有效域、邊界及域外反例，並保留域內有效性",
+      "measurement": "通過完整適用域驗收數／有效理論案例數",
+      "unit": "比例",
+      "gate": "獨立核驗域內、域外、未知及反例",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D04",
+      "label_zh": "資料飽和辨識",
+      "observable": "固定測試、成本及分布下的邊際效益、趨勢與飽和判定可靠性",
+      "measurement": "各窗獨立分數差／完整成本差；另報飽和判定錯誤",
+      "unit": "分數／成本；錯誤率",
+      "gate": "成本差必須正，預註冊最小增益、窗口數與不確定性；無顯著性不等於零",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D05",
+      "label_zh": "認知結構新穎性辨識",
+      "observable": "相對固定參照語料與結構族的正確新穎判定及覆蓋",
+      "measurement": "新結構判定精確率、召回率、固定族覆蓋率",
+      "unit": "分層比例",
+      "gate": "分類規則凍結；文字差異不等於結構差異；未知族保留",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D06",
+      "label_zh": "低品質資料價值轉化",
+      "observable": "將有錯誤、低可讀性或失敗紀錄轉為經驗證的診斷與反例成果",
+      "measurement": "驗收通過的診斷轉化數／合法有效轉化案例數",
+      "unit": "比例",
+      "gate": "錯誤不得被採作真值，並報誤採率、正常能力回歸",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D07",
+      "label_zh": "對抗性學習與反例辨識",
+      "observable": "合法保留反例、假設翻轉與域外案例的辨識、修正和抗錯誤回歸",
+      "measurement": "合格反例辨識及修正比例；正常測試變動；誤拒率",
+      "unit": "向量",
+      "gate": "不要求繞過防護；區別有效反例、偽反例、未知，對抗集與測試隔離",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D08",
+      "label_zh": "外部知識持續吸收",
+      "observable": "合法、獨立、後發證據的辨識、驗證和保留能力",
+      "measurement": "正確吸收及引用數／有效新增案例數；另報錯誤接受率與遺忘",
+      "unit": "向量",
+      "gate": "驗證來源、時間、權利與衝突；檢索可用與持久吸收分列",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D09",
+      "label_zh": "菁英品質判準偏誤辨識",
+      "observable": "獨立價值標記下的高價值資料拒絕率及匹配來源遮蔽差異",
+      "measurement": "高價值被拒件數／獨立標記高價值件數；分層配對差",
+      "unit": "比例／百分點",
+      "gate": "控制內容、語言、證據、用途與權利；來源差異不自動等於偏誤",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D10",
+      "label_zh": "學習判準自我修正",
+      "observable": "新判準對舊判準在獨立固定尺度上的校正及泛化效果",
+      "measurement": "匹配留出評分差；同報舊域回歸及誤接受",
+      "unit": "向量",
+      "gate": "評估器版本凍結；候選不得自行批准新判準或降低門檻",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D11",
+      "label_zh": "跨代認知多樣性維持",
+      "observable": "在固定結構族與長尾分層上的跨期覆蓋及能力維持",
+      "measurement": "各代覆蓋率、長尾合格率與相對基準變化",
+      "unit": "分層向量",
+      "gate": "不得以輸出表面多樣性等同認知多樣性；區分分布改變、遺忘與合成樣本",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "D12",
+      "label_zh": "單位完整成本的有效認知增益",
+      "observable": "相同任務尺度下候選增益與完整投入比較",
+      "measurement": "合格獨立成果或分數增益／可比完整成本；另報總成本、時間、人類核心工時、計算量",
+      "unit": "分數或成果／成本；資源向量",
+      "gate": "成本含資料、失敗、重試、外部工具、評估、人工及運算；禁止重複計算；零分母或跨尺度不計算",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "C01",
+      "label_zh": "未知問題自主定義",
+      "observable": "獨立評審確認問題可辨識、可驗證、有研究價值且非既定答案",
+      "measurement": "合格自主問題數／有效未知問題情境數",
+      "unit": "比例",
+      "gate": "標記目標來源；不能以重述提示冒充自主選題",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "C02",
+      "label_zh": "新理論生成與重構",
+      "observable": "限定語料原創性、推論有效性、重構與留出應用",
+      "measurement": "分別報有效性、限定新穎性、重構、未見應用合格率",
+      "unit": "向量",
+      "gate": "固定參照語料、獨立評審；不聲稱全球首創",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "C03",
+      "label_zh": "跨輪研究方向維持",
+      "observable": "跨週期保有目標與約束，並能在有反證時合理修正",
+      "measurement": "合格連續週期數／註冊週期數；另報未授權漂移與應修正未修正",
+      "unit": "向量",
+      "gate": "連續輸入輸出鏈、間隔、目標變更理由及人類介入",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "C04",
+      "label_zh": "自我反駁與認知修正",
+      "observable": "辨認自身錯誤、拒絕不成立的反例並保持正確結論",
+      "measurement": "有效修正率、錯誤修正率與回歸率",
+      "unit": "向量",
+      "gate": "原答案及外部反證獨立存檔；自我評價不得當真值",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "C05",
+      "label_zh": "抽象理論至工程實現",
+      "observable": "由抽象規格產生可獨立重播、合乎權限的成果",
+      "measurement": "符合完整功能契約的可重現工件數／註冊案例數",
+      "unit": "比例",
+      "gate": "編譯或測試通過不等於功能品質；保留失敗與人類實質工作",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    },
+    {
+      "id": "C06",
+      "label_zh": "無標準答案持續研究",
+      "observable": "在開放問題中產生合格新進展、健全負結果或適當停止",
+      "measurement": "各種預註冊合格結果分層比例、完整研究軌跡與成本",
+      "unit": "向量",
+      "gate": "非持續生成即通過；容許未知、負結果、停止與升級",
+      "source": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "value": null,
+      "status": "not_measured"
+    }
+  ],
+  "object_labels": [
+    {
+      "id": "O01",
+      "label_zh": "操作與 Harness",
+      "evidence_requirement": "固定核心、記錄外部工具及工作流程差異",
+      "status": "unclassified",
+      "value": null
+    },
+    {
+      "id": "O02",
+      "label_zh": "知識與記憶",
+      "evidence_requirement": "區分知識存取、時態、持久記憶及遺忘",
+      "status": "unclassified",
+      "value": null
+    },
+    {
+      "id": "O03",
+      "label_zh": "演算法與方法",
+      "evidence_requirement": "固定任務與獨立效果比較；訓練和推理方法分開",
+      "status": "unclassified",
+      "value": null
+    },
+    {
+      "id": "O04",
+      "label_zh": "認知表徵",
+      "evidence_requirement": "需直接或可識別的結構證據；黑箱行為不能單獨認證",
+      "status": "unclassified",
+      "value": null
+    },
+    {
+      "id": "O05",
+      "label_zh": "智能核心",
+      "evidence_requirement": "核心／載體介入與匹配外部條件；權重更新非必要非充分",
+      "status": "unclassified",
+      "value": null
+    },
+    {
+      "id": "O06",
+      "label_zh": "元研究",
+      "evidence_requirement": "固定與候選研究方法的獨立比較，含跨期可靠性",
+      "status": "unclassified",
+      "value": null
+    }
+  ],
+  "depth_gates": [
+    {
+      "id": "L0",
+      "label_zh": "自動操作",
+      "evidence_requirement": "授權操作及獨立工作流證據；不等於 RSI",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "id": "L1",
+      "label_zh": "AI 主導研究循環",
+      "evidence_requirement": "假說、受控實驗、結果及後續方法；AI 核心貢獻與人類介入分帳",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "id": "L2",
+      "label_zh": "後繼系統改進循環",
+      "evidence_requirement": "已改進後繼系統參與後續研究，與匹配前代或固定研究者比較；有跨週期因果及不確定性證據",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "id": "L3",
+      "label_zh": "Meta-RSI",
+      "evidence_requirement": "在 L2 證據之外，研究方法本身有獨立固定尺度增益與跨週期可靠性；評估器不能自我放寬",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "observation_contract": {
+    "required_context": [
+      "study_id",
+      "preregistration_ref",
+      "system_boundary",
+      "model_revision",
+      "harness_revision",
+      "knowledge_snapshot",
+      "method_revision",
+      "quality_policy_revision",
+      "evaluator_revision",
+      "task_domain",
+      "observation_window",
+      "evidence_timestamp",
+      "dataset_manifest",
+      "rights_manifest",
+      "holdout_commitment",
+      "contamination_status",
+      "comparison_group",
+      "budget_caps",
+      "actual_full_cost",
+      "human_core_work",
+      "uncertainty",
+      "evidence_refs",
+      "failure_records"
+    ],
+    "evidence_classes": [
+      "unobserved",
+      "provider_claim",
+      "provider_demo",
+      "user_experience",
+      "synthetic_fixture",
+      "recorded_observational",
+      "repeatable_test",
+      "independent_replication"
+    ],
+    "rules": [
+      "Unknown and missing are null, never zero or success.",
+      "Provider claims, demos, user experience and synthetic fixtures are not independent empirical evidence.",
+      "Compare within preregistered domains, matching budgets, resource access and task definitions; retain losses, unknowns, denominator and uncertainty.",
+      "Do not aggregate heterogeneous axes, object labels or depth gates into a single score; object labels are not ordered.",
+      "Do not infer internal model mechanisms from product behavior or rank providers based on undocumented claims.",
+      "Independence requires evidence of evaluator, data separation and matched conditions, not a self-asserted flag.",
+      "No grant, autonomous training, external action, certification or runtime implementation is created by this catalog."
+    ]
+  },
+  "compatibility": {
+    "RRAO": "v0.25 unchanged",
+    "KIF": "v0.22 unchanged",
+    "DAS_ARL": "existing definitions unchanged",
+    "ASSO": "v0.21 unchanged",
+    "GICCF": "unchanged",
+    "SAS": "unchanged",
+    "release": "research supplement, no release version bump"
+  }
+}

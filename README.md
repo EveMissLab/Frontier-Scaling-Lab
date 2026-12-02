@@ -7,7 +7,7 @@
 
 ## DCQ-ORIIT research supplement — Dynamic Cognitive Quality and Open Recursive Intelligence Improvement (2026-12-03)
 
-[**Canonical theory v0.1 (zh-Hant)**](docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md) · [**Candidate indicator catalog v0.1**](data/dcq_oriit_indicator_catalog_v0.1.json)
+[**Canonical theory v0.1 (zh-Hant)**](docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md) · [**Candidate indicator catalog v0.1**](data/dcq_oriit_indicator_catalog_v0.1.json) · [**02 — Recursive depth × improvement object taxonomy (zh-Hant)**](docs/dcq_oriit/DCQ_ORIIT_02_Recursive_Depth_and_Improvement_Object_Taxonomy_v0.1_2026-12-03.md)
 
 Company-neutral RSI/RAI research supplement: preserves L0–L3, distinguishes six improvement objects and six research abilities, and proposes twelve dynamic cognitive-quality axes covering temporal validity, saturation, structural redundancy, counterexamples, external evidence and reflexive quality criteria. HQDSP and EDHP are falsifiable hypotheses, not established universal laws. All 18 metric definitions are unmeasured; six object labels are unclassified and four depth gates unassessed. No empirical RSI certification, provider ranking, autonomous training, runtime implementation or release-version change. Existing observatories and indicator definitions remain unchanged.
 

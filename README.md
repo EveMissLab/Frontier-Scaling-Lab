@@ -5,6 +5,14 @@
 
 [License: Apache-2.0](LICENSE) · [Adaptive research / 自適應研究](docs/ADAPTIVE_RESEARCH_v0.2.md) · [Database protocol / 資料庫設計](docs/DATABASE.md)
 
+## DCQ-ORIIT research supplement — Dynamic Cognitive Quality and Open Recursive Intelligence Improvement (2026-12-03)
+
+[**Canonical theory v0.1 (zh-Hant)**](docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md) · [**Candidate indicator catalog v0.1**](data/dcq_oriit_indicator_catalog_v0.1.json)
+
+Company-neutral RSI/RAI research supplement: preserves L0–L3, distinguishes six improvement objects and six research abilities, and proposes twelve dynamic cognitive-quality axes covering temporal validity, saturation, structural redundancy, counterexamples, external evidence and reflexive quality criteria. HQDSP and EDHP are falsifiable hypotheses, not established universal laws. All 18 metric definitions are unmeasured; six object labels are unclassified and four depth gates unassessed. No empirical RSI certification, provider ranking, autonomous training, runtime implementation or release-version change. Existing observatories and indicator definitions remain unchanged.
+
+---
+
 ## ASTT supplement EX02 — AI supplier paradox, authorship and political rights
 
 [**Open-question canonical manuscript (zh-Hant)**](docs/astt/ASTT_EX02_AI_Supplier_Paradox_Rights_and_Institutional_Games_v0.1_2026-11-25.md) · [**Immutable supplemental manifest**](docs/astt/source_manifest_EX02.json)

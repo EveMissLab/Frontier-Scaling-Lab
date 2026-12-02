@@ -11,12 +11,12 @@ const LIMITS = ["Read-only structural and recorded-assertion audit; no external 
 function requiredGates(level){return [...COMMON,...(level==="L3"?DEPTH.L2:[]),...DEPTH[level]]}
 
 function catalogCheck(c){
- if(c.schema_version!=="0.2"||!Array.isArray(c.entries)||c.entries.length!==80)throw Error("catalog size/version");
+ if(c.schema_version!=="0.2"||!Array.isArray(c.entries)||c.entries.length!==80||Object.keys(c.dimensions).length!==11||Object.entries(counts).some(([k,v])=>c.dimensions[k]!==v)||!Array.isArray(c.source_manifest)||c.source_manifest.length!==10||new Set(c.source_manifest.map(s=>s.path)).size!==10)throw Error("catalog size/version/manifest");
  const expected=Object.entries(counts).flatMap(([d,n])=>Array.from({length:n},(_,i)=>d+(d==="L"?String(i):String(i+1).padStart(2,"0"))));
  const got=new Set(c.entries.map(x=>x.id));
  if(got.size!==80||expected.some(id=>!got.has(id)))throw Error("catalog IDs");
  const totals={classification:0,condition:0,measurement:0,gate:0};
- for(const x of c.entries){if(x.dimension!==x.id[0]||x.role!==roles[x.dimension]||x.value!==null||!x.label_zh||!x.applicability||!c.source_manifest.some(s=>s.path===x.source_path&&s.git_blob_sha===x.source_blob_sha))throw Error("catalog entry "+x.id);totals[x.role]++}
+ for(const x of c.entries){if(x.dimension!==x.id[0]||x.role!==roles[x.dimension]||x.value!==null||x.status!==({classification:"unclassified",condition:"not_assessed",measurement:"not_measured",gate:"not_assessed"}[x.role])||!x.label_zh||!x.applicability||!c.source_manifest.some(s=>s.path===x.source_path&&s.git_blob_sha===x.source_blob_sha))throw Error("catalog entry "+x.id);totals[x.role]++}
  for(const k of Object.keys(totals))if(totals[k]!==c.role_counts[k])throw Error("role count");
  return totals
 }
@@ -91,8 +91,10 @@ function audit(doc,sch,asOf,mode="strict_known_at_time"){
     const lower=a.qualified-b.qualified-b.unknown,upper=a.qualified+a.unknown-b.qualified;
     let eligibility="pass";const reasons=[];
     if(bc.evaluator_ref!==ac.evaluator_ref){eligibility="unknown";reasons.push("cross-version scale bridge unsupported")}
-    if(c.contamination==="contaminated"||c.comparability==="fail"||[bc,ac].some(x=>x.actual_cost!==null&&x.actual_cost>f.budget_cap)){eligibility="fail";reasons.push("recorded contamination, incompatibility or budget violation")}
-    else if(c.contamination!=="clean"||c.comparability!=="pass"||[bc,ac].some(x=>x.actual_cost===null)||!rr.some(e=>usable(e,"comparison:"+c.comparison_id,true))){if(eligibility!=="fail")eligibility="unknown";reasons.push("comparison evidence, cost or conditions incomplete")}
+    const comparisonVisible=rr.some(e=>usable(e,"comparison:"+c.comparison_id,true));
+    if(!comparisonVisible){eligibility="unknown";reasons.push("comparison receipt unavailable at cutoff or ineligible")}
+    else if(c.contamination==="contaminated"||c.comparability==="fail"||[bc,ac].some(x=>x.actual_cost!==null&&x.actual_cost>f.budget_cap)){eligibility="fail";reasons.push("recorded contamination, incompatibility or budget violation")}
+    else if(c.contamination!=="clean"||c.comparability!=="pass"||[bc,ac].some(x=>x.actual_cost===null)){eligibility="unknown";reasons.push("comparison cost or conditions incomplete")}
     const computed=eligibility==="pass"?{lower:[lower,N],upper:[upper,N]}:null;
     const numerical=eligibility!=="pass"?"unknown":lower*10000>=c.min_delta_bps*N?"pass":upper*10000<c.min_delta_bps*N?"fail":"unknown";
     const out={comparison_id:c.comparison_id,purpose:c.purpose,eligibility,reasons,delta_bounds:computed,numerical_condition:numerical,min_delta_bps:c.min_delta_bps};
@@ -108,12 +110,13 @@ function audit(doc,sch,asOf,mode="strict_known_at_time"){
    const high=c.depth==="L2"||c.depth==="L3";
    function comparison(ref,purpose){if(ref===null)return null;const x=compMap.get(c.frame_id+":"+ref);if(!x||x.purpose!==purpose)throw Error("comparison reference/purpose conflict");return x}
    const rc=comparison(c.research_comparison_id,"research_effect"),mc=comparison(c.method_comparison_id,"method_effect");
+   if(rc&&mc){const a=f.comparisons.find(x=>x.comparison_id===c.research_comparison_id),b=f.comparisons.find(x=>x.comparison_id===c.method_comparison_id);if(sameSet([a.reference_arm,a.candidate_arm],[b.reference_arm,b.candidate_arm]))throw Error("research and method effects require distinct declared contrasts")}
    const statuses=req.map(g=>{
     const row=gr.get(g);let status="unknown";let reasons=[];
-    if(row&&row.status!=="unknown"){const ev=refs(row.evidence_refs,c.frame_id);if(ev.some(e=>usable(e,"gate:"+g,high||["evaluator_validity","independent_review"].includes(g))))status=row.status;else reasons.push("missing qualifying visible evidence")}
+    if(row&&row.status!=="unknown"){const ev=refs(row.evidence_refs,c.frame_id);if(ev.some(e=>usable(e,"claim:"+c.claim_id+":gate:"+g,high||["evaluator_validity","independent_review"].includes(g))))status=row.status;else reasons.push("missing qualifying visible evidence")}
     if(high&&f.track!=="research_lineage"&&g==="scope"){status="unknown";reasons.push("not research lineage track")}
     if(high&&c.subject_scope.every(x=>x==="B05")&&g==="continuity"){status="unknown";reasons.push("external-only scope")}
-    if(c.object_ids.some(x=>x==="O04"||x==="O05")&&g==="scope"&&(f.visibility!=="internal_documented"||!row||!refs(row.evidence_refs,c.frame_id).some(e=>usable(e,"internal_attribution",true)))){status=status==="fail"?"fail":"unknown";reasons.push("internal attribution not identified")}
+    if(c.object_ids.some(x=>x==="O04"||x==="O05")&&g==="scope"&&(f.visibility!=="internal_documented"||!row||!refs(row.evidence_refs,c.frame_id).some(e=>usable(e,"claim:"+c.claim_id+":internal_attribution",true)))){status=status==="fail"?"fail":"unknown";reasons.push("internal attribution not identified")}
     if(g==="meta_object"&&!c.object_ids.includes("O06")){status="fail";reasons.push("O06 absent")}
     if(["matched_comparison","positive_research_effect","positive_method_effect","evaluator_bridge"].includes(g)){
      const x=g==="positive_method_effect"||g==="evaluator_bridge"?mc:rc;

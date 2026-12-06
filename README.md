@@ -16,6 +16,9 @@ Company-neutral RSI/RAI research supplement: preserves L0–L3, distinguishes si
 
 **DCQ-ORIIT EX02 — Reflexive over-understanding and RSI structural stagnation.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX02_Reflexive_Overunderstanding_and_Structural_Stagnation_v0.1_2026-12-07.md). Company-neutral theoretical supplement: distinguishes answer correctness from theory equivalence and structural efficiency; six conditional propositions, one falsifiable conjecture, eight unmeasured observation groups, and embedded synthetic replay. No empirical model evaluation, RSI certification, provider ranking, or changes to existing catalogs/engine.
 
+
+**DCQ-ORIIT EX03 — Novelty assimilation, autonomous generation and recursive creation.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX03_Novelty_Assimilation_and_Autonomous_Recursive_Creation_v0.1_2026-12-07.md). Seven unmeasured candidate observation dimensions with explicit creative provenance, human-core independence, cross-domain contributions and causal cross-generation use; maps to existing C/D/A, KIF and RRAO definitions. Experiment design deferred. No model measurement, global originality claim, new RSI gates, catalog or engine change.
+
 ---
 
 ## ASTT supplement EX02 — AI supplier paradox, authorship and political rights

@@ -13,6 +13,9 @@ Company-neutral RSI/RAI research supplement: preserves L0–L3, distinguishes si
 
 **DCQ-ORIIT v0.2 — initial 10-part series and bounded read-only audit baseline.** [80-entry catalog](data/dcq_oriit_indicator_catalog_v0.2.json) · [Observation schema](data/dcq_oriit_observation_schema_v0.2.json) · [Audit module](fsl_dcq_oriit/audit.mjs) · [CLI](fsl_dcq_oriit/cli.mjs) · [Synthetic acceptance receipt](validation/DCQ_ORIIT_V02_SYNTHETIC_ACCEPTANCE_2026-12-03.json). Eleven dimensions: 27 classification labels, 13 observation conditions, 36 measurement aspects and four depth gates; all values remain null. The JavaScript core passed 29 synthetic regression checks in a V8 isolate, including all Q09-01–12 cases; standalone Node CLI and full FSL regression have not been run. The audit reports recorded evidence and bounded finite comparisons only; no scientific certification, statistical causal estimation, external factual verification or model operations. Dedicated estimators for all measurement aspects, arbitrary scale bridges and historical revision chains remain outside this initial implementation.
 
+
+**DCQ-ORIIT EX02 — Reflexive over-understanding and RSI structural stagnation.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX02_Reflexive_Overunderstanding_and_Structural_Stagnation_v0.1_2026-12-07.md). Company-neutral theoretical supplement: distinguishes answer correctness from theory equivalence and structural efficiency; six conditional propositions, one falsifiable conjecture, eight unmeasured observation groups, and embedded synthetic replay. No empirical model evaluation, RSI certification, provider ranking, or changes to existing catalogs/engine.
+
 ---
 
 ## ASTT supplement EX02 — AI supplier paradox, authorship and political rights

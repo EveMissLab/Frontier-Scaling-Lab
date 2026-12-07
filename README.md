@@ -19,6 +19,8 @@ Company-neutral RSI/RAI research supplement: preserves L0–L3, distinguishes si
 
 **DCQ-ORIIT EX03 — Novelty assimilation, autonomous generation and recursive creation.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX03_Novelty_Assimilation_and_Autonomous_Recursive_Creation_v0.1_2026-12-07.md). Seven unmeasured candidate observation dimensions with explicit creative provenance, human-core independence, cross-domain contributions and causal cross-generation use; maps to existing C/D/A, KIF and RRAO definitions. Experiment design deferred. No model measurement, global originality claim, new RSI gates, catalog or engine change.
 
+**DCQ-ORIIT EX04 — Autonomous research path efficiency, heritable novelty and frontier intelligence differentiation.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX04_Autonomous_Research_Path_Efficiency_and_Frontier_Differentiation_v0.1_2026-12-08.md). Two exploratory Gemini cases (open-ended architecture research versus fixed mathematical Agent task), partial artifact replay (132-weight witness; all 380,800 submatrices checked, zero violations), qualitative NAC observations, conditional cumulative-computation propositions and a falsifiable frontier differentiation hypothesis. Not a matched experiment, complete upper-bound proof, provider ranking or RSI certification. Existing indicators and evaluation engine remain unchanged.
+
 ---
 
 ## ASTT supplement EX02 — AI supplier paradox, authorship and political rights

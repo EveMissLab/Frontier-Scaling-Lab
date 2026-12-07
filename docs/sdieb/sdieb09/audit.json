@@ -1,0 +1,509 @@
+{
+  "schema": "sdieb09-audit/v0.1",
+  "parent": "0e742e0122f457ffc5fa5c97250d2c2eb159f9e1",
+  "pins": [
+    "2b17a48d3b0cc923433b5e5aaf9bcf621f5b2ba8",
+    "c5fc1d218d23172003192420294764ea5203c515",
+    "02c91b821843fcd379af14a80b000fdab0b968c3",
+    "c599239292ffc188ada9ed8d45a93f86b8c50a1b",
+    "ddcb0b2f548b11f915f3e259a30a5137c158e46f",
+    "b26f82495ea20e12939ac1c7754ae5c6d5862da0",
+    "de06b59ac89098bdd4525c0f4d3af65ea833dd30",
+    "2f3ce262d277a0066772e9ff466b0b764481a290",
+    "fd58ede38529c6329f04b6b6e9d171e7d318f045"
+  ],
+  "environment": "isolated JavaScript; pinned source bodies executed, Node filesystem wrapper not run",
+  "parentSourceCount": 9,
+  "replay": [
+    {
+      "round": 0,
+      "checks": {
+        "accounting": 936,
+        "scenarios": 6,
+        "valuation": 858,
+        "rejection": 11
+      },
+      "total": 1811
+    },
+    {
+      "round": 1,
+      "checks": {
+        "sufficiency": 84,
+        "necessity": 9,
+        "choice": 12500,
+        "bounds": 729,
+        "scenarios": 14,
+        "invalid": 18
+      },
+      "total": 13354
+    },
+    {
+      "round": 2,
+      "checks": {
+        "accounting": 2970,
+        "breakEven": 20580,
+        "stock": 3105,
+        "scenarios": 8,
+        "trajectory": 4,
+        "invalid": 16
+      },
+      "total": 26683
+    },
+    {
+      "round": 3,
+      "checks": {
+        "flow": 60750,
+        "interval": 784,
+        "direct": 10800,
+        "agentBound": 8400,
+        "agentBook": 126,
+        "scenarios": 15,
+        "invalid": 27
+      },
+      "total": 80902
+    },
+    {
+      "round": 4,
+      "checks": {
+        "pipeline": 2700,
+        "allocation": 2560,
+        "ordering": 256,
+        "valuation": 3375,
+        "scenarios": 11,
+        "invalid": 16
+      },
+      "total": 8918
+    },
+    {
+      "round": 5,
+      "checks": {
+        "cash": 2688,
+        "valuation": 2835,
+        "envelope": 245,
+        "reverse": 2205,
+        "trajectory": 4,
+        "scenarios": 6,
+        "invalid": 18
+      },
+      "total": 8001
+    },
+    {
+      "round": 6,
+      "checks": {
+        "gates": 243,
+        "threshold": 9801,
+        "batch": 768,
+        "permutation": 768,
+        "branches": 216,
+        "peak": 797,
+        "scenario": 12,
+        "invalid": 14
+      },
+      "total": 12619
+    },
+    {
+      "round": 7,
+      "checks": {
+        "allocation": 512,
+        "permutation": 512,
+        "window": 4536,
+        "handoff": 3528,
+        "value": 1000,
+        "scenario": 14,
+        "invalid": 13
+      },
+      "total": 10115
+    },
+    {
+      "round": 8,
+      "checks": {
+        "accounting": 2520,
+        "reverse": 144,
+        "scenario": 14,
+        "invalid": 13
+      },
+      "total": 2691
+    }
+  ],
+  "replayTotal": 165094,
+  "cross": {
+    "demand": 26,
+    "capital": 26,
+    "finance": 12,
+    "reservation": 36
+  },
+  "crossTotal": 100,
+  "probes": {
+    "x1": {
+      "necessity": "LOW_SUFFICIENT",
+      "choice": "HIGH"
+    },
+    "x2": {
+      "low": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "backfillPower": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "combined": [
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "capacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "guardedPower": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "unguardedJobs": 1,
+      "guardedJobs": 0
+    },
+    "x3": {
+      "old": "READY_HIGH",
+      "newSame": "READY_HIGH",
+      "guardedMismatch": "QUARANTINE"
+    },
+    "x4": {
+      "financial": "FUNDED",
+      "unmetH": 13,
+      "soldH": 0,
+      "plannedSaving": 10,
+      "cash": 68
+    },
+    "x5": {
+      "unknownO": true,
+      "soldO": 0,
+      "eligibleO": 0
+    },
+    "x6": {
+      "before": "ABOVE_SCENARIOS",
+      "after": "WITHIN_SCENARIO_ENVELOPE"
+    }
+  },
+  "guardChecks": {
+    "residual": 486,
+    "grant": 504,
+    "claim": 36,
+    "conjunction": 81,
+    "invalid": 7
+  },
+  "guardTotal": 1114,
+  "summary": [
+    {
+      "id": "growth",
+      "policy": "KEEP",
+      "status": "FUNDED",
+      "at": null,
+      "cash": [
+        91,
+        102,
+        148,
+        194
+      ],
+      "highDemand": [
+        30,
+        40,
+        40,
+        40
+      ],
+      "highCapacity": [
+        30,
+        40,
+        40,
+        40
+      ],
+      "otherSold": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "externalRevenue": [
+        150,
+        200,
+        200,
+        200
+      ],
+      "gap": null,
+      "need": 9
+    },
+    {
+      "id": "growth-dual",
+      "policy": "DUAL",
+      "status": "FUNDED",
+      "at": null,
+      "cash": [
+        71,
+        82,
+        128,
+        174
+      ],
+      "highDemand": [
+        30,
+        40,
+        40,
+        40
+      ],
+      "highCapacity": [
+        30,
+        40,
+        40,
+        40
+      ],
+      "otherSold": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "externalRevenue": [
+        150,
+        200,
+        200,
+        200
+      ],
+      "gap": null,
+      "need": 29
+    },
+    {
+      "id": "mature-keep",
+      "policy": "KEEP",
+      "status": "SHORTFALL",
+      "at": 2,
+      "cash": [
+        33,
+        -30
+      ],
+      "highDemand": [
+        14,
+        12
+      ],
+      "highCapacity": [
+        30,
+        40
+      ],
+      "otherSold": [
+        0,
+        0
+      ],
+      "externalRevenue": [
+        50,
+        50
+      ],
+      "gap": 30,
+      "need": 186
+    },
+    {
+      "id": "mature-dual",
+      "policy": "DUAL",
+      "status": "FUNDED",
+      "at": null,
+      "cash": [
+        73,
+        70,
+        102,
+        134
+      ],
+      "highDemand": [
+        14,
+        12,
+        12,
+        12
+      ],
+      "highCapacity": [
+        30,
+        40,
+        40,
+        40
+      ],
+      "otherSold": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "externalRevenue": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "gap": null,
+      "need": 30
+    },
+    {
+      "id": "weak-other",
+      "policy": "DUAL",
+      "status": "SHORTFALL",
+      "at": 2,
+      "cash": [
+        19,
+        -38
+      ],
+      "highDemand": [
+        14,
+        12
+      ],
+      "highCapacity": [
+        30,
+        40
+      ],
+      "otherSold": [
+        2,
+        2
+      ],
+      "externalRevenue": [
+        58,
+        58
+      ],
+      "gap": 38,
+      "need": 182
+    },
+    {
+      "id": "incompatible",
+      "policy": "DUAL",
+      "status": "SHORTFALL",
+      "at": 2,
+      "cash": [
+        13,
+        -50
+      ],
+      "highDemand": [
+        14,
+        12
+      ],
+      "highCapacity": [
+        30,
+        40
+      ],
+      "otherSold": [
+        0,
+        0
+      ],
+      "externalRevenue": [
+        50,
+        50
+      ],
+      "gap": 50,
+      "need": 206
+    },
+    {
+      "id": "collection-shock",
+      "policy": "DUAL",
+      "status": "SHORTFALL",
+      "at": 2,
+      "cash": [
+        8,
+        -60
+      ],
+      "highDemand": [
+        14,
+        12
+      ],
+      "highCapacity": [
+        30,
+        40
+      ],
+      "otherSold": [
+        20,
+        20
+      ],
+      "externalRevenue": [
+        130,
+        130
+      ],
+      "gap": 60,
+      "need": 226
+    },
+    {
+      "id": "capacity-shock",
+      "policy": "DUAL",
+      "status": "RESERVATION_BREACH",
+      "at": 2,
+      "cash": [
+        73,
+        null
+      ],
+      "highDemand": [
+        14,
+        12
+      ],
+      "highCapacity": [
+        30,
+        15
+      ],
+      "otherSold": [
+        20,
+        null
+      ],
+      "externalRevenue": [
+        130,
+        null
+      ],
+      "gap": null,
+      "need": null
+    },
+    {
+      "id": "agent-internal",
+      "policy": "DUAL",
+      "status": "FUNDED",
+      "at": null,
+      "cash": [
+        47,
+        18,
+        24,
+        30
+      ],
+      "highDemand": [
+        22,
+        20,
+        20,
+        20
+      ],
+      "highCapacity": [
+        30,
+        40,
+        40,
+        40
+      ],
+      "otherSold": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "externalRevenue": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "gap": null,
+      "need": 82
+    }
+  ]
+}

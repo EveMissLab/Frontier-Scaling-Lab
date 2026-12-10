@@ -21,6 +21,9 @@ Company-neutral RSI/RAI research supplement: preserves L0–L3, distinguishes si
 
 **DCQ-ORIIT EX04 — Autonomous research path efficiency, heritable novelty and frontier intelligence differentiation.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX04_Autonomous_Research_Path_Efficiency_and_Frontier_Differentiation_v0.1_2026-12-08.md). Two exploratory Gemini cases (open-ended architecture research versus fixed mathematical Agent task), partial artifact replay (132-weight witness; all 380,800 submatrices checked, zero violations), qualitative NAC observations, conditional cumulative-computation propositions and a falsifiable frontier differentiation hypothesis. Not a matched experiment, complete upper-bound proof, provider ranking or RSI certification. Existing indicators and evaluation engine remain unchanged.
 
+
+**DCQ-ORIIT EX05 — Representational computation substrate and recursive evolution coupling.** [Canonical manuscript (zh-Hant)](docs/dcq_oriit/DCQ_ORIIT_EX05_Representational_Computation_Substrate_and_Recursive_Evolution_Hypothesis_v0.1_2026-12-11.md). Records the broader EML-U research motivation, separates representational, semantic, execution and physical foundations from recursive depth, and proposes three falsifiable hypotheses plus seven unmeasured observation directions. No autonomous language-design or physical bootstrap certification, model evaluation, new RSI gates, or changes to existing catalogs/engine.
+
 ---
 
 ## ASTT supplement EX02 — AI supplier paradox, authorship and political rights

@@ -1,0 +1,179 @@
+{
+  "version": "0.1.0",
+  "checks": 11,
+  "evidence_level": "synthetic_fixture_only",
+  "records": [
+    {
+      "version": "0.1.0",
+      "sequence": 0,
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "observation": {
+        "id": "E01",
+        "scope": "synthetic_metric_fixture",
+        "observations": [
+          "0",
+          "1/8",
+          "1/4",
+          "3/8",
+          "1/2",
+          "5/8",
+          "3/4",
+          "7/8",
+          "1"
+        ],
+        "binary": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous_jump": "1/8",
+        "binary_jump": "1",
+        "finding": "metric_discontinuity_not_latent_jump"
+      },
+      "sha256": "02a9377efb74c0f92e9e197a7398b8155aac0da149ddd58d96337b62d3c4ddca"
+    },
+    {
+      "version": "0.1.0",
+      "sequence": 1,
+      "previous": "02a9377efb74c0f92e9e197a7398b8155aac0da149ddd58d96337b62d3c4ddca",
+      "observation": {
+        "id": "E02",
+        "scope": "finite_boolean_fixture",
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "scores_00_10_01_11": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1"
+        ],
+        "interaction": "1/2",
+        "finding": "joint_information_not_individual_improvement"
+      },
+      "sha256": "2905c5ff061222b76a5c832ff6aba9b26c6560bb1b1f74f33c761808cb44eb6d"
+    },
+    {
+      "version": "0.1.0",
+      "sequence": 2,
+      "previous": "2905c5ff061222b76a5c832ff6aba9b26c6560bb1b1f74f33c761808cb44eb6d",
+      "observation": {
+        "id": "E03",
+        "scope": "finite_domain_fixture",
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "domain_scores": {
+          "identity": [
+            "1",
+            "0"
+          ],
+          "negation": [
+            "0",
+            "1"
+          ]
+        },
+        "finding": "domain_conditioned_validity_not_universal_truth"
+      },
+      "sha256": "e70b2f493105c25391bfc169fa0d3f07da920313453d933dbca36fc74ca5d8af"
+    },
+    {
+      "version": "0.1.0",
+      "sequence": 3,
+      "previous": "e70b2f493105c25391bfc169fa0d3f07da920313453d933dbca36fc74ca5d8af",
+      "observation": {
+        "id": "E04",
+        "scope": "finite_null_fixture",
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "joint_score": "1/2",
+        "finding": "no_joint_gain_under_independence"
+      },
+      "sha256": "bf4e4a28856af0bd68c1cdfafb7d1b26858547ee44f1f7e32c0de716da31bf3b"
+    }
+  ]
+}

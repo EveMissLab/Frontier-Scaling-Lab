@@ -1,0 +1,182 @@
+{
+  "anchor": {
+    "count": 24,
+    "head": "e990a94c1680a02cbb331b84210574b6cd471ecfc2ce04fb3ffb08d5d927f34a"
+  },
+  "hypotheses": {
+    "H01": "Measurement jump depends on measurement map",
+    "H02": "Joint XOR observation is perfectly predictive",
+    "H03": "Identity is perfectly predictive within domain",
+    "H04": "Independent target has above-chance joint prediction",
+    "H05": "Fabricated replay controls",
+    "H06": "Unplanned candidate"
+  },
+  "plans": {
+    "P01": {
+      "counts": {
+        "contrary": 0,
+        "indeterminate": 0,
+        "support": 1
+      },
+      "plan": {
+        "condition": "continuous",
+        "domain": "ramp",
+        "hypothesis": "H01",
+        "id": "P01",
+        "metric": "max_jump",
+        "op": "le",
+        "threshold": "1/8",
+        "unit": "fraction"
+      },
+      "status": "support"
+    },
+    "P02": {
+      "counts": {
+        "contrary": 0,
+        "indeterminate": 0,
+        "support": 1
+      },
+      "plan": {
+        "condition": "binary",
+        "domain": "ramp",
+        "hypothesis": "H01",
+        "id": "P02",
+        "metric": "max_jump",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "support"
+    },
+    "P03": {
+      "counts": {
+        "contrary": 0,
+        "indeterminate": 0,
+        "support": 1
+      },
+      "plan": {
+        "condition": "joint observation",
+        "domain": "XOR",
+        "hypothesis": "H02",
+        "id": "P03",
+        "metric": "accuracy",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "support"
+    },
+    "P04": {
+      "counts": {
+        "contrary": 0,
+        "indeterminate": 0,
+        "support": 1
+      },
+      "plan": {
+        "condition": "identity",
+        "domain": "domain=0",
+        "hypothesis": "H03",
+        "id": "P04",
+        "metric": "accuracy",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "support"
+    },
+    "P05": {
+      "counts": {
+        "contrary": 1,
+        "indeterminate": 0,
+        "support": 0
+      },
+      "plan": {
+        "condition": "identity",
+        "domain": "domain=1",
+        "hypothesis": "H03",
+        "id": "P05",
+        "metric": "accuracy",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "contrary"
+    },
+    "P06": {
+      "counts": {
+        "contrary": 1,
+        "indeterminate": 0,
+        "support": 0
+      },
+      "plan": {
+        "condition": "joint observation",
+        "domain": "independent",
+        "hypothesis": "H04",
+        "id": "P06",
+        "metric": "accuracy",
+        "op": "ge",
+        "threshold": "3/4",
+        "unit": "fraction"
+      },
+      "status": "contrary"
+    },
+    "P07": {
+      "counts": {
+        "contrary": 1,
+        "indeterminate": 0,
+        "support": 1
+      },
+      "plan": {
+        "condition": "conflict control",
+        "domain": "fabricated",
+        "hypothesis": "H05",
+        "id": "P07",
+        "metric": "accuracy",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "conflict"
+    },
+    "P08": {
+      "counts": {
+        "contrary": 0,
+        "indeterminate": 1,
+        "support": 0
+      },
+      "plan": {
+        "condition": "uncertainty control",
+        "domain": "fabricated",
+        "hypothesis": "H05",
+        "id": "P08",
+        "metric": "accuracy",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "indeterminate"
+    },
+    "P09": {
+      "counts": {
+        "contrary": 0,
+        "indeterminate": 0,
+        "support": 0
+      },
+      "plan": {
+        "condition": "untested control",
+        "domain": "fabricated",
+        "hypothesis": "H05",
+        "id": "P09",
+        "metric": "accuracy",
+        "op": "eq",
+        "threshold": "1",
+        "unit": "fraction"
+      },
+      "status": "untested"
+    }
+  },
+  "unplanned": [
+    "H06"
+  ],
+  "version": "0.2.0"
+}

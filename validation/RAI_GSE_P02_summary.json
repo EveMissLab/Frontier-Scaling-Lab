@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "id": "A",
+      "observations": 2,
+      "overall": "support",
+      "replication": "declared_group_support"
+    },
+    {
+      "id": "B",
+      "observations": 1,
+      "overall": "indeterminate",
+      "replication": "not_established"
+    },
+    {
+      "id": "C",
+      "observations": 2,
+      "overall": "conflict",
+      "replication": "not_established"
+    },
+    {
+      "id": "D",
+      "observations": 2,
+      "overall": "support",
+      "replication": "not_established"
+    },
+    {
+      "id": "E",
+      "observations": 2,
+      "overall": "contrary",
+      "replication": "declared_group_contrary"
+    },
+    {
+      "id": "F",
+      "observations": 3,
+      "overall": "conflict",
+      "replication": "not_established"
+    },
+    {
+      "id": "G",
+      "observations": 0,
+      "overall": "untested",
+      "replication": "not_established"
+    }
+  ],
+  "evidence_level": "synthetic_fixture_only",
+  "full_report_sha256": "3527dac8279609157c6f8f5e5c8d4b3cc49a5eeacc6d8561d2a9abe130d053d0",
+  "test_counts": {
+    "P01": 11,
+    "P02": 18,
+    "grid_comparisons": 225,
+    "normal_passed": 29,
+    "optimized_passed": 29
+  },
+  "version": "0.3.0"
+}

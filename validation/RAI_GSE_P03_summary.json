@@ -1,0 +1,61 @@
+{
+  "version": "0.4.0",
+  "evidence_level": "synthetic_fixture_only",
+  "cells": 32,
+  "worlds_per_cell": 32,
+  "cell_world_evaluations": 1024,
+  "contrasts_per_task": 15,
+  "full_report_sha256": "b58be7cb6ebfff95ec58b56d347c0c704a3c530f69b14528a33a1b3761f28ac3",
+  "body_sha256": "3d8a321e3fa2a09d2a776ccc170776c7c3423248b6d0d2fe624db8277268e088",
+  "tests": {
+    "P03": 11,
+    "normal_passed": 40,
+    "optimized_passed": 40
+  },
+  "results": {
+    "copy": {
+      "conditional_clean_aligned_carrier_gain": "-1/2",
+      "conditional_clean_relation_gain": "0",
+      "conditional_noisy_aligned_carrier_gain": "-1/4",
+      "contrasts": {
+        "A": "-3/16",
+        "AR": "0",
+        "C": "-3/16",
+        "CA": "-3/8",
+        "CAR": "0",
+        "CE": "1/8",
+        "CEA": "1/4",
+        "CEAR": "0",
+        "CER": "0",
+        "CR": "0",
+        "E": "-3/16",
+        "EA": "1/8",
+        "EAR": "0",
+        "ER": "0",
+        "R": "0"
+      }
+    },
+    "parity": {
+      "conditional_clean_aligned_carrier_gain": "1/2",
+      "conditional_clean_relation_gain": "1/2",
+      "conditional_noisy_aligned_carrier_gain": "1/4",
+      "contrasts": {
+        "A": "3/32",
+        "AR": "3/16",
+        "C": "3/32",
+        "CA": "3/16",
+        "CAR": "3/8",
+        "CE": "-1/16",
+        "CEA": "-1/8",
+        "CEAR": "-1/4",
+        "CER": "-1/8",
+        "CR": "3/16",
+        "E": "-1/32",
+        "EA": "-1/16",
+        "EAR": "-1/8",
+        "ER": "-1/16",
+        "R": "3/32"
+      }
+    }
+  }
+}

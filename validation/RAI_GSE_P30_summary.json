@@ -1,0 +1,25 @@
+{
+  "body_sha256": "3835453bb38533b3424f6fc7f845e57bfb8d5fbe8dd3091a3544c4ccec72e2e5",
+  "counts": {
+    "applicable": 7,
+    "archives": 30,
+    "direct_certificate": 22,
+    "entered_counterexamples": 4,
+    "entered_nonminimal": 3,
+    "exited_counterexamples": 2,
+    "exited_nonminimal": 5,
+    "fixture_replay": 8,
+    "minimal_set_changes": 14,
+    "not_applicable": 11,
+    "summary_bound": 26,
+    "transitions": 18
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "6921240607fa188f5e994a39669e1be081cdfcee3c673e4541f7707862fcdcfa",
+  "tests": {
+    "P30": 12,
+    "normal_passed": 453,
+    "optimized_passed": 453
+  },
+  "version": "3.1.0"
+}

@@ -1,0 +1,26 @@
+{
+  "body_sha256": "e8fc15e9f91b667389654b3ef84bea64738d876727af90f4bd97486417a3a074",
+  "counts": {
+    "entries": 31,
+    "kind": {
+      "D": 27,
+      "F": 4
+    },
+    "report_modes": {
+      "direct_certificate": 22,
+      "fixture_replay": 8,
+      "stage_replay": 1
+    },
+    "self_contained_proofs": 4
+  },
+  "evidence_level": "curated_finite_mathematical_index",
+  "external_reproduction_verified": false,
+  "full_report_sha256": "b065e3b38a7ff5ea2e4231c9ca493be56d382a8819127613d803ae0f7e46b17f",
+  "proof_checker": false,
+  "tests": {
+    "P31": 10,
+    "normal_passed": 463,
+    "optimized_passed": 463
+  },
+  "version": "3.2.0"
+}

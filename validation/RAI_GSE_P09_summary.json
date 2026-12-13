@@ -1,0 +1,113 @@
+{
+  "body_sha256": "c322d6bd9f9c2ccd4b30e1a585c3d973971ac2f291e4d0a84b43f46b5b4b918d",
+  "cases": {
+    "coarse_inconsistent": {
+      "coarse_bounds": null,
+      "fine_bounds": null,
+      "full_lift_guaranteed": true,
+      "status": "infeasibility_transport"
+    },
+    "endpoint_only": {
+      "coarse_bounds": [
+        "0",
+        "2"
+      ],
+      "fine_bounds": [
+        "0",
+        "2"
+      ],
+      "full_lift_guaranteed": false,
+      "status": "exact_transport"
+    },
+    "fine_inconsistent": {
+      "coarse_bounds": [
+        "0",
+        "1"
+      ],
+      "fine_bounds": null,
+      "full_lift_guaranteed": false,
+      "status": "fine_inconsistent"
+    },
+    "observation_mismatch": {
+      "coarse_bounds": [
+        "0",
+        "0"
+      ],
+      "fine_bounds": [
+        "1",
+        "1"
+      ],
+      "full_lift_guaranteed": false,
+      "status": "not_licensed"
+    },
+    "permutation": {
+      "coarse_bounds": [
+        "1/4",
+        "7/4"
+      ],
+      "fine_bounds": [
+        "1/4",
+        "7/4"
+      ],
+      "full_lift_guaranteed": true,
+      "status": "exact_transport"
+    },
+    "restricted_image": {
+      "coarse_bounds": [
+        "0",
+        "2"
+      ],
+      "fine_bounds": [
+        "0",
+        "1"
+      ],
+      "full_lift_guaranteed": false,
+      "status": "outer_bound_only"
+    },
+    "split": {
+      "coarse_bounds": [
+        "1/4",
+        "3/4"
+      ],
+      "fine_bounds": [
+        "1/4",
+        "3/4"
+      ],
+      "full_lift_guaranteed": true,
+      "status": "exact_transport"
+    },
+    "target_loss": {
+      "coarse_bounds": [
+        "0",
+        "0"
+      ],
+      "fine_bounds": [
+        "0",
+        "1"
+      ],
+      "full_lift_guaranteed": false,
+      "status": "not_licensed"
+    },
+    "tightened_observation": {
+      "coarse_bounds": [
+        "1/4",
+        "3/4"
+      ],
+      "fine_bounds": [
+        "1/2",
+        "1/2"
+      ],
+      "full_lift_guaranteed": false,
+      "status": "outer_bound_only"
+    }
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "bcb786abf4cf65688cfcdfa06ea5ed02913167162c937cca8ce9e3c64569e601",
+  "tests": {
+    "P09": 16,
+    "normal_passed": 129,
+    "optimized_passed": 129,
+    "three_state_maps": 27
+  },
+  "version": "1.0.0"
+}

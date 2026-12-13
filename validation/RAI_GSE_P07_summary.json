@@ -1,0 +1,169 @@
+{
+  "body_sha256": "807155fb2f93e49e6566b79a327f9f4709840864da219c9c54af41c557b2fce8",
+  "coverage": {
+    "core_certificates": 4,
+    "events": 6,
+    "maximal_compatible_certificates": 13,
+    "snapshot_subset_pairs": 63,
+    "snapshots": 7
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "6d2e3bd604d480384b5c6a56b283b89fe14580dc8d46a2687aca0f9481aabffc",
+  "snapshots": [
+    {
+      "active": [],
+      "cores": [],
+      "maximal_compatible": [
+        []
+      ],
+      "version": 0
+    },
+    {
+      "active": [
+        "X"
+      ],
+      "cores": [],
+      "maximal_compatible": [
+        [
+          "X"
+        ]
+      ],
+      "version": 1
+    },
+    {
+      "active": [
+        "X",
+        "Y"
+      ],
+      "cores": [],
+      "maximal_compatible": [
+        [
+          "X",
+          "Y"
+        ]
+      ],
+      "version": 2
+    },
+    {
+      "active": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "cores": [
+        [
+          "X",
+          "Y",
+          "Z"
+        ]
+      ],
+      "maximal_compatible": [
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "X",
+          "Z"
+        ],
+        [
+          "Y",
+          "Z"
+        ]
+      ],
+      "version": 3
+    },
+    {
+      "active": [
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "cores": [
+        [
+          "W",
+          "Z"
+        ],
+        [
+          "X",
+          "Y",
+          "Z"
+        ]
+      ],
+      "maximal_compatible": [
+        [
+          "X",
+          "Z"
+        ],
+        [
+          "Y",
+          "Z"
+        ],
+        [
+          "W",
+          "X",
+          "Y"
+        ]
+      ],
+      "version": 4
+    },
+    {
+      "active": [
+        "W",
+        "X",
+        "Y",
+        "Z2"
+      ],
+      "cores": [],
+      "maximal_compatible": [
+        [
+          "W",
+          "X",
+          "Y",
+          "Z2"
+        ]
+      ],
+      "version": 5
+    },
+    {
+      "active": [
+        "W",
+        "X2",
+        "Y",
+        "Z2"
+      ],
+      "cores": [
+        [
+          "W",
+          "X2",
+          "Y"
+        ]
+      ],
+      "maximal_compatible": [
+        [
+          "W",
+          "X2",
+          "Z2"
+        ],
+        [
+          "W",
+          "Y",
+          "Z2"
+        ],
+        [
+          "X2",
+          "Y",
+          "Z2"
+        ]
+      ],
+      "version": 6
+    }
+  ],
+  "tests": {
+    "P07": 15,
+    "normal_passed": 97,
+    "optimized_passed": 97
+  },
+  "version": "0.8.0"
+}

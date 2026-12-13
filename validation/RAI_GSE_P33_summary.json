@@ -1,0 +1,18 @@
+{
+  "body_sha256": "d8953a94a43292b763e2eb51cb7ad1927c4c6d4d2b519007c94847441a9db712",
+  "counts": {
+    "cases": 7,
+    "complete_cases": 2,
+    "hidden_witnesses": 16,
+    "incomplete_cases": 5,
+    "three_dimensional_observation_subsets": 128
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "c925890078a5264eb7530d7bfbe6d1f4a9373622a345cb44d3b315a77b29a980",
+  "tests": {
+    "P33": 15,
+    "normal_passed": 493,
+    "optimized_passed": 493
+  },
+  "version": "3.4.0"
+}

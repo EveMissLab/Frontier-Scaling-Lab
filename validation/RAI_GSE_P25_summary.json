@@ -1,0 +1,28 @@
+{
+  "body_sha256": "0c37217bef0f845b2004af90876330ad7cc43142033dee99f7cad117f3c701c3",
+  "counts": {
+    "cases": 9,
+    "equivalences": {
+      "empty_domains": 1,
+      "empty_family": 3,
+      "refuted": 10,
+      "supported": 3
+    },
+    "implications": {
+      "empty_family": 6,
+      "refuted": 18,
+      "supported": 7,
+      "vacuous": 3
+    },
+    "pairs": 17,
+    "world_pair_checks": 55
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "0fb95b8a366206c8fdfdfb3427d2fb5895271676f741529c974e55589dcb0923",
+  "tests": {
+    "P25": 15,
+    "normal_passed": 381,
+    "optimized_passed": 381
+  },
+  "version": "2.6.0"
+}

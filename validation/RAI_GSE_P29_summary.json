@@ -1,0 +1,37 @@
+{
+  "body_sha256": "1c957801f2812d31d4bd500d8d1d51cc50f7b6d1213abed4c302f3a84e5fd4a8",
+  "counts": {
+    "cases": 5,
+    "counterexample_entered": 16,
+    "counterexample_exited": 21,
+    "counterexample_memberships": 71,
+    "full_statuses": {
+      "empty_family": 4,
+      "refuted": 4,
+      "supported": 13,
+      "vacuous": 2
+    },
+    "necessary_to_redundant": 2,
+    "premise_transitions": 41,
+    "redundant_to_necessary": 1,
+    "snapshots": 23,
+    "statuses": {
+      "empty_family": 20,
+      "refuted": 44,
+      "supported": 43,
+      "vacuous": 9
+    },
+    "subsets": 116,
+    "support_entered": 15,
+    "support_exited": 16,
+    "support_memberships": 93
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "072e33648a6bdc138494991b0d2bbb734999fff4e1f8b54c06f7ed9e583e5c52",
+  "tests": {
+    "P29": 15,
+    "normal_passed": 441,
+    "optimized_passed": 441
+  },
+  "version": "3.0.0"
+}

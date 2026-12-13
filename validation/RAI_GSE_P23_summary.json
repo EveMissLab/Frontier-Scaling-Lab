@@ -1,0 +1,27 @@
+{
+  "body_sha256": "fe40fc4c31ffba9e7aeb11950d25db9e56dcb06faf9f66531407a89e782ac646",
+  "counts": {
+    "all_false": 28,
+    "all_true": 14,
+    "cases": 5,
+    "claim_snapshots": 88,
+    "claims": 20,
+    "empty_identity_family": 16,
+    "false_entered": 29,
+    "false_exited": 50,
+    "historical_rechecks": 160,
+    "mixed": 30,
+    "snapshots": 22,
+    "true_entered": 19,
+    "true_exited": 38,
+    "world_claim_checks": 236
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "5584047b3971ec93faa57731bc76d566ce4c0e37eb0e6f4bb60de6dcb10d3045",
+  "tests": {
+    "P23": 15,
+    "normal_passed": 350,
+    "optimized_passed": 350
+  },
+  "version": "2.4.0"
+}

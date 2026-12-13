@@ -1,0 +1,452 @@
+{
+  "body_sha256": "2fb341347e9e03b5ac054335b43b03da2c437099cc99c02a9f3fae4d66227c12",
+  "cases": {
+    "correct_inconsistent": [
+      {
+        "active": [],
+        "mode": "initial",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "union_change": "initial",
+        "version": 0,
+        "witnesses": {}
+      },
+      {
+        "active": [
+          "E1"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [
+          "broad"
+        ],
+        "regained": 0,
+        "restored_models": [],
+        "union": [],
+        "union_change": "contracted",
+        "version": 1,
+        "witnesses": {
+          "excluded": 2
+        }
+      },
+      {
+        "active": [
+          "E2"
+        ],
+        "mode": "mixed",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [
+          "broad"
+        ],
+        "union": [
+          [
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "union_change": "expanded",
+        "version": 2,
+        "witnesses": {
+          "excluded": 2
+        }
+      }
+    ],
+    "duplicate_support": [
+      {
+        "active": [],
+        "mode": "initial",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ],
+          [
+            "3/8",
+            "1/2"
+          ]
+        ],
+        "union_change": "initial",
+        "version": 0,
+        "witnesses": {}
+      },
+      {
+        "active": [
+          "E1"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [
+          "high"
+        ],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ]
+        ],
+        "union_change": "contracted",
+        "version": 1,
+        "witnesses": {
+          "excluded": 2,
+          "extremum": 2
+        }
+      },
+      {
+        "active": [
+          "E1",
+          "E2"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ]
+        ],
+        "union_change": "equal",
+        "version": 2,
+        "witnesses": {
+          "excluded": 2,
+          "extremum": 4
+        }
+      },
+      {
+        "active": [
+          "E2"
+        ],
+        "mode": "removed_only",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ]
+        ],
+        "union_change": "equal",
+        "version": 3,
+        "witnesses": {
+          "excluded": 2,
+          "extremum": 6
+        }
+      },
+      {
+        "active": [],
+        "mode": "removed_only",
+        "newly_excluded": [],
+        "regained": 2,
+        "restored_models": [
+          "high"
+        ],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ],
+          [
+            "3/8",
+            "1/2"
+          ]
+        ],
+        "union_change": "expanded",
+        "version": 4,
+        "witnesses": {
+          "extremum": 10
+        }
+      }
+    ],
+    "permanent_background": [
+      {
+        "active": [],
+        "mode": "initial",
+        "newly_excluded": [
+          "impossible"
+        ],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ]
+        ],
+        "union_change": "initial",
+        "version": 0,
+        "witnesses": {}
+      },
+      {
+        "active": [
+          "E1"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [
+          "low"
+        ],
+        "regained": 0,
+        "restored_models": [],
+        "union": [],
+        "union_change": "contracted",
+        "version": 1,
+        "witnesses": {
+          "excluded": 2
+        }
+      },
+      {
+        "active": [],
+        "mode": "removed_only",
+        "newly_excluded": [],
+        "regained": 2,
+        "restored_models": [
+          "low"
+        ],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ]
+        ],
+        "union_change": "expanded",
+        "version": 2,
+        "witnesses": {
+          "extremum": 2
+        }
+      }
+    ],
+    "relax_extremum": [
+      {
+        "active": [],
+        "mode": "initial",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "union_change": "initial",
+        "version": 0,
+        "witnesses": {}
+      },
+      {
+        "active": [
+          "E1"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "union_change": "contracted",
+        "version": 1,
+        "witnesses": {
+          "excluded": 2
+        }
+      },
+      {
+        "active": [],
+        "mode": "removed_only",
+        "newly_excluded": [],
+        "regained": 2,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "union_change": "expanded",
+        "version": 2,
+        "witnesses": {
+          "extremum": 2,
+          "feasible_nonextremum": 2
+        }
+      }
+    ],
+    "restore_and_switch": [
+      {
+        "active": [],
+        "mode": "initial",
+        "newly_excluded": [],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ],
+          [
+            "3/8",
+            "1/2"
+          ]
+        ],
+        "union_change": "initial",
+        "version": 0,
+        "witnesses": {}
+      },
+      {
+        "active": [
+          "E1"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [
+          "high"
+        ],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ]
+        ],
+        "union_change": "contracted",
+        "version": 1,
+        "witnesses": {
+          "excluded": 2,
+          "extremum": 2
+        }
+      },
+      {
+        "active": [],
+        "mode": "removed_only",
+        "newly_excluded": [],
+        "regained": 2,
+        "restored_models": [
+          "high"
+        ],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ],
+          [
+            "3/8",
+            "1/2"
+          ]
+        ],
+        "union_change": "expanded",
+        "version": 2,
+        "witnesses": {
+          "extremum": 6
+        }
+      },
+      {
+        "active": [
+          "E3"
+        ],
+        "mode": "added_only",
+        "newly_excluded": [
+          "low"
+        ],
+        "regained": 0,
+        "restored_models": [],
+        "union": [
+          [
+            "3/8",
+            "1/2"
+          ]
+        ],
+        "union_change": "contracted",
+        "version": 3,
+        "witnesses": {
+          "excluded": 6,
+          "extremum": 4
+        }
+      },
+      {
+        "active": [
+          "E4"
+        ],
+        "mode": "mixed",
+        "newly_excluded": [
+          "high"
+        ],
+        "regained": 0,
+        "restored_models": [
+          "low"
+        ],
+        "union": [
+          [
+            "1/16",
+            "1/16"
+          ]
+        ],
+        "union_change": "incomparable",
+        "version": 4,
+        "witnesses": {
+          "excluded": 12
+        }
+      },
+      {
+        "active": [],
+        "mode": "removed_only",
+        "newly_excluded": [],
+        "regained": 12,
+        "restored_models": [
+          "high"
+        ],
+        "union": [
+          [
+            "0",
+            "1/8"
+          ],
+          [
+            "3/8",
+            "1/2"
+          ]
+        ],
+        "union_change": "expanded",
+        "version": 5,
+        "witnesses": {
+          "extremum": 12,
+          "feasible_nonextremum": 2
+        }
+      }
+    ]
+  },
+  "certificates": {
+    "compatible": 55,
+    "endpoint_witnesses": 110,
+    "inconsistent": 17,
+    "total": 72
+  },
+  "events": 15,
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "2431a3f3a1a3644a043e424b4f8bc000112a33571cabdfc9f0bec3a3034bfdec",
+  "historical_witnesses": {
+    "excluded": 34,
+    "extremum": 50,
+    "feasible_nonextremum": 4
+  },
+  "regained": 20,
+  "restored_models": 6,
+  "snapshots": 20,
+  "tests": {
+    "P16": 16,
+    "normal_passed": 244,
+    "optimized_passed": 244
+  },
+  "version": "1.7.0"
+}

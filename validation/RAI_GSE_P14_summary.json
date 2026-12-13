@@ -1,0 +1,320 @@
+{
+  "body_sha256": "0a81592e3799387543b562814f337e81e7762fd764994e93e5916d23e74eb3c7",
+  "cases": {
+    "all_empty": {
+      "alternatives": {
+        "first": null,
+        "second": null
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": null,
+      "excluded_inconsistent": [
+        "first",
+        "second"
+      ],
+      "gaps": [],
+      "shared_target": null,
+      "shared_world_target": null,
+      "union": []
+    },
+    "common_or_opposite": {
+      "alternatives": {
+        "common": [
+          "1/4",
+          "1/4"
+        ],
+        "opposite": [
+          "0",
+          "1/2"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/2"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [],
+      "shared_target": [
+        "1/4",
+        "1/4"
+      ],
+      "shared_world_target": [
+        "1/4",
+        "1/4"
+      ],
+      "union": [
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    },
+    "disjoint": {
+      "alternatives": {
+        "high": [
+          "3/8",
+          "1/2"
+        ],
+        "low": [
+          "0",
+          "1/8"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/2"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [
+        [
+          "1/8",
+          "3/8"
+        ]
+      ],
+      "shared_target": null,
+      "shared_world_target": null,
+      "union": [
+        [
+          "0",
+          "1/8"
+        ],
+        [
+          "3/8",
+          "1/2"
+        ]
+      ]
+    },
+    "fallback_box": {
+      "alternatives": {
+        "high": [
+          "3/8",
+          "1/2"
+        ],
+        "low": [
+          "0",
+          "1/8"
+        ],
+        "unconstrained": [
+          "0",
+          "1/2"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/2"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [],
+      "shared_target": null,
+      "shared_world_target": null,
+      "union": [
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    },
+    "one_empty": {
+      "alternatives": {
+        "impossible": null,
+        "low": [
+          "0",
+          "1/8"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/8"
+      ],
+      "excluded_inconsistent": [
+        "impossible"
+      ],
+      "gaps": [],
+      "shared_target": [
+        "0",
+        "1/8"
+      ],
+      "shared_world_target": [
+        "0",
+        "1/8"
+      ],
+      "union": [
+        [
+          "0",
+          "1/8"
+        ]
+      ]
+    },
+    "overlap": {
+      "alternatives": {
+        "high": [
+          "1/8",
+          "1/2"
+        ],
+        "low": [
+          "0",
+          "3/8"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/2"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [],
+      "shared_target": [
+        "1/8",
+        "3/8"
+      ],
+      "shared_world_target": [
+        "1/8",
+        "3/8"
+      ],
+      "union": [
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    },
+    "same_point_disjoint_worlds": {
+      "alternatives": {
+        "left": [
+          "1/4",
+          "1/4"
+        ],
+        "right": [
+          "1/4",
+          "1/4"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "1/4",
+        "1/4"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [],
+      "shared_target": [
+        "1/4",
+        "1/4"
+      ],
+      "shared_world_target": null,
+      "union": [
+        [
+          "1/4",
+          "1/4"
+        ]
+      ]
+    },
+    "same_target_disjoint_worlds": {
+      "alternatives": {
+        "left": [
+          "0",
+          "1/2"
+        ],
+        "right": [
+          "0",
+          "1/2"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/2"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [],
+      "shared_target": [
+        "0",
+        "1/2"
+      ],
+      "shared_world_target": null,
+      "union": [
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    },
+    "touching": {
+      "alternatives": {
+        "high": [
+          "1/4",
+          "1/2"
+        ],
+        "low": [
+          "0",
+          "1/4"
+        ]
+      },
+      "box": [
+        "0",
+        "1/2"
+      ],
+      "envelope": [
+        "0",
+        "1/2"
+      ],
+      "excluded_inconsistent": [],
+      "gaps": [],
+      "shared_target": [
+        "1/4",
+        "1/4"
+      ],
+      "shared_world_target": [
+        "1/4",
+        "1/4"
+      ],
+      "union": [
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    }
+  },
+  "certificates": {
+    "compatible_fibers": 29,
+    "endpoints": 58,
+    "inconsistent_fibers": 7,
+    "total_fibers": 36
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "06f2ea987ea512b3a1e79456d840f98ac956b7bacb73e51bd0f5da86f02c4874",
+  "tests": {
+    "P14": 16,
+    "normal_passed": 212,
+    "optimized_passed": 212
+  },
+  "version": "1.5.0"
+}

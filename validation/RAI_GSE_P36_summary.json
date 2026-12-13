@@ -1,0 +1,20 @@
+{
+  "body_sha256": "a941b8e1e16afea212e831df48b4426c748a9f67b667d75a2c921893dbecaf3c",
+  "counts": {
+    "cases": 9,
+    "compatible": 8,
+    "endpoint_witnesses": 16,
+    "grid_pairs": 1225,
+    "inconsistent": 1,
+    "marginal_contracts": 625,
+    "parity_interval_pairs": 225
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "837ef50bb3eb26cd16e11beeec0b519fa97163861d95eb3b75bd8f3abd8d0a70",
+  "tests": {
+    "P36": 12,
+    "normal_passed": 527,
+    "optimized_passed": 527
+  },
+  "version": "3.7.0"
+}

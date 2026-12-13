@@ -1,0 +1,32 @@
+{
+  "body_sha256": "530690d44587cba0b767bac2f4be940210649092bd70a9bd175029d06c8e08c7",
+  "counts": {
+    "cases": 11,
+    "counterexample_memberships": 45,
+    "full_statuses": {
+      "empty_family": 1,
+      "refuted": 2,
+      "supported": 5,
+      "vacuous": 3
+    },
+    "joint_removal_refuted": 2,
+    "minimal_supported_sets": 7,
+    "statuses": {
+      "empty_family": 4,
+      "refuted": 26,
+      "supported": 18,
+      "vacuous": 4
+    },
+    "subsets": 52,
+    "support_memberships": 56,
+    "truth_tables": 256
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "1046a3f3e03a83f6a6141568702f1dc98c3b6c144f2b8d3429b3a5666c90aff0",
+  "tests": {
+    "P28": 15,
+    "normal_passed": 426,
+    "optimized_passed": 426
+  },
+  "version": "2.9.0"
+}

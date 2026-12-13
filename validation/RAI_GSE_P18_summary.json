@@ -1,0 +1,27 @@
+{
+  "body_sha256": "0e6e8efb898d6b0f612291bbc6615ee97a1dfb44f8418625e3ca57891fab887d",
+  "counts": {
+    "cases": 7,
+    "full_cores": 10,
+    "full_maxima": 16,
+    "models": 9,
+    "relative_cores": 7,
+    "relative_maxima": 7,
+    "source_cores": 8,
+    "source_withdrawal_sets": 15
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "first_conflict": {
+    "common": 1,
+    "model": 2,
+    "none": 3,
+    "observation": 3
+  },
+  "full_report_sha256": "31d0cec074a368958970839e3ef62a01ff02d74748e67b578209f9f1ccc565a1",
+  "tests": {
+    "P18": 15,
+    "normal_passed": 275,
+    "optimized_passed": 275
+  },
+  "version": "1.9.0"
+}

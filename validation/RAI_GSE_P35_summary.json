@@ -1,0 +1,17 @@
+{
+  "body_sha256": "9901d48f608e89cdd1ac24e3cbdc701bcdbe76e61e33d8c60739175b632d52d0",
+  "counts": {
+    "cases": 9,
+    "endpoint_witnesses": 18,
+    "four_state_partitions": 15,
+    "grid_pairs": 1500
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "52e1f3c3ef523bc00d22c71048b475e90c6096767d6fe29eb0f5ce3b72035a76",
+  "tests": {
+    "P35": 12,
+    "normal_passed": 515,
+    "optimized_passed": 515
+  },
+  "version": "3.6.0"
+}

@@ -1,0 +1,164 @@
+{
+  "body_sha256": "e8f7fc1aaa6ac4fd870989f96e1afc58b27f65111e7afeab739fe0d0dcf022ce",
+  "cases": {
+    "absorbed_support": {
+      "inconsistent_subsets": 1,
+      "nodes": 3,
+      "source_cores": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "source_subsets": 4,
+      "source_withdrawals": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "supports": 3
+    },
+    "alternative_support": {
+      "inconsistent_subsets": 3,
+      "nodes": 4,
+      "source_cores": [
+        [
+          "A",
+          "P"
+        ],
+        [
+          "B",
+          "P"
+        ]
+      ],
+      "source_subsets": 8,
+      "source_withdrawals": [
+        [
+          "P"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "supports": 5
+    },
+    "compatible": {
+      "inconsistent_subsets": 0,
+      "nodes": 3,
+      "source_cores": [],
+      "source_subsets": 4,
+      "source_withdrawals": [
+        []
+      ],
+      "supports": 3
+    },
+    "empty_constraints": {
+      "inconsistent_subsets": 0,
+      "nodes": 1,
+      "source_cores": [],
+      "source_subsets": 2,
+      "source_withdrawals": [
+        []
+      ],
+      "supports": 1
+    },
+    "joint_support": {
+      "inconsistent_subsets": 3,
+      "nodes": 4,
+      "source_cores": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "source_subsets": 8,
+      "source_withdrawals": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "supports": 5
+    },
+    "shared_diamond": {
+      "inconsistent_subsets": 1,
+      "nodes": 4,
+      "source_cores": [
+        [
+          "S"
+        ]
+      ],
+      "source_subsets": 2,
+      "source_withdrawals": [
+        [
+          "S"
+        ]
+      ],
+      "supports": 4
+    },
+    "two_disjoint_routes": {
+      "inconsistent_subsets": 7,
+      "nodes": 5,
+      "source_cores": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "source_subsets": 16,
+      "source_withdrawals": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ],
+      "supports": 6
+    }
+  },
+  "counts": {
+    "compatible_subsets": 29,
+    "constraint_cores": 5,
+    "constraint_maxima": 12,
+    "inconsistent_subsets": 15,
+    "nodes": 24,
+    "source_cores": 8,
+    "source_subsets": 44,
+    "source_withdrawals": 13,
+    "supports": 27
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "9ca32ec09f1da8d0c4d10c2e444e3ebae335615522728186af94f7d43eecc18a",
+  "tests": {
+    "P19": 15,
+    "normal_passed": 290,
+    "optimized_passed": 290
+  },
+  "version": "2.0.0"
+}

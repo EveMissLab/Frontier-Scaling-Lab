@@ -1,0 +1,97 @@
+{
+  "body_sha256": "c947f94d225174da92c36df1e2555a2f84937dc9b628c964389299b06c163829",
+  "counts": {
+    "blocked": 3,
+    "invalid": 5,
+    "verified_new": 8,
+    "verified_rebound": 12,
+    "verified_same_binding": 14
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "16645173793f5207f1d2fbc3b90be637d88fdf2b0d7b840d9fc2abaf1b50310e",
+  "snapshots": [
+    {
+      "states": {
+        "BXY": "verified_new",
+        "BXYZ": "verified_new",
+        "CXYZ": "verified_new",
+        "LOWER_XY": "verified_new",
+        "LOWER_XYZ": "verified_new",
+        "NO_CONFLICT": "verified_new"
+      },
+      "version": 0
+    },
+    {
+      "states": {
+        "BXY": "verified_same_binding",
+        "BXYZ": "verified_same_binding",
+        "CXYZ": "verified_same_binding",
+        "LOWER_XY": "verified_same_binding",
+        "LOWER_XYZ": "verified_same_binding",
+        "NO_CONFLICT": "verified_same_binding"
+      },
+      "version": 1
+    },
+    {
+      "states": {
+        "BXY": "verified_rebound",
+        "BXYZ": "verified_rebound",
+        "CXYZ": "verified_rebound",
+        "LOWER_XY": "verified_rebound",
+        "LOWER_XYZ": "verified_rebound",
+        "NO_CONFLICT": "verified_rebound"
+      },
+      "version": 2
+    },
+    {
+      "states": {
+        "BXY": "verified_same_binding",
+        "BXYZ": "verified_rebound",
+        "CXYZ": "invalid",
+        "LOWER_XY": "verified_same_binding",
+        "LOWER_XYZ": "verified_rebound",
+        "NO_CONFLICT": "blocked"
+      },
+      "version": 3
+    },
+    {
+      "states": {
+        "BXY": "verified_same_binding",
+        "BXYZ": "invalid",
+        "CXYZ": "invalid",
+        "LOWER_XY": "verified_same_binding",
+        "LOWER_XYZ": "blocked",
+        "NO_CONFLICT": "blocked"
+      },
+      "version": 4
+    },
+    {
+      "states": {
+        "BXY": "verified_same_binding",
+        "BXYZ": "verified_new",
+        "CXYZ": "verified_new",
+        "LOWER_XY": "verified_same_binding",
+        "LOWER_XYZ": "invalid",
+        "NO_CONFLICT": "invalid"
+      },
+      "version": 5
+    },
+    {
+      "states": {
+        "BXY": "verified_same_binding",
+        "BXYZ": "verified_rebound",
+        "CXYZ": "verified_rebound",
+        "LOWER_XY": "verified_same_binding",
+        "LOWER_XYZ": "verified_rebound",
+        "NO_CONFLICT": "verified_rebound"
+      },
+      "version": 6
+    }
+  ],
+  "tests": {
+    "P08": 16,
+    "normal_passed": 113,
+    "optimized_passed": 113
+  },
+  "version": "0.9.0"
+}

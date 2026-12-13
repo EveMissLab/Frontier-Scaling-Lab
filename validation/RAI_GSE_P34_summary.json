@@ -1,0 +1,16 @@
+{
+  "body_sha256": "cb3f08394176b5619c1b1965e05b7243c7e2112a0ea93ad45dfdbab500925997",
+  "counts": {
+    "cases": 8,
+    "half_grid_pair_map_checks": 600,
+    "projected_laws": 16
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "94d9373290411bdd09f8741b9f465b4f879e7b85f1abed337496b5b45d801ffd",
+  "tests": {
+    "P34": 10,
+    "normal_passed": 503,
+    "optimized_passed": 503
+  },
+  "version": "3.5.0"
+}

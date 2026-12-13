@@ -1,0 +1,51 @@
+{
+  "body_sha256": "9e87e909983197cf4618a7acec4bfec1c1ee368dfc05d2ae6025d00c9ca5134d",
+  "cases": {
+    "balanced_marginals": {
+      "lower": "0",
+      "status": "interval",
+      "upper": "1"
+    },
+    "boundary_point": {
+      "lower": "1",
+      "status": "point",
+      "upper": "1"
+    },
+    "bounded_error": {
+      "lower": "1/2",
+      "status": "interval",
+      "upper": "1"
+    },
+    "constant_target": {
+      "lower": "2",
+      "status": "point",
+      "upper": "2"
+    },
+    "incompatible": {
+      "status": "inconsistent"
+    },
+    "joint_interval": {
+      "lower": "3/8",
+      "status": "interval",
+      "upper": "5/8"
+    },
+    "no_observation": {
+      "lower": "0",
+      "status": "interval",
+      "upper": "1"
+    },
+    "relaxed_boundary": {
+      "lower": "3/4",
+      "status": "interval",
+      "upper": "1"
+    }
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "c11fe23cb461a18cc788a14648fcaf027126b1d5395f215ffd8a7b7923bad738",
+  "tests": {
+    "P06": 15,
+    "normal_passed": 82,
+    "optimized_passed": 82
+  },
+  "version": "0.7.0"
+}

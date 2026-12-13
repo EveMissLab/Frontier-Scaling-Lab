@@ -1,0 +1,175 @@
+{
+  "body_sha256": "ef2812e5a754a78a1ef6a0e20263ff975ce32a92e6c83b0e60573088cd11bdf4",
+  "cases": {
+    "collapse": {
+      "preserved_targets": 1,
+      "probe_statuses": {
+        "compressed": [
+          "not_identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "targets": [
+          "not_identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "with_side": [
+          "not_identified",
+          "not_identified",
+          "not_identified"
+        ]
+      },
+      "ranks": {
+        "compressed": 1,
+        "targets": 1,
+        "with_side": 1
+      },
+      "target_count": 1
+    },
+    "complete_100": {
+      "preserved_targets": 100,
+      "probe_statuses": {
+        "compressed": [
+          "identified",
+          "identified",
+          "identified"
+        ],
+        "targets": [
+          "identified",
+          "identified",
+          "identified"
+        ],
+        "with_side": [
+          "identified",
+          "identified",
+          "identified"
+        ]
+      },
+      "ranks": {
+        "compressed": 4,
+        "targets": 4,
+        "with_side": 4
+      },
+      "target_count": 100
+    },
+    "full_side": {
+      "preserved_targets": 1,
+      "probe_statuses": {
+        "compressed": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "targets": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "with_side": [
+          "identified",
+          "identified",
+          "identified"
+        ]
+      },
+      "ranks": {
+        "compressed": 2,
+        "targets": 2,
+        "with_side": 4
+      },
+      "target_count": 1
+    },
+    "lost_declared_target": {
+      "preserved_targets": 1,
+      "probe_statuses": {
+        "compressed": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "targets": [
+          "identified",
+          "identified",
+          "not_identified"
+        ],
+        "with_side": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ]
+      },
+      "ranks": {
+        "compressed": 2,
+        "targets": 3,
+        "with_side": 2
+      },
+      "target_count": 2
+    },
+    "one_side": {
+      "preserved_targets": 1,
+      "probe_statuses": {
+        "compressed": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "targets": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "with_side": [
+          "identified",
+          "identified",
+          "not_identified"
+        ]
+      },
+      "ranks": {
+        "compressed": 2,
+        "targets": 2,
+        "with_side": 3
+      },
+      "target_count": 1
+    },
+    "redundant_100": {
+      "preserved_targets": 100,
+      "probe_statuses": {
+        "compressed": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "targets": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ],
+        "with_side": [
+          "identified",
+          "not_identified",
+          "not_identified"
+        ]
+      },
+      "ranks": {
+        "compressed": 2,
+        "targets": 2,
+        "with_side": 2
+      },
+      "target_count": 100
+    }
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "bdf6170af36a99d2f5ca1cf31c30286f6d567047321df708a1c5d530c80894f4",
+  "probe_certificates": {
+    "identified": 25,
+    "not_identified": 29
+  },
+  "rank_certificates": 18,
+  "tests": {
+    "P11": 17,
+    "binary_maps": 15,
+    "normal_passed": 162,
+    "optimized_passed": 162
+  },
+  "version": "1.2.0"
+}

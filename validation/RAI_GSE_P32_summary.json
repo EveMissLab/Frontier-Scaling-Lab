@@ -1,0 +1,21 @@
+{
+  "body_sha256": "592132c3ffbd25e38419d9247c0a65f6f5d3adeccd948cc0444a54b7fb9a390b",
+  "counts": {
+    "cases": 7,
+    "coefficients": 58,
+    "hidden_gl3_bases": 96,
+    "inverse_coordinates": 58,
+    "invertible_gl3_bases": 168,
+    "point_pairs": 64,
+    "spectra": 14,
+    "visible_gl3_bases": 72
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "ed94a6fb6eb30bdc440a14aff6987b01948e44401ae6d031d2aa5ce849a36742",
+  "tests": {
+    "P32": 15,
+    "normal_passed": 478,
+    "optimized_passed": 478
+  },
+  "version": "3.3.0"
+}

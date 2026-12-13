@@ -1,0 +1,312 @@
+{
+  "body_sha256": "9b2628a5da78eda0dec1fd12f69db0885de85e80a2a6bd81b83fb3a967ed275e",
+  "counts": {
+    "core_certificates": 19,
+    "events": 24,
+    "maxima_certificates": 50,
+    "minimal_withdrawals": 50,
+    "model_snapshots": 45,
+    "snapshots": 31,
+    "subset_checks": 111
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "94b5cd7f9dc6bcafab7b6157fb511837d58ab920c59eac7761d4d1a7d2104564",
+  "overlapping_cores": [
+    {
+      "active": [],
+      "models": {
+        "broad": {
+          "cores": [],
+          "minimal_withdrawals": [
+            []
+          ],
+          "outcome": "initial_compatible",
+          "prior_remainder_compatible": null,
+          "unhit_prior_cores": null
+        }
+      },
+      "version": 0
+    },
+    {
+      "active": [
+        "X"
+      ],
+      "models": {
+        "broad": {
+          "cores": [],
+          "minimal_withdrawals": [
+            []
+          ],
+          "outcome": "still_compatible",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 1
+    },
+    {
+      "active": [
+        "X",
+        "Y"
+      ],
+      "models": {
+        "broad": {
+          "cores": [],
+          "minimal_withdrawals": [
+            []
+          ],
+          "outcome": "still_compatible",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 2
+    },
+    {
+      "active": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "models": {
+        "broad": {
+          "cores": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ]
+          ],
+          "minimal_withdrawals": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "Z"
+            ]
+          ],
+          "outcome": "newly_excluded",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 3
+    },
+    {
+      "active": [
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "models": {
+        "broad": {
+          "cores": [
+            [
+              "W",
+              "Z"
+            ],
+            [
+              "X",
+              "Y",
+              "Z"
+            ]
+          ],
+          "minimal_withdrawals": [
+            [
+              "Z"
+            ],
+            [
+              "W",
+              "X"
+            ],
+            [
+              "W",
+              "Y"
+            ]
+          ],
+          "outcome": "still_excluded",
+          "prior_remainder_compatible": false,
+          "unhit_prior_cores": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ]
+          ]
+        }
+      },
+      "version": 4
+    },
+    {
+      "active": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "models": {
+        "broad": {
+          "cores": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ]
+          ],
+          "minimal_withdrawals": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "Z"
+            ]
+          ],
+          "outcome": "still_excluded",
+          "prior_remainder_compatible": false,
+          "unhit_prior_cores": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ]
+          ]
+        }
+      },
+      "version": 5
+    },
+    {
+      "active": [
+        "Y",
+        "Z"
+      ],
+      "models": {
+        "broad": {
+          "cores": [],
+          "minimal_withdrawals": [
+            []
+          ],
+          "outcome": "restored",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 6
+    },
+    {
+      "active": [
+        "X2",
+        "Y",
+        "Z"
+      ],
+      "models": {
+        "broad": {
+          "cores": [
+            [
+              "X2",
+              "Y",
+              "Z"
+            ]
+          ],
+          "minimal_withdrawals": [
+            [
+              "X2"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "Z"
+            ]
+          ],
+          "outcome": "newly_excluded",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 7
+    }
+  ],
+  "replacement_new_core": [
+    {
+      "active": [],
+      "models": {
+        "broad": {
+          "cores": [],
+          "minimal_withdrawals": [
+            []
+          ],
+          "outcome": "initial_compatible",
+          "prior_remainder_compatible": null,
+          "unhit_prior_cores": null
+        }
+      },
+      "version": 0
+    },
+    {
+      "active": [
+        "E1"
+      ],
+      "models": {
+        "broad": {
+          "cores": [
+            [
+              "E1"
+            ]
+          ],
+          "minimal_withdrawals": [
+            [
+              "E1"
+            ]
+          ],
+          "outcome": "newly_excluded",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 1
+    },
+    {
+      "active": [
+        "E2"
+      ],
+      "models": {
+        "broad": {
+          "cores": [
+            [
+              "E2"
+            ]
+          ],
+          "minimal_withdrawals": [
+            [
+              "E2"
+            ]
+          ],
+          "outcome": "still_excluded",
+          "prior_remainder_compatible": true,
+          "unhit_prior_cores": []
+        }
+      },
+      "version": 2
+    }
+  ],
+  "tests": {
+    "P17": 16,
+    "normal_passed": 260,
+    "optimized_passed": 260
+  },
+  "transitions": {
+    "initial_compatible": 9,
+    "initial_excluded": 1,
+    "newly_excluded": 9,
+    "restored": 7,
+    "still_compatible": 12,
+    "still_excluded": 7
+  },
+  "version": "1.8.0"
+}

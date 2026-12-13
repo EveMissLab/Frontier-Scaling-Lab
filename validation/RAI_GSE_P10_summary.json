@@ -1,0 +1,413 @@
+{
+  "body_sha256": "9f91e90cb553de97e5ce4ab77536b41f79f408cbbaea78d8f6c118fd95a20468",
+  "cases": {
+    "commuting_loss": {
+      "difference_bounds": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "distribution_agreement": "equal",
+      "paths": [
+        {
+          "composite": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "edge_licenses": [
+            true,
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            4,
+            2,
+            2
+          ],
+          "probe_loss_witness": [
+            0,
+            1
+          ]
+        },
+        {
+          "composite": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "edge_licenses": [
+            true,
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            4,
+            2,
+            2
+          ],
+          "probe_loss_witness": [
+            0,
+            1
+          ]
+        }
+      ],
+      "pointwise_equal": true,
+      "target_agreement": "equal"
+    },
+    "empty_source": {
+      "difference_bounds": [
+        null,
+        null,
+        null
+      ],
+      "distribution_agreement": "empty_source",
+      "paths": [
+        {
+          "composite": [
+            0,
+            1
+          ],
+          "edge_licenses": [
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        },
+        {
+          "composite": [
+            1,
+            0
+          ],
+          "edge_licenses": [
+            false
+          ],
+          "endpoint_licensed": false,
+          "image_sizes": [
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        }
+      ],
+      "pointwise_equal": false,
+      "target_agreement": "empty_source"
+    },
+    "fiber_equal": {
+      "difference_bounds": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "distribution_agreement": "equal",
+      "paths": [
+        {
+          "composite": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "edge_licenses": [
+            true,
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            4,
+            3,
+            3
+          ],
+          "probe_loss_witness": [
+            2,
+            3
+          ]
+        },
+        {
+          "composite": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "edge_licenses": [
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            4,
+            3
+          ],
+          "probe_loss_witness": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pointwise_equal": false,
+      "target_agreement": "equal"
+    },
+    "intermediate_mismatch": {
+      "difference_bounds": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "distribution_agreement": "equal",
+      "paths": [
+        {
+          "composite": [
+            0,
+            1
+          ],
+          "edge_licenses": [
+            false,
+            false
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            2,
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        },
+        {
+          "composite": [
+            0,
+            1
+          ],
+          "edge_licenses": [
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        }
+      ],
+      "pointwise_equal": true,
+      "target_agreement": "equal"
+    },
+    "reversible": {
+      "difference_bounds": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "distribution_agreement": "equal",
+      "paths": [
+        {
+          "composite": [
+            0,
+            1
+          ],
+          "edge_licenses": [
+            true,
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            2,
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        },
+        {
+          "composite": [
+            0,
+            1
+          ],
+          "edge_licenses": [
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        }
+      ],
+      "pointwise_equal": true,
+      "target_agreement": "equal"
+    },
+    "same_target_different_world": {
+      "difference_bounds": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "distribution_agreement": "different",
+      "paths": [
+        {
+          "composite": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "edge_licenses": [
+            true,
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            4,
+            3,
+            3
+          ],
+          "probe_loss_witness": [
+            2,
+            3
+          ]
+        },
+        {
+          "composite": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "edge_licenses": [
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            4,
+            3
+          ],
+          "probe_loss_witness": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pointwise_equal": false,
+      "target_agreement": "equal"
+    },
+    "target_mismatch": {
+      "difference_bounds": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      "distribution_agreement": "different",
+      "paths": [
+        {
+          "composite": [
+            0,
+            1
+          ],
+          "edge_licenses": [
+            true
+          ],
+          "endpoint_licensed": true,
+          "image_sizes": [
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        },
+        {
+          "composite": [
+            1,
+            0
+          ],
+          "edge_licenses": [
+            false
+          ],
+          "endpoint_licensed": false,
+          "image_sizes": [
+            2,
+            2
+          ],
+          "probe_loss_witness": null
+        }
+      ],
+      "pointwise_equal": false,
+      "target_agreement": "different"
+    }
+  },
+  "difference_certificates": 23,
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "fe592c96347f8bf6ca029379f68b6f8815b8311146b1880ce52ee4858ac11709",
+  "tests": {
+    "P10": 16,
+    "normal_passed": 145,
+    "optimized_passed": 145,
+    "three_step_maps": 864
+  },
+  "version": "1.1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "body_sha256": "aa70a87048ec209e9700cf8c671349a35517338cf39d0da04349b1020b23cccd",
+  "counts": {
+    "cases": 7,
+    "maximal_compatible": 10,
+    "minimal_incompatible": 4,
+    "signed_claims": 18,
+    "subsets": 44,
+    "witness_memberships": 68,
+    "worlds": 27
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "4c6fcc0db4fec7fa62357360097fe513f1a29a7e398d048430a9c0312e4becbc",
+  "tests": {
+    "P24": 16,
+    "normal_passed": 366,
+    "optimized_passed": 366
+  },
+  "version": "2.5.0"
+}

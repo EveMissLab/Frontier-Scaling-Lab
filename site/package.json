@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P3A bounded read-only observation evidence preview",
+  "description": "ASIRight P3B indicator definition explorer preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -22,7 +22,8 @@
     "translation:check": "node scripts/check-translations.mjs",
     "discovery:check": "node scripts/check-discovery.mjs",
     "inventory:search": "node scripts/search-inventory.mjs",
-    "observatory:check": "node scripts/check-observatory.mjs"
+    "observatory:check": "node scripts/check-observatory.mjs",
+    "indicators:check": "node scripts/check-indicators.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

@@ -59,9 +59,10 @@ jobs:
       - run: npm run translation:check -- --history-commit 65a92a4e03d4022cea97d885cbb1413d1c733688 --against-commit 3e7a2009883a9ba3f8c202a30eaf50537c71551b
       - run: npm run discovery:check
       - run: npm run observatory:check
+      - run: npm run indicators:check
       - uses: actions/upload-artifact@v4
         with:
-          name: asiright-p3a-observation-${{ matrix.os }}
+          name: asiright-p3b-observation-${{ matrix.os }}
           path: site/observation-receipts/
           if-no-files-found: error
       - run: npm run build
@@ -72,6 +73,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p3a-browser-preview
+          name: asiright-p3b-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore

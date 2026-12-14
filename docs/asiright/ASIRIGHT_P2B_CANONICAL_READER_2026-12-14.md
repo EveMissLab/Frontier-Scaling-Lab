@@ -1,0 +1,15 @@
+# ASIRight P2B — Canonical paper reader and mathematical rendering
+
+Status: engineering preview; no production release, scientific certification or approved translation. Stacked on P2A.
+
+## Scope
+
+Two already-public original RAI-GSE manuscripts selected after reading their source and checking identity against P2A: RAI-GSE-00 (4027 bytes, v0.1.0) and RAI-GSE-06 (5422 bytes, v0.7.0). Original language manually identified as zh-Hant; English navigation titles and status descriptions are editorial metadata only. Source-stated theoretical/finite fixture boundaries remain visible. No approval of remaining 115 research candidates, or any production publication. No new research or source edits. P2A aggregate inventory and zero production approval remain intact; selection is a separate engineering preview allowlist.
+
+- Pinned source commit 3e7a2009883a9ba3f8c202a30eaf50537c71551b, per-record SHA-256, Git blob, byte count and original title must match the inventory. Git tree lookup confirms source blob; reads raw Git objects, no request-controlled manuscript path or remote read. Static .md downloads preserve original bytes.
+- Markdown-it 15.0.3 and KaTeX 0.19.1, exact registry-resolved lock from https://github.com/EveMissLab/Frontier-Scaling-Lab/actions/runs/49275215759, 305 non-root lock entries, six direct deps. SHA-256 acb0a0ff8c5fcaebda7fffceca41346d7e4e084efc80df7f0937f35ed0e7b80a verified on handoff. Prior four Moderate findings remain; High/Critical zero at diagnostic. Security policy unchanged.
+- Markdown headings, paragraphs, lists, tables, code and dollar-delimited formulas rendered as static HTML/native MathML. Raw HTML escaped, live source links/images disabled, no MDX or execution. Bounded input, nesting, formula count/length and KaTeX expansion; trust=false, strict errors, fresh macros and active/state-mutating command restrictions. Reject unsupported display syntax or rendering errors; limited renderer for selected sources, not a general arbitrary-document sanitizer or full TeX implementation. Native MathML supported by modern browsers, not a universal browser compatibility claim.
+- Original H1 displayed separately; deterministic section anchors, table of contents, source status and provenance. EN and zh-Hant interface routes show the same original, suppress paper hreflang until reviewed translations. /papers/index.json lists only selected preview metadata; /research/index.json remains aggregate. Noindex; no live deploy. Build asserts exact downloads, only two .md outputs, formula counts and no unselected source hashes/paths projected.
+- Tests: preview allowlist, raw byte identity, independent delimiter scan, code/dollar isolation, markup/TeX boundaries, metadata, responsive MathML dimensions. Full committed-head cross-platform CI separate.
+
+P1A production dependency gate (four residual Moderate) and FSL missing RAI-GSE receipts remain. No merge, domain, schedule or research-state changes. P2C: reviewed translation lifecycle, source-hash staleness and metadata coverage without editing canonical originals.

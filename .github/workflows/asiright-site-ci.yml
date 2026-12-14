@@ -12,7 +12,27 @@ on:
 permissions:
   contents: read
 jobs:
+  dependency-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+      - name: Validate lock and audit all dependencies (fail closed)
+        run: npm run security:check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asiright-dependency-security
+          path: site/security-reports/
+          if-no-files-found: error
   build:
+    needs: dependency-security
     strategy:
       fail-fast: false
       matrix:
@@ -26,10 +46,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.16.0'
+          node-version-file: site/.nvmrc
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - run: npm ci
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
       - run: npm run verify:build
@@ -39,6 +59,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p1-browser-preview
+          name: asiright-p1a-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore

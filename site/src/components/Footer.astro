@@ -1,0 +1,17 @@
+---
+import { catalog, hrefFor, ui } from '../lib/site.mjs';
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<footer class="site-footer">
+  <div class="container-site footer-inner">
+    <div><strong>EVEMISSLAB · Frontier Scaling Lab</strong><p>{t.footer}</p><p>{t.legal}</p></div>
+    <div class="footer-links">
+      <a href={catalog.repository}>GitHub</a>
+      <a href={catalog.sister}>AGIRight.org</a>
+      <a href={hrefFor('methodology',lang)}>{t.method}</a>
+      <a href="/ai/manifest.json">JSON</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>

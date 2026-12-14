@@ -1,0 +1,31 @@
+---
+import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
+import DomainCards from './DomainCards.astro';
+import NewsCards from './NewsCards.astro';
+const { lang, route } = Astro.props;
+const t = ui[lang];
+---
+<section class="page-heading">
+  <div class="container-site">
+    <p class="kicker">{pick(route.kicker,lang)}</p>
+    <h1>{pick(route.title,lang)}</h1>
+    <p class="lead">{pick(route.description,lang)}</p>
+    <div><span class="status">{t.preview}</span></div>
+  </div>
+</section>
+<div class="container-site">
+  <section class="section prose"><p>{pick(route.body,lang)}</p></section>
+  {route.kind === 'research' && <section class="section"><h2 class="section-title">{t.domains}</h2><DomainCards lang={lang} /></section>}
+  {route.kind === 'news' && <section class="section"><h2 class="section-title">{t.periods}</h2><NewsCards lang={lang} /></section>}
+  {route.kind === 'period' && <section class="section prose"><p class="status">{t.notPublished}</p><a href={hrefFor('news',lang)}>{t.allNews}</a></section>}
+  {(route.kind === 'methodology' || route.kind === 'observatory') && <section class="section"><h2 class="section-title">{t.limits}</h2><div class="card-grid">{catalog.evidence.map(item => <article class="research-card"><h3>{pick(item.title,lang)}</h3><p>{pick(item.description,lang)}</p></article>)}</div></section>}
+  {route.kind === 'about' && <section class="section split">
+    <a class="research-card" href={catalog.repository}><h2>Frontier Scaling Lab</h2><p>{t.source}</p></a>
+    <a class="research-card" href={catalog.sister}><h2>AGIRight.org</h2><p>{t.sister}</p></a>
+  </section>}
+  <section class="section actions">
+    <a class="btn" href={hrefFor('',lang)}>{t.back}</a>
+    {route.slug !== 'methodology' && <a class="btn" href={hrefFor('methodology',lang)}>{t.method}</a>}
+    <a class="btn" href={catalog.repository}>{t.source}</a>
+  </section>
+</div>

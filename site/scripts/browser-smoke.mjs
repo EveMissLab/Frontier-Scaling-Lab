@@ -1,0 +1,70 @@
+// Chromium CDP smoke: no extra package or browser download.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdtempSync, readFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { join, resolve, extname, sep } from 'node:path';
+import { tmpdir } from 'node:os';
+import { setTimeout as delay } from 'node:timers/promises';
+import { variants } from '../src/lib/site.mjs';
+const root=resolve('dist');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json','.txt':'text/plain'};
+const server=createServer((req,res)=>{
+  try{
+    const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const f=resolve(root,'.'+p+(p.endsWith('/')?'index.html':''));
+    if(!f.startsWith(root+sep)) {res.writeHead(403).end();return;}
+    res.writeHead(200,{'Content-Type':types[extname(f)]||'application/octet-stream'}).end(readFileSync(f));
+  }catch{res.writeHead(404).end('missing');}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
+const profile=mkdtempSync(join(tmpdir(),'asiright-chrome-'));
+let chrome,ws;
+try {
+  chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+  let launchError; chrome.on('error',e=>{launchError=e;});
+  const portFile=join(profile,'DevToolsActivePort');
+  for(let i=0;i<100&&!existsSync(portFile);i++){if(launchError) throw launchError;if(chrome.exitCode!==null)throw Error('Chrome exited');await delay(100);}
+  const port=readFileSync(portFile,'utf8').split('\n')[0];
+  const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+  ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+  await new Promise((res,rej)=>{ws.addEventListener('open',res,{once:true});ws.addEventListener('error',rej,{once:true});});
+  let id=0;const pending=new Map();
+  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}});
+  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},10000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});
+  const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+  await cdp('Page.enable');
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  const widths=[390,1280];let checked=0;
+  for(const width of widths){
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+    for(const item of variants()){
+      const url=origin+item.href;
+      await cdp('Page.navigate',{url});
+      let ready=false;
+      for(let i=0;i<100;i++){
+        if(await evaluate('location.href === '+JSON.stringify(url)+' && document.readyState === "complete"')){ready=true;break;}
+        await delay(50);
+      }
+      assert.ok(ready,'load '+url);
+      const state=await evaluate('({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll("h1").length,lang:document.documentElement.lang,main:!!document.querySelector("#main-content"),nav:document.querySelectorAll("nav a").length,css:getComputedStyle(document.body).backgroundColor})');
+      assert.ok(state.scroll<=state.width+1,'horizontal overflow '+width+' '+item.href+' '+JSON.stringify(state));
+      assert.equal(state.h1,1);assert.equal(state.lang,item.lang==='zh'?'zh-Hant':'en');assert.ok(state.main&&state.nav>=7);
+      assert.equal(state.css,'rgb(246, 245, 240)','stylesheet loaded');
+      checked++;
+      if(!item.route.slug){
+        const shot=await cdp('Page.captureScreenshot',{format:'png'});
+        mkdirSync('browser-artifacts',{recursive:true});
+        const {writeFileSync}=await import('node:fs');
+        writeFileSync('browser-artifacts/'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));
+      }
+    }
+  }
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,widths,reduced_motion:true,screenshots:4}));
+} finally {
+  if(ws)ws.close();
+  if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}
+  server.close();
+  try{rmSync(profile,{recursive:true,force:true});}catch{}
+}

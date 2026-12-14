@@ -1,0 +1,9 @@
+---
+import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
+const { lang, linked = false } = Astro.props;
+---
+<div class="card-grid">
+  {catalog.domains.map(domain => linked ?
+    <a class="research-card" href={hrefFor('research',lang) + '#' + domain.id}><p class="kicker">{domain.id}</p><h3>{pick(domain.title,lang)}</h3><p>{pick(domain.description,lang)}</p></a>
+    : <article class="research-card" id={domain.id}><p class="kicker">{domain.id}</p><h3>{pick(domain.title,lang)}</h3><p>{pick(domain.description,lang)}</p><span class="status">P2 · {ui[lang].upcoming}</span></article>)}
+</div>

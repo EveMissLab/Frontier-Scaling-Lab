@@ -6,6 +6,8 @@ import { papers, readerIndex, paperFor } from '../src/lib/reader-catalog.mjs';
 import { readPaper } from '../src/lib/reader-source.mjs';
 import { translationFor, translationIndex } from '../src/lib/translation-catalog.mjs';
 import { readTranslation } from '../src/lib/translation-source.mjs';
+import { buildDiscovery } from '../src/lib/discovery-source.mjs';
+import { validateDiscoveryIndex } from '../src/lib/discovery-search.mjs';
 import { renderPaper } from '../src/lib/paper-renderer.mjs';
 import { catalog, variants, canonicalFor, htmlLang, hrefFor, manifest } from '../src/lib/site.mjs';
 const inventorySummary = JSON.parse(readFileSync('src/data/research-inventory-summary.json','utf8'));
@@ -49,7 +51,7 @@ for(const {lang,route,href,path} of items){
   }
 }
 const htmlFiles=walk(dist).filter(p=>p.endsWith('.html')).map(p=>relative(dist,p).replaceAll('\\','/'));
-assert.equal(htmlFiles.length,items.length+1,'expected 28 content pages and 404');
+assert.equal(htmlFiles.length,items.length+1,'expected 30 content pages and 404');
 assert.ok(read('404.html').includes('noindex, nofollow'));
 assert.ok(read('robots.txt').includes('Disallow: /'));
 assert.ok(read('_headers').includes('X-Robots-Tag: noindex, nofollow'));
@@ -61,6 +63,18 @@ assert.deepEqual(map.action_endpoints,[]);
 assert.equal(map.research_inventory,'/research/index.json');
 assert.equal(map.paper_reader,'/papers/index.json');
 assert.equal(map.translation_registry,'/translations/index.json');
+assert.equal(map.research_search,'/search/index.json');
+assert.equal(map.research_archive,'/archive/index.json');
+const discovery=buildDiscovery();
+assert.deepEqual(validateDiscoveryIndex(JSON.parse(read('search/index.json'))),discovery.index);
+assert.deepEqual(JSON.parse(read('archive/index.json')),discovery.archive);
+for(const lang of ['en','zh']){
+  const prefix=lang==='zh'?'zh/':'';
+  const searchPage=read(prefix+'search/index.html'),archivePage=read(prefix+'archive/index.html');
+  assert.ok(searchPage.includes('id="discovery-search"')&&searchPage.includes('id="discovery-form"'));
+  for(const r of discovery.index.records)assert.ok(searchPage.includes('data-discovery-id="'+r.id+'"'),'missing search record '+r.id);
+  for(const r of [...discovery.archive.series,...discovery.archive.timeline,...discovery.archive.relations])assert.ok(archivePage.includes('id="'+r.id+'"'),'missing archive anchor '+r.id);
+}
 assert.deepEqual(JSON.parse(read('translations/index.json')),translationIndex(papers));
 assert.deepEqual(JSON.parse(read('papers/index.json')),readerIndex());
 for(const p of papers){const bytes=readFileSync(join(dist,p.download_url.slice(1)));assert.ok(bytes.equals(readPaper(p.id).bytes),'original download differs '+p.id);assert.equal(createHash('sha256').update(bytes).digest('hex'),p.source_sha256);}
@@ -85,4 +99,4 @@ for(const f of walk(dist)){
   }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }
-console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:6,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));
+console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:8,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));

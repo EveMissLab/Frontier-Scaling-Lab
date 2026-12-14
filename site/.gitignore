@@ -11,3 +11,4 @@ observation-receipts/
 !.env.example
 .dev.vars*
 .wrangler/
+beta-receipts/

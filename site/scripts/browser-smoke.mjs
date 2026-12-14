@@ -1,25 +1,17 @@
 // Chromium CDP smoke: no extra package or browser download.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { createServer } from 'node:http';
+import {readBundle,startPreview} from './preview-http.mjs';
+import {checkPolicyFiles} from '../src/lib/beta-preflight.mjs';
 import { mkdtempSync, readFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
-import { join, resolve, extname, sep } from 'node:path';
+import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
 import { variants } from '../src/lib/site.mjs';
 import { paperFor } from '../src/lib/reader-catalog.mjs';
-const root=resolve('dist');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json','.txt':'text/plain'};
-const server=createServer((req,res)=>{
-  try{
-    const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-    const f=resolve(root,'.'+p+(p.endsWith('/')?'index.html':''));
-    if(!f.startsWith(root+sep)) {res.writeHead(403).end();return;}
-    res.writeHead(200,{'Content-Type':types[extname(f)]||'application/octet-stream'}).end(readFileSync(f));
-  }catch{res.writeHead(404).end('missing');}
-});
-await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin='http://127.0.0.1:'+server.address().port;
+const files=readBundle('dist');
+const rules=checkPolicyFiles(files.get('_headers').toString(),files.get('robots.txt').toString());
+const {server,origin}=await startPreview(files,rules);
 const profile=mkdtempSync(join(tmpdir(),'asiright-chrome-'));
 let chrome,ws;
 try {
@@ -35,6 +27,12 @@ try {
   ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}});
   const cdp=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},10000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+  const press=async(key,virtual)=>{
+    const params={key,code:key,windowsVirtualKeyCode:virtual,nativeVirtualKeyCode:virtual};
+    await cdp('Input.dispatchKeyEvent',{...params,type:'keyDown',...(key==='Enter'?{text:'\r'}:{})});
+    await cdp('Input.dispatchKeyEvent',{...params,type:'keyUp'});
+  };
+  let keyboardChecks=0,noScriptChecks=0;
   await cdp('Page.enable');
   const verifyCjk=process.env.ASIRIGHT_CHECK_CJK==='1';
   if(verifyCjk){await cdp('DOM.enable');await cdp('CSS.enable');}
@@ -57,6 +55,18 @@ try {
       assert.ok(state.scroll<=state.width+1,'horizontal overflow '+width+' '+item.href+' '+JSON.stringify(state));
       assert.equal(state.h1,1);assert.equal(state.lang,item.lang==='zh'?'zh-Hant':'en');assert.ok(state.main&&state.nav>=7);
       assert.equal(state.css,'rgb(246, 245, 240)','stylesheet loaded');
+      const access=await evaluate(`(()=>{
+        const named=el=>Boolean(el.textContent.trim()||el.getAttribute('aria-label')?.trim()||el.querySelector('img[alt]:not([alt=""])'));
+        return {
+          landmarks:document.querySelectorAll('main#main-content').length===1&&
+            [...document.querySelectorAll('header nav')].every(n=>n.getAttribute('aria-label')?.trim()),
+          alternatives:!document.querySelector('img:not([alt])'),
+          naturalOrder:![...document.querySelectorAll('[tabindex]')].some(el=>el.tabIndex>0),
+          links:[...document.querySelectorAll('a[href]')].every(named),
+          reduced:matchMedia('(prefers-reduced-motion: reduce)').matches&&getComputedStyle(document.documentElement).scrollBehavior==='auto'
+        };
+      })()`);
+      assert.deepEqual(access,{landmarks:true,alternatives:true,naturalOrder:true,links:true,reduced:true},item.href+' accessibility');
       checked++;
       if(item.route.kind==='paper'){
         const p=paperFor(item.route.paperId);
@@ -162,9 +172,51 @@ try {
         const {writeFileSync}=await import('node:fs');
         writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',png);screenshots++;
       }
+      await press('Tab',9);
+      const skip=await evaluate(`(()=>{
+        const link=document.activeElement,box=link.getBoundingClientRect();
+        return link.matches('a.skip[href="#main-content"]')&&box.top>=0&&box.bottom<=innerHeight&&
+          box.left>=0&&box.right<=innerWidth&&getComputedStyle(link).outlineStyle!=='none';
+      })()`);
+      assert.ok(skip,'first Tab must show an outlined skip link '+url);
+      await press('Enter',13);
+      for(let i=0;i<20;i++){
+        if(await evaluate('document.activeElement.id==="main-content"'))break;
+        await delay(25);
+      }
+      assert.ok(await evaluate('document.activeElement.id==="main-content"&&location.hash==="#main-content"'),
+        'skip link did not focus main '+url);
+      keyboardChecks++;
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,report_archive_interactions:reportArchiveChecked,cjk_viewport_checks:cjkChecks,cjk_platform_fonts:[...cjkFamilies].sort(),widths,reduced_motion:true,screenshots}));
+  // Exercise server-rendered fallback at a narrow viewport without running page scripts.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:320,height:800,deviceScaleFactor:1,mobile:false});
+  await cdp('Emulation.setScriptExecutionDisabled',{value:true});
+  for(const item of variants()){
+    const url=origin+item.href;
+    await cdp('Page.navigate',{url});
+    let loaded=false;
+    for(let i=0;i<100;i++){
+      const {root}=await cdp('DOM.getDocument',{depth:0});
+      if(root.documentURL===url){
+        const {nodeId}=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'footer'});
+        if(nodeId){
+          const main=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'main#main-content h1'});
+          assert.ok(main.nodeId,'missing static heading '+url);
+          const {model}=await cdp('DOM.getBoxModel',{nodeId:main.nodeId});
+          assert.ok(model.height>0&&model.width>0,'hidden fallback '+url);
+          const metrics=await cdp('Page.getLayoutMetrics');
+          assert.ok(metrics.cssContentSize.width<=321,'320px overflow '+url+' '+metrics.cssContentSize.width);
+          loaded=true;break;
+        }
+      }
+      await delay(40);
+    }
+    assert.ok(loaded,'no-script fallback '+url);noScriptChecks++;
+  }
+  assert.equal(keyboardChecks,checked);
+  assert.equal(noScriptChecks,variants().length);
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,keyboard_checks:keyboardChecks,no_script_320px_checks:noScriptChecks,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,report_archive_interactions:reportArchiveChecked,cjk_viewport_checks:cjkChecks,cjk_platform_fonts:[...cjkFamilies].sort(),widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

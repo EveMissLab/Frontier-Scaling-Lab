@@ -5,3 +5,5 @@ src/data/research-inventory-summary.json text eol=lf
 translations/**/*.md text eol=lf
 translations/*.json text eol=lf
 news/*.json text eol=lf
+# Cross-platform dependency verification uses the exact lockfile bytes.
+package-lock.json text eol=lf

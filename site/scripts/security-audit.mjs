@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { validateLock, assessAudit } from '../src/lib/security-policy.mjs';
 
 const release = process.argv.slice(2).includes('--release');
@@ -15,6 +15,8 @@ const receipt = {
 };
 const save = () => writeFileSync(dir+'/receipt.json',JSON.stringify(receipt,null,2)+'\n');
 try {
+  receipt.source_commit=execFileSync('git',['rev-parse','--verify','HEAD'],{encoding:'utf8'}).trim();
+  receipt.workflow_run=process.env.GITHUB_RUN_ID??null;
   const pkg=JSON.parse(readFileSync('package.json','utf8'));
   const lockBytes=readFileSync('package-lock.json');
   receipt.lock_sha256=createHash('sha256').update(lockBytes).digest('hex');

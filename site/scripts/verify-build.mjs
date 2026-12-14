@@ -9,6 +9,7 @@ import { readTranslation } from '../src/lib/translation-source.mjs';
 import { buildDiscovery } from '../src/lib/discovery-source.mjs';
 import { buildObservatory } from '../src/lib/observation-source.mjs';
 import { buildHistory, historyPaths } from '../src/lib/history-source.mjs';
+import { assertNewsSourceIsolation } from './news-disclosure.mjs';
 import { buildNewsIndex, readNewsRegistry } from '../src/lib/news-source.mjs';
 import { buildReportIndex, buildReports, buildArchiveIndex, buildArchive } from '../src/lib/report-source.mjs';
 import { validateHistoryModel } from '../src/lib/history-model.mjs';
@@ -177,7 +178,7 @@ for(const f of walk(dist)){
   if(/\.(html|json|js|txt|css|map)$/.test(rel)){
     const body=readFileSync(f,'utf8');
     assert.ok(!body.includes(privateArchive.archive_sha256)&&!body.includes('shared_different_revision')&&!body.includes('calendar_breakdowns'),'internal report archive leaked: '+rel);
-    for(const source of internalNews.sources)assert.ok(!body.includes(source.id)&&!body.includes(source.url),'candidate source leaked: '+rel);
+    assertNewsSourceIsolation(rel,body,internalNews.sources,history);
     for(const r of internalReports)assert.ok(![r.id,r.report_sha256,r.selection_sha256,r.title.en,r.title.zh,r.registry_commit,r.registry_sha256].some(value=>body.includes(value)),'unpublished report leaked: '+rel+' '+r.id);
     for(const e of internalNews.events)for(const v of e.revisions)assert.ok(!body.includes(e.id)&&!body.includes(v.title.en)&&!body.includes(v.title.zh)&&!body.includes(v.summary.en)&&!body.includes(v.summary.zh),'unapproved news record leaked: '+rel+' '+e.id);
     for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview&&!historyPaths.includes(x.path)))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);

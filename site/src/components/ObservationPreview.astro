@@ -1,0 +1,68 @@
+---
+import {buildObservatory} from '../lib/observation-source.mjs';
+import {evidenceClasses} from '../lib/observation-policy.mjs';
+import {hrefFor} from '../lib/site.mjs';
+const {lang}=Astro.props;
+const {index}=buildObservatory();
+const zh=lang==='zh', c=index.counts;
+const t=zh?{
+ inventory:'固定來源盤點',files:'來源檔案',selected:'選定來源',indicators:'未測量指標',measured:'獨立實測（本投影）',classes:'指標定義與缺值',assertions:'已收錄的來源聲明',scenarios:'情境設定（非估算結果）',sources:'選定來源與雜湊',source:'來源',history:'事件／生效日期',published:'來源發布日期',captured:'首次收錄日期',price:'歷史推出時報價',input:'輸入',output:'輸出',recorded:'紀錄時間',noValue:'未測量（null）',limit:'來源聲明未由本網站重新查證；歷史報價不是現行價格。未測量值不是零。情境設定沒有執行估算。',index:'機器可讀觀測索引',evidence:'實驗與驗證回執',sourceStatus:'來源自述狀態',unit:'單位',classification:'候選檔案分類',candidate:'分類僅依檔案類型及命名，非逐份科學審查。',notComputed:'尚未計算／測量',fsl:'固定 FSL 版本'
+}:{inventory:'Pinned source inventory',files:'Source files',selected:'Selected sources',indicators:'Unmeasured indicators',measured:'Independent measurements (this projection)',classes:'Indicator definitions and missingness',assertions:'Recorded source assertions',scenarios:'Scenario configurations (not estimates)',sources:'Selected sources and digests',source:'Source',history:'Event / effective date',published:'Source publication date',captured:'First captured date',price:'Historical launch quote',input:'Input',output:'Output',recorded:'Recorded at',noValue:'Unmeasured (null)',limit:'External assertions were not rechecked by this site. Historical quotes are not current prices. Null is not zero. No scenario estimate was computed.',index:'Machine-readable observation index',evidence:'Experiments and validation receipts',sourceStatus:'Source-stated status',unit:'Unit',classification:'Candidate file classes',candidate:'Filename/type classification only, not item-level scientific review.',notComputed:'Not computed / measured',fsl:'Pinned FSL revision'};
+const stats=[[t.files,c.source_files],[t.selected,c.selected_sources],[t.indicators,c.unmeasured_indicators],[t.measured,c.independent_measurements]];
+const classLabel=x=>evidenceClasses[x]?.[lang]??x;
+const statusLabels=zh?{not_measured:'未測量',not_assessed:'未評估',unclassified:'未分類'}:{not_measured:'Not measured',not_assessed:'Not assessed',unclassified:'Unclassified'};
+const selected=id=>index.sources.find(s=>s.id===id);
+---
+<section class="section" id="observation-inventory">
+  <div class="section-title"><p class="kicker">P3A / SOURCE INVENTORY</p><h2>{t.inventory}</h2><p>{t.limit}</p></div>
+  <div class="card-grid observation-stats">
+    {stats.map(([name,n])=><article class="research-card"><p class="kicker">{name}</p><h3>{n}</h3></article>)}
+  </div>
+  <p style="margin-top:1rem"><strong>{t.fsl}</strong> <code>{index.source_commit}</code></p>
+  <div class="actions" style="margin-top:1rem"><a class="btn" href="/observatory/index.json">{t.index}</a><a class="btn" href={hrefFor('experiments',lang)}>{t.evidence}</a></div>
+  <details style="margin-top:1rem"><summary>{t.classification}</summary><p>{t.candidate}</p><dl class="observation-meta">{Object.entries(index.candidate_file_classes).map(([k,v])=><><dt>{k}</dt><dd>{v}</dd></>)}</dl></details>
+</section>
+<section class="section" id="observation-indicators">
+  <div class="section-title"><h2>{t.classes}</h2></div>
+  <div class="split">
+    {index.indicator_catalogs.map(cat=><article class="research-card" data-indicator-catalog={cat.id}>
+      <h3>{cat.id} · {cat.version}</h3><p class="status">{classLabel('unmeasured_definition')}</p><p>{cat.count} · {t.noValue}</p>
+      <dl class="observation-meta">{Object.entries(cat.status_counts).map(([k,v])=><><dt>{statusLabels[k]}</dt><dd>{v}</dd></>)}</dl>
+      <p>{t.sourceStatus}: <span lang="en">{cat.source_status}</span></p>
+      <a href={selected(cat.source_id).repository_url}>{t.source}</a>
+      <details><summary>{zh?'全部指標':'All indicator definitions'}</summary><div class="observation-table"><table><thead><tr><th>ID</th><th>{zh?'原始中文標籤':'Original Chinese label'}</th><th>{zh?'狀態':'Status'}</th><th>{zh?'值':'Value'}</th></tr></thead><tbody>{cat.entries.map(r=><tr data-indicator-id={cat.id+'-'+r.id}><td>{r.id}</td><td lang="zh-Hant">{r.label_zh}</td><td>{statusLabels[r.status]}</td><td data-null-value="true">null</td></tr>)}</tbody></table></div></details>
+    </article>)}
+  </div>
+</section>
+<section class="section" id="observation-assertions">
+  <div class="section-title"><h2>{t.assertions}</h2><p>{t.limit}</p></div>
+  <div class="observation-list">
+    {index.assertions.map(a=><article class="research-card" data-observation-class={a.evidence_class}>
+      <span class="status">{classLabel(a.evidence_class)}</span><h3>{a.subject}</h3>
+      <p lang="en">{a.claim}</p>
+      {a.evidence_class==='provider_assertion'&&<><p><strong>{String(a.value)}</strong> · {a.unit}</p><p>{t.recorded}: {a.recorded_at}</p></>}
+      {a.evidence_class==='recorded_public_assertion'&&<><dl class="observation-meta"><dt>{t.history}</dt><dd>{a.event_effective_on}</dd><dt>{t.published}</dt><dd>{a.published_on}</dd><dt>{t.captured}</dt><dd>{a.first_captured_on}</dd></dl>
+      {a.price&&<p>{t.price}: {t.input} USD {a.price.input} / {t.output} USD {a.price.output} · {zh?'每百萬 tokens':'per million tokens'}</p>}</>}
+      <p lang="en">{a.limit}</p><div class="actions"><a href={a.source_url}>{zh?'原始外部來源（未重新查證）':'External source (not rechecked)'}</a><a href={selected(a.source_id).repository_url}>{zh?'FSL 收錄紀錄':'FSL recorded source'}</a></div>
+    </article>)}
+  </div>
+</section>
+<section class="section" id="observation-scenarios">
+  <div class="section-title"><h2>{t.scenarios}</h2></div>
+  <div class="card-grid">{index.scenarios.map(s=><article class="research-card" data-scenario-id={s.id}><span class="status">{classLabel(s.evidence_class)}</span><h3>{s.id}</h3><p lang="en">{s.description}</p><p>{s.target_year??'—'} · {s.as_of}</p><p>{t.notComputed}: null</p><a href={selected(s.source_id).repository_url}>{t.source}</a></article>)}</div>
+</section>
+<section class="section" id="observation-sources">
+  <h2 class="section-title">{t.sources}</h2>
+  <div class="observation-list">{index.sources.map(s=><article class="research-card" data-observation-source={s.id}><h3>{s.id}</h3><p>{classLabel(s.evidence_class)} · {s.bytes} bytes</p><a href={s.repository_url}>{s.path}</a><p>SHA-256 <code>{s.sha256}</code></p><p>Git blob <code>{s.git_blob_sha}</code></p></article>)}</div>
+</section>
+<style>
+.observation-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.observation-list{display:grid;gap:1rem}
+.observation-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem .6rem;font-size:.85rem}
+.observation-meta dt{font-weight:600}.observation-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.observation-table{overflow:auto;max-width:100%;margin-top:.6rem;font-size:.8rem}
+.observation-table th,.observation-table td{border:1px solid var(--line);padding:.4rem;text-align:left;vertical-align:top}
+.observation-table td:first-child{white-space:nowrap}
+details summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.observation-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

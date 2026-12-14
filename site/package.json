@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P2D bounded bilingual research discovery preview",
+  "description": "ASIRight P3A bounded read-only observation evidence preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -21,7 +21,8 @@
     "reader:check": "node scripts/check-reader.mjs",
     "translation:check": "node scripts/check-translations.mjs",
     "discovery:check": "node scripts/check-discovery.mjs",
-    "inventory:search": "node scripts/search-inventory.mjs"
+    "inventory:search": "node scripts/search-inventory.mjs",
+    "observatory:check": "node scripts/check-observatory.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

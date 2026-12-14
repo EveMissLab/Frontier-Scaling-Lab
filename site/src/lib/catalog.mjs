@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P2B",
+  "stage": "P2C",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -54,8 +54,8 @@ export const catalog = {
         "zh": "01 / 研究"
       },
       "body": {
-        "en": "The fixed-source inventory is complemented by two explicitly selected original-language manuscript reader previews. No production publication or scientific certification is implied.",
-        "zh": "固定來源索引新增兩份明確選定的原語言論文閱讀預覽，不代表正式發布或科學認證。"
+        "en": "Two selected research manuscripts now have original Chinese and English draft reading views. Source identity and structural checks do not constitute translation or scientific approval.",
+        "zh": "兩份選定研究原稿現有繁中原文與英文初稿閱讀介面；來源身分及結構檢查不等同翻譯審查或科學認證。"
       }
     },
     {
@@ -214,8 +214,8 @@ export const catalog = {
         "zh": "05 / 典藏"
       },
       "body": {
-        "en": "The aggregate inventory remains separate from the two reader previews. No private or external repository is automatically imported.",
-        "zh": "候選索引與兩份閱讀預覽分離；不自動匯入私人或外部倉庫。"
+        "en": "The aggregate candidate inventory remains separate from the two source-bound translation drafts. No private or external repository is automatically imported.",
+        "zh": "候選索引與兩份來源綁定英文譯文分離；不自動匯入私人或外部倉庫。"
       }
     },
     {
@@ -234,8 +234,8 @@ export const catalog = {
         "zh": "06 / 方法"
       },
       "body": {
-        "en": "P2B verifies source identity and bounded rendering. Rendering is not a proof of the research or a translation review.",
-        "zh": "P2B 驗證來源身分與受控渲染；公式顯示不代表研究證明或翻譯審查。"
+        "en": "P2C verifies source identity, translation revision bytes and structural fidelity. Translation review, scientific validation and production release are separate gates.",
+        "zh": "P2C 驗證來源身分、譯文版本位元組與結構一致性；翻譯審查、科學驗證和正式發布是不同關卡。"
       }
     },
     {

@@ -16,7 +16,7 @@ export function translationIndex(papers){
       paper_id:p.id,id:r.id,locale:r.locale,revision:r.revision,title:r.title,state:x.state,lifecycle:x.lifecycle,source_current:x.source_current,
       preview_eligible:x.preview_eligible,production_approved:false,scientific_review:false,translation_review:x.state==='reviewed',
       source:{...r.source},translation:{...r.translation},previous_revision:r.previous_revision,
-      events:r.events.map(e=>({...e})),
+      events:r.events.map(e=>({id:e.id,type:e.type,date:e.date,source_sha256:e.source_sha256,translation_sha256:e.translation_sha256,actor:e.actor,scope:e.scope??null})),
       download:x.preview_eligible?r.download_url:null,
       interfaces:{en:'/papers/'+p.id+'/',zh:'/zh/papers/'+p.id+'/'},
       current_source:{commit:p.source_commit,version:p.version,sha256:p.source_sha256},

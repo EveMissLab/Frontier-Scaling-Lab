@@ -97,6 +97,8 @@ export function evaluateAudit({pkg,lockBytes,receipt,raw,commit}){
   assert.match(commit,/^[a-f0-9]{40}$/);
   assert.equal(receipt.source_commit,commit,'dependency receipt belongs to another checkout');
   assert.equal(receipt.schema_version,'0.1.0');
+  assert.ok(typeof receipt.observed_at==='string'&&Number.isFinite(Date.parse(receipt.observed_at))&&
+    new Date(receipt.observed_at).toISOString()===receipt.observed_at,'invalid audit timestamp');
   assert.equal(receipt.registry,'https://registry.npmjs.org/');
   assert.equal(receipt.site_release_authorized,false);
   assert.equal(receipt.npm_exit_code,0);

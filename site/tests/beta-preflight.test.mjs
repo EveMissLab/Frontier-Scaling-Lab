@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,readdirSync,rmSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {assessAudit,validateLock} from '../src/lib/security-policy.mjs';
 import {checkWorker, checkPolicyFiles, checkArtifact, evaluateAudit, rehearse, decision,
@@ -20,6 +22,7 @@ function audit(n=0){
   const raw={auditReportVersion:2,metadata:{vulnerabilities:counts},
     vulnerabilities:n?{sample:{name:'sample',severity:'moderate',isDirect:false,range:'*',via:[]}}:{}};
   const receipt={schema_version:'0.1.0',source_commit:commit,registry:'https://registry.npmjs.org/',
+    observed_at:'2026-12-14T23:00:00.000Z',
     site_release_authorized:false,npm_exit_code:0,lock_sha256:sha(lockBytes),lock:validateLock(pkg,JSON.parse(lockBytes)),
     ...assessAudit(raw,0)};
   return {pkg,lockBytes,raw,receipt,commit};
@@ -67,6 +70,24 @@ test('preview residuals are recomputed from the raw audit and block release',()=
   const security=evaluateAudit(audit(1));
   assert.equal(security.preview,'PASS_WITH_RESIDUAL');assert.equal(security.release,'BLOCKED');
   assert.equal(evaluateAudit(audit()).release,'PASS');
+});
+test('missing or invalid audit timestamps cannot become evidence',()=>{
+  for(const stamp of [undefined,null,'2026-04-31T00:00:00.000Z','not a date']){
+    const a=audit();a.receipt.observed_at=stamp;
+    assert.throws(()=>evaluateAudit(a),/audit timestamp/);
+  }
+});
+test('a failed retry clears prior preview receipts before reading the build',()=>{
+  const cwd=mkdtempSync(join(process.cwd(),'.beta-retry-'));
+  try{
+    const dir=join(cwd,'beta-receipts');
+    mkdirSync(dir);
+    for(const name of ['manifest','contract','preflight'])writeFileSync(join(dir,name+'.json'),'{"preview":"PASS"}');
+    const result=spawnSync(process.execPath,[resolve('scripts/beta-preflight.mjs')],{cwd,encoding:'utf8'});
+    assert.equal(result.status,1);
+    assert.match(result.stderr,/ENOENT.*dist/);
+    assert.deepEqual(readdirSync(dir),[]);
+  }finally{rmSync(cwd,{recursive:true,force:true});}
 });
 test('a stale lock, wrong checkout, edited severity or falsely promoted review cannot pass',()=>{
   for(const patch of [{lock_sha256:'0'.repeat(64)},{source_commit:'0'.repeat(40)},

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {lstatSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {manifest} from '../src/lib/site.mjs';
 import {readerIndex,papers} from '../src/lib/reader-catalog.mjs';
 import {translationIndex} from '../src/lib/translation-catalog.mjs';
@@ -12,11 +12,12 @@ import {readBundle,startPreview} from './preview-http.mjs';
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&args[0]!=='--require-release'))throw Error('Unknown preflight argument');
 const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
-const checkout=execFileSync('git',['rev-parse','--verify','HEAD'],{encoding:'utf8'}).trim();
-const model=manifest(),files=readBundle('dist'),resources=publicResources(model);
 const resultDir='beta-receipts';
 mkdirSync(resultDir,{recursive:true});
+assert.ok(lstatSync(resultDir).isDirectory(),'expected a regular receipt directory');
 for(const name of ['manifest','preflight','contract'])rmSync(resultDir+'/'+name+'.json',{force:true});
+const checkout=execFileSync('git',['rev-parse','--verify','HEAD'],{encoding:'utf8'}).trim();
+const model=manifest(),files=readBundle('dist'),resources=publicResources(model);
 const bundle=verifyBundle(files,model);
 const get=path=>JSON.parse(files.get(path).toString('utf8'));
 const rules=checkPolicyFiles(files.get('_headers').toString(),files.get('robots.txt').toString());
@@ -85,7 +86,7 @@ const contract={stage:'P5A',schema_version:1,source_commit:checkout,workflow_run
 const report={...contract,bundle_sha256:bundle.sha256,file_count:bundle.manifest.length,
   audit_observed_at:receipt.observed_at,scope:'static_preview_and_offline_rehearsal_only'};
 for(const [name,data] of Object.entries({manifest:bundle.manifest,contract,preflight:report})){
-  writeFileSync(resultDir+'/'+name+'.json',JSON.stringify(data,null,2)+'\n');
+  writeFileSync(resultDir+'/'+name+'.json',JSON.stringify(data,null,2)+'\n',{flag:'wx'});
 }
 console.log(JSON.stringify(report));
 if(args.includes('--require-release')&&!report.release_authorized)process.exitCode=2;

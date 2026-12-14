@@ -1,3 +1,4 @@
+import { translationFor } from './translation-catalog.mjs';
 // Explicit engineering-preview selection; no production, scientific or translation approval.
 export const papers = [
   {
@@ -51,18 +52,27 @@ export function paperFor(id) {
   return p;
 }
 export function paperRoutes(){
-  return papers.map(p=>({slug:'papers/'+p.id,kind:'paper',paperId:p.id,content_language:p.content_language,translation_status:p.translation_status,
-    title:{en:p.navigation_title_en,zh:p.original_title},
-    description:{en:'Original Traditional Chinese manuscript; English interface only. Engineering preview.',zh:'繁體中文原稿；閱讀器工程預覽，未核准正式發布。'},
-    kicker:{en:'PAPER / ORIGINAL SOURCE',zh:'論文 / 正式原稿'},body:{en:p.status_en,zh:p.source_status}}));
+  return papers.map(p=>{
+    const t=translationFor(p),available=t?.preview_eligible===true;
+    return {slug:'papers/'+p.id,kind:'paper',paperId:p.id,content_languages:{en:available?'en':'zh-Hant',zh:'zh-Hant'},
+      translation_statuses:{en:t?.state??'not_translated',zh:'original'},
+      title:{en:available?t.record.title:p.navigation_title_en,zh:p.original_title},
+      description:{en:available?'English translation engineering preview; independent review status: '+t.state+'.':'Original Traditional Chinese manuscript; English interface fallback.',zh:'繁體中文正式原稿；英文譯文另列審查狀態，尚未核准正式發布。'},
+      kicker:{en:'PAPER / TRANSLATION PREVIEW',zh:'論文 / 正式原稿'},body:{en:p.status_en,zh:p.source_status}};
+  });
 }
 export function readerIndex(){
-  return {schema_version:'1.0.0',stage:'P2B',status:'reader_engineering_preview_only',production_ready:false,scientific_review:false,
-    translation_review:false,source_count:papers.length,records:papers.map(p=>({
-      id:p.id,series:p.series,original_title:p.original_title,navigation_title_en:p.navigation_title_en,english_title_status:'editorial_navigation_only',
-      version:p.version,date:p.date,content_language:p.content_language,translation_status:p.translation_status,
-      review_scope:p.review_scope,production_approved:p.production_approved,source_status:p.source_status,
-      source:{repo:p.source_repo,commit:p.source_commit,path:p.path,git_blob_sha:p.git_blob_sha,sha256:p.source_sha256,bytes:p.bytes,url:p.source_url,download:p.download_url},
-      interfaces:{en:'/papers/'+p.id+'/',zh:'/zh/papers/'+p.id+'/'}
-    }))};
+  return {schema_version:'1.1.0',stage:'P2C',status:'reader_engineering_preview_only',production_ready:false,scientific_review:false,
+    translation_review:papers.every(p=>translationFor(p)?.state==='reviewed'),source_count:papers.length,translation_registry:'/translations/index.json',records:papers.map(p=>{
+      const t=translationFor(p),available=t?.preview_eligible===true;
+      return {
+        id:p.id,series:p.series,original_title:p.original_title,navigation_title_en:p.navigation_title_en,english_title_status:'editorial_navigation_only',
+        version:p.version,date:p.date,content_language:p.content_language,translation_status:t?.state??'not_translated',
+        review_scope:p.review_scope,production_approved:p.production_approved,source_status:p.source_status,
+        source:{repo:p.source_repo,commit:p.source_commit,path:p.path,git_blob_sha:p.git_blob_sha,sha256:p.source_sha256,bytes:p.bytes,url:p.source_url,download:p.download_url},
+        interfaces:{en:'/papers/'+p.id+'/',zh:'/zh/papers/'+p.id+'/'},
+        interface_content_languages:{en:available?'en':'zh-Hant',zh:'zh-Hant'},
+        translation:available?{id:t.record.id,revision:t.record.revision,title:t.record.title,sha256:t.record.translation.sha256,source_sha256:t.record.source.sha256,state:t.state,download:t.record.download_url}:null
+      };
+    })};
 }

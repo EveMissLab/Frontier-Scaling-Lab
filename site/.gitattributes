@@ -1,3 +1,6 @@
 # Canonical generated inventory JSON must retain LF checkout bytes on every OS.
 inventory/*.json text eol=lf
 src/data/research-inventory-summary.json text eol=lf
+# Translation source bytes and registry are immutable UTF-8/LF artifacts.
+translations/**/*.md text eol=lf
+translations/*.json text eol=lf

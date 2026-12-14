@@ -1,23 +1,35 @@
 ---
 import {readPaper} from '../lib/reader-source.mjs';
+import {translationFor} from '../lib/translation-catalog.mjs';
+import {readTranslation} from '../lib/translation-source.mjs';
 import {renderPaper} from '../lib/paper-renderer.mjs';
 import {hrefFor} from '../lib/site.mjs';
 const {lang,route}=Astro.props;
-const {paper:p,text}=readPaper(route.paperId);
-const rendered=renderPaper(text,p.original_title);
+const original=readPaper(route.paperId);
+const p=original.paper;
 const zh=lang==='zh';
+const candidate=translationFor(p);
+const translated=!zh&&candidate?.preview_eligible===true?readTranslation(p.id,candidate.record.revision):null;
+const contentLang=translated?'en':'zh-Hant';
+const title=translated?translated.record.title:p.original_title;
+const rendered=renderPaper(translated?translated.text:original.text,title);
+const viewState=zh?'original':candidate?.state??'not_translated';
 const t=zh?{
- preview:'P2B／原稿閱讀器工程預覽', notice:'本頁為繁體中文原稿，不是新增實證認證或正式發布；沒有經審查的英文全文。', download:'下載原始 UTF-8 Markdown',source:'固定 Git 原稿',back:'返回智能研究',toc:'章節目錄',identity:'原稿來源與完整性',version:'版本',date:'日期',size:'原始位元組',license:'授權參照',status:'原稿自述研究狀態',licenseNote:'Apache-2.0 倉庫授權參照；第三方材料權利不因本預覽而變更。',math:'公式渲染為顯示用途，不是數學證明驗收；原稿下載保留完整 LaTeX。'
-}:{preview:'P2B / Original manuscript engineering preview',notice:'Original Traditional Chinese text; English interface only, not an English translation, empirical certification or production publication.',download:'Download original UTF-8 Markdown',source:'Pinned Git manuscript',back:'Back to research',toc:'Contents',identity:'Source identity and integrity',version:'Version',date:'Date',size:'Original bytes',license:'License reference',status:'Research status stated in the source',licenseNote:'Repository Apache-2.0 reference only; third-party rights are unchanged.',math:'Formula rendering is a display operation, not mathematical proof acceptance; the download preserves the original LaTeX.'};
+ preview:'P2C／雙語研究閱讀器工程預覽', notice:'本頁為正式繁體中文原稿；英文另有 AI 協作譯文初稿，尚未獲獨立語義審查或正式發布核准。', download:'下載原始 UTF-8 Markdown',source:'固定 Git 原稿',back:'返回智能研究',toc:'章節目錄',identity:'原稿來源與完整性',version:'版本',date:'日期',size:'原始位元組',license:'授權參照',status:'原稿自述研究狀態',licenseNote:'Apache-2.0 倉庫授權參照；第三方材料權利不因本預覽而變更。',math:'公式渲染為顯示用途，不是數學證明驗收；原稿下載保留完整 LaTeX。'
+}:{preview:'P2C / Bilingual research reader preview',notice:translated?(viewState==='reviewed'?'English translation review recorded; production release and scientific review are not approved.':'AI-assisted English translation draft. Not independently reviewed for semantic fidelity; not the canonical source or a production publication.'):'No current eligible English translation; displaying the original Traditional Chinese manuscript.',download:'Download original UTF-8 Markdown',source:'Pinned Git manuscript',back:'Back to research',toc:'Contents',identity:'Source identity and integrity',version:'Version',date:'Date',size:'Original bytes',license:'License reference',status:'Research status stated in the source',licenseNote:'Repository Apache-2.0 reference only; third-party rights are unchanged.',math:'Formula rendering is a display operation, not mathematical proof acceptance; the download preserves the original LaTeX.'};
 ---
 <section class="page-heading">
   <div class="container-site">
     <p class="kicker">{t.preview}</p>
-    <h1 lang="zh-Hant">{p.original_title}</h1>
-    {!zh&&<p class="lead">{p.navigation_title_en} <span class="status">Navigation title only</span></p>}
+    <h1 lang={contentLang}>{title}</h1>
+    {translated&&<p class="lead" lang="zh-Hant">{p.original_title}</p>}
+    {!zh&&!translated&&<p class="lead">{p.navigation_title_en} <span class="status">Navigation title only</span></p>}
+    <p><span class="status" data-translation-status={viewState}>{zh?'正式原稿':translated?'EN · '+viewState:'Original fallback · '+viewState}</span></p>
     <p class="lead">{t.notice}</p>
     <div class="actions">
       <a class="btn primary" href={p.download_url} download={p.id+'.md'}>{t.download}</a>
+      {candidate?.preview_eligible&&<a class="btn" href={candidate.record.download_url} download={candidate.record.id+'.md'}>{zh?'下載英文譯文初稿':'Download English translation revision'}</a>}
+      {candidate?.preview_eligible&&<a class="btn" href={hrefFor(route.slug,zh?'en':'zh')}>{zh?'閱讀英文譯文':'Read Chinese original'}</a>}
       <a class="btn" href={p.source_url}>{t.source}</a>
       <a class="btn" href={hrefFor('research',lang)}>{t.back}</a>
     </div>
@@ -27,17 +39,23 @@ const t=zh?{
   <aside class="reader-sidebar">
     <section class="research-card">
       <h2>{t.toc}</h2>
-      <ol class="reader-toc" lang="zh-Hant">{rendered.headings.map(h=><li><a href={'#'+h.id}>{h.title}</a></li>)}</ol>
+      <ol class="reader-toc" lang={contentLang}>{rendered.headings.map(h=><li><a href={'#'+h.id}>{h.title}</a></li>)}</ol>
     </section>
     <section class="research-card reader-meta">
       <h2>{t.identity}</h2>
       <dl><dt>{t.version}</dt><dd>{p.version}</dd><dt>{t.date}</dt><dd>{p.date}</dd><dt>{t.size}</dt><dd>{p.bytes}</dd><dt>SHA-256</dt><dd><code>{p.source_sha256}</code></dd><dt>Git blob</dt><dd><code>{p.git_blob_sha}</code></dd><dt>Git commit</dt><dd><code>{p.source_commit}</code></dd><dt>{t.license}</dt><dd><a href={'https://github.com/'+p.source_repo+'/blob/'+p.source_commit+'/LICENSE'}>Apache-2.0</a> · <a href={'https://github.com/'+p.source_repo+'/blob/'+p.source_commit+'/NOTICE'}>NOTICE</a></dd></dl>
       <p>{t.licenseNote}</p>
     </section>
+    {candidate&&<section class="research-card reader-meta" id="translation-provenance">
+      <h2>{zh?'譯文來源與版本':'Translation provenance and revision'}</h2>
+      <dl><dt>{zh?'譯文版本':'Translation revision'}</dt><dd>{candidate.record.id}</dd><dt>{zh?'狀態':'State'}</dt><dd>{candidate.state}</dd><dt>{zh?'來源雜湊匹配':'Source hash matches'}</dt><dd>{String(candidate.source_current)}</dd><dt>Translation SHA-256</dt><dd><code>{candidate.record.translation.sha256}</code></dd><dt>{zh?'譯文製作':'Draft author'}</dt><dd>{candidate.record.translation.author}</dd><dt>{zh?'建立日期':'Created'}</dt><dd>{candidate.record.translation.created_on}</dd></dl>
+      <p>{zh?'結構驗證不代表語義審查；原稿為正式來源。':'Structural verification does not imply semantic review; the original remains authoritative.'}</p>
+      <a href="/translations/index.json">{zh?'機器可讀譯文登錄':'Machine-readable translation registry'}</a>
+    </section>}
   </aside>
   <div class="reader-main">
     <section class="research-card reader-boundary"><h2>{t.status}</h2><p lang="zh-Hant">{p.source_status}</p>{!zh&&<p>{p.status_en}</p>}<p>{t.math}</p></section>
-    <article lang="zh-Hant" class="reader-article" data-paper-id={p.id} data-inline-math={rendered.inlineCount} data-display-math={rendered.displayCount}>
+    <article lang={contentLang} class="reader-article" data-paper-id={p.id} data-content-state={viewState} data-translation-revision={translated?.record.id??undefined} data-inline-math={rendered.inlineCount} data-display-math={rendered.displayCount}>
       <div set:html={rendered.html} />
     </article>
   </div>

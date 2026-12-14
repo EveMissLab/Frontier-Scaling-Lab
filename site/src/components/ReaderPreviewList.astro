@@ -1,22 +1,23 @@
 ---
 import { papers } from '../lib/reader-catalog.mjs';
+import { translationFor } from '../lib/translation-catalog.mjs';
 import { hrefFor } from '../lib/site.mjs';
 const {lang}=Astro.props;
 const zh=lang==='zh';
 ---
 <section class="section" id="reader-previews">
   <div class="section-title">
-    <p class="kicker">P2B / ORIGINAL MANUSCRIPTS</p>
+    <p class="kicker">P2C / ORIGINALS AND TRANSLATION DRAFTS</p>
     <h2>{zh?'原稿閱讀器預覽':'Original manuscript reader previews'}</h2>
-    <p>{zh?'兩份已公開來源的受控工程預覽；尚未核准正式發布或翻譯。':'Two selected public-source engineering previews; no production or translation approval.'}</p>
+    <p>{zh?'兩份原稿及來源綁定英文初稿，尚未核准正式發布或獨立語義審查。':'Two originals and source-bound English drafts; no production or independent semantic approval.'}</p>
   </div>
   <div class="split">
     {papers.map(p=><a class="research-card" href={hrefFor('papers/'+p.id,lang)}>
       <p class="kicker">{p.id.toUpperCase()} · {p.version}</p>
-      <h3>{zh?p.original_title:p.navigation_title_en}</h3>
-      <p>{zh?'繁體中文原稿':'Traditional Chinese original · English interface'}</p>
+      <h3>{zh?p.original_title:(translationFor(p)?.preview_eligible?translationFor(p).record.title:p.navigation_title_en)}</h3>
+      <p>{zh?'繁體中文原稿 · 英文譯文狀態：'+(translationFor(p)?.state??'not_translated'):translationFor(p)?.preview_eligible?'English translation · '+translationFor(p).state:'Original-language fallback'}</p>
       <span class="status">{zh?'工程預覽':'Engineering preview'}</span>
     </a>)}
   </div>
-  <p style="margin-top:1rem"><a href="/papers/index.json">{zh?'閱讀器機器可讀索引':'Machine-readable reader index'}</a></p>
+  <p style="margin-top:1rem"><a href="/papers/index.json">{zh?'閱讀器機器可讀索引':'Machine-readable reader index'}</a> · <a href="/translations/index.json">{zh?'譯文版本登錄':'Translation registry'}</a></p>
 </section>

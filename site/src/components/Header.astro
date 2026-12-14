@@ -1,7 +1,8 @@
 ---
-import { catalog, hrefFor, ui } from '../lib/site.mjs';
+import { catalog, hrefFor, routeFor, ui } from '../lib/site.mjs';
 const { lang, slug } = Astro.props;
 const t = ui[lang];
+const paperRoute=slug.startsWith('papers/')?routeFor(slug):null;
 ---
 <a class="skip" href="#main-content">{t.skip}</a>
 <header class="site-header">
@@ -11,8 +12,8 @@ const t = ui[lang];
       {catalog.nav.map(id => <a href={hrefFor(id,lang)} aria-current={slug === id || slug.startsWith(id + '/') || (id==='research' && slug.startsWith('papers/')) ? 'page' : undefined}>{t[id]}</a>)}
     </nav>
     <nav class="language" aria-label={t.language}>
-      <a href={hrefFor(slug,'en')} lang="en" hreflang={slug.startsWith('papers/')?undefined:'en'} aria-current={lang === 'en' ? 'page' : undefined}>{slug.startsWith('papers/')?'EN UI':'EN'}</a>
-      <a href={hrefFor(slug,'zh')} lang="zh-Hant" hreflang={slug.startsWith('papers/')?undefined:'zh-Hant'} aria-current={lang === 'zh' ? 'page' : undefined}>{slug.startsWith('papers/')?'繁中介面':'繁中'}</a>
+      <a href={hrefFor(slug,'en')} lang="en" hreflang={slug.startsWith('papers/')?undefined:'en'} aria-current={lang === 'en' ? 'page' : undefined}>{paperRoute?(paperRoute.content_languages.en==='en'?'EN · '+paperRoute.translation_statuses.en:'EN UI'):'EN'}</a>
+      <a href={hrefFor(slug,'zh')} lang="zh-Hant" hreflang={slug.startsWith('papers/')?undefined:'zh-Hant'} aria-current={lang === 'zh' ? 'page' : undefined}>{paperRoute?'繁中原稿':'繁中'}</a>
     </nav>
   </div>
 </header>

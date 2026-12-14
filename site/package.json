@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P2B bounded original manuscript reader preview",
+  "description": "ASIRight P2C bilingual source-bound draft translation preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -18,7 +18,8 @@
     "security:release": "node scripts/security-audit.mjs --release",
     "inventory:write": "node scripts/research-inventory.mjs --write",
     "inventory:check": "node scripts/research-inventory.mjs --check",
-    "reader:check": "node scripts/check-reader.mjs"
+    "reader:check": "node scripts/check-reader.mjs",
+    "translation:check": "node scripts/check-translations.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

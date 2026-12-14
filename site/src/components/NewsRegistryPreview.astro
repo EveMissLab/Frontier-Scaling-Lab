@@ -1,19 +1,24 @@
 ---
 import {buildNewsIndex} from '../lib/news-source.mjs';
+import {buildReportIndex} from '../lib/report-source.mjs';
 import {hrefFor} from '../lib/site.mjs';
 const {lang,period=null}=Astro.props;
 const zh=lang==='zh',model=buildNewsIndex(),c=model.counts;
 const t=zh?{title:'新聞事件登錄庫',candidate:'待編輯審查事件',source:'來源查閱紀錄',publishers:'來源機構',approved:'已核准事件',editions:'已發布報告',coverage:'資料收錄起點',timezone:'報告窗口時區',note:'來源查閱不代表獨立事實驗證或編輯核准。候選內容未進入網站輸出；沒有發布新聞報告。',empty:'本週期尚無已發布報告，不能將空白解讀為沒有全球事件。',historical:'歷史觀測資料（與新聞分離）',json:'機器可讀新聞索引',rules:'事件日期、來源發布日期、查閱日期、審查及報告截止日分開保存；四種週期共用事件版本。'}:{title:'Editorial event registry',candidate:'Candidates awaiting review',source:'Source captures',publishers:'Source organizations',approved:'Approved events',editions:'Published editions',coverage:'Capture coverage begins',timezone:'Report window timezone',note:'Source inspection is not independent fact verification or editorial approval. Candidate contents are excluded from site output; no report has been published.',empty:'No edition has been published. An empty archive does not mean that no global events occurred.',historical:'Historical observatory (separate from news)',json:'Machine-readable news index',rules:'Event, publication, retrieval, review and report cutoff dates are separate; all four periods share event revisions.'};
+const reports=buildReportIndex(),reportPeriod=period?reports.periods.find(p=>p.kind===period):null;
 const status=period?model.periods.find(p=>p.kind===period):null;
+const rt=zh?{title:'週期報告生成與典藏',ready:'生成引擎已建立',pending:'生成引擎待開發',drafts:'工程草稿',blocked:'無可納入核准事件',reviewed:'已核准報告',note:'工程草稿不等同正式發布。所有草稿內容及候選來源均不進入網站輸出。',json:'機器可讀報告索引'}:{title:'Edition generation and archive',ready:'Edition engine ready',pending:'Edition engine planned',drafts:'Engineering drafts',blocked:'Blocked: no eligible approved events',reviewed:'Approved editions',note:'Engineering drafts are not publications. Unpublished draft contents and candidate sources are excluded from the site output.',json:'Machine-readable report index'};
 ---
 {period?<section class="section" data-news-period={period}>
   <div class="research-card"><p class="status">{status.status}</p><h2>{t.editions}: <span data-published-editions="true">{status.published_editions}</span></h2><p>{t.empty}</p><p>{t.timezone}: UTC</p><a href="/news/index.json">{t.json}</a></div>
+  <div class="research-card" style="margin-top:1rem" data-report-period={period}><h2>{rt.title}</h2><p class="status" data-report-engine={String(reportPeriod.engine_ready)}>{reportPeriod.engine_ready?rt.ready:rt.pending}</p><p>{rt.drafts}: <strong data-report-drafts="true">{reportPeriod.drafts}</strong> · {rt.blocked}: <strong data-report-blocked="true">{reportPeriod.blocked}</strong> · {rt.reviewed}: {reportPeriod.reviewed}</p><p>{rt.note}</p><a href="/news/reports/index.json">{rt.json}</a></div>
 </section>:<section class="section" id="news-registry-preview">
-  <div class="section-title"><p class="kicker">P4A / EDITORIAL REGISTRY</p><h2>{t.title}</h2><p>{t.note}</p></div>
+  <div class="section-title"><p class="kicker">P4B / EDITORIAL REGISTRY</p><h2>{t.title}</h2><p>{t.note}</p></div>
   <div class="card-grid">
     {[[t.candidate,c.candidate_events,'candidate'],[t.source,c.source_captures,'sources'],[t.publishers,c.publishers,'publishers'],[t.approved,c.approved_events,'approved'],[t.editions,c.published_editions,'editions']].map(([label,value,key])=><article class="research-card"><p class="kicker">{label}</p><h3 data-news-count={key}>{value}</h3></article>)}
   </div>
   <p style="margin-top:1rem">{t.coverage}: {model.coverage_started_on} · {t.timezone}: {model.period_timezone}</p>
   <p>{t.rules}</p>
+  <div class="research-card" id="report-engine-summary" style="margin-top:1rem"><h3>{rt.title}</h3><p>{rt.drafts}: <strong data-report-total-drafts="true">{reports.counts.draft_editions}</strong> · {rt.blocked}: <strong data-report-total-blocked="true">{reports.counts.blocked_editions}</strong> · {rt.reviewed}: {reports.counts.approved_editions}</p><p>{rt.note}</p><a href="/news/reports/index.json">{rt.json}</a></div>
   <div class="actions" style="margin-top:1rem"><a class="btn" href="/news/index.json">{t.json}</a><a class="btn" href={hrefFor('observatory/history',lang)}>{t.historical}</a></div>
 </section>}

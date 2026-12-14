@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P4A",
+  "stage": "P4B",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -115,8 +115,8 @@ export const catalog = {
         "zh": "04 / 新聞"
       },
       "body": {
-        "en": "The registry contains source-inspected candidates, not approved publications. All four report archives remain empty until editorial approval and edition validation.",
-        "zh": "資料庫已收錄查閱來源的候選事件，並非核准發布內容。四種報告典藏仍待編輯核准與報告驗收。"
+        "en": "The weekly and monthly edition engine is available for editorial previews. Selected event revisions are bound to immutable source snapshots. No report is published.",
+        "zh": "週報與月報生成引擎已進入編輯預覽，入選事件版本綁定不可覆寫的來源快照；尚未正式發布任何報告。"
       }
     },
     {
@@ -135,8 +135,8 @@ export const catalog = {
         "zh": "新聞 / 週報"
       },
       "body": {
-        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
-        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
+        "en": "The edition engine is available. Draft snapshots preserve cutoff, source references, exclusions and review state. No edition has been published.",
+        "zh": "報告生成引擎已建立。草稿快照保留截止日、來源參照、排除項目與審查狀態；尚未正式發布報告。"
       }
     },
     {
@@ -155,8 +155,8 @@ export const catalog = {
         "zh": "新聞 / 月報"
       },
       "body": {
-        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
-        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
+        "en": "The edition engine is available. Draft snapshots preserve cutoff, source references, exclusions and review state. No edition has been published.",
+        "zh": "報告生成引擎已建立。草稿快照保留截止日、來源參照、排除項目與審查狀態；尚未正式發布報告。"
       }
     },
     {

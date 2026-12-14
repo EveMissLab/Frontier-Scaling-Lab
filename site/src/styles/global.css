@@ -5,8 +5,8 @@
   --paper:#f6f5f0; --surface:#fffefb; --paper-deep:#efede4;
   --ink:#171a2c; --navy:#1b2350; --primary:#2e3c8e; --accent:#5b4fd4;
   --muted:#555b71; --line:#d8d5cb; --spec:#0b7285; --soft:#eceefb;
-  --serif: "Noto Serif TC", "Songti TC", Georgia, "Times New Roman", serif;
-  --sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 *{box-sizing:border-box}
@@ -82,7 +82,10 @@ a.research-card:hover{border-color:var(--primary);background:var(--soft)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* The editorial ledger and calendar totals are separate reading groups. */
-.news-progress{display:grid;gap:1.4rem}
+.news-progress{display:grid;gap:1.4rem;padding-block:1.75rem}
+.news-progress>.section-title{margin-bottom:0}
+.prose:has(+ .news-progress){padding-block:1.7rem}
+.news-progress+.prose{padding-block:1.6rem}
 .news-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
 .news-metrics div{padding:.9rem .7rem}
 .news-metrics dt,.news-ledger dt{color:var(--muted);font-size:.9rem}

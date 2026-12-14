@@ -23,7 +23,8 @@ npm run reports:check
 npm run build
 npm run verify:build
 npm run preview
-# Linux with google-chrome (or CHROME_BIN):
+# Linux with google-chrome (or CHROME_BIN) and Traditional Chinese system fonts
+# CI installs fonts-noto-cjk and sets ASIRIGHT_CHECK_CJK=1 to check actual browser fonts.
 npm run test:browser
 # Stricter future deployment gate (currently expected to block):
 npm run security:release

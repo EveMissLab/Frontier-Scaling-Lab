@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P4C four-period reporting and archive preview",
+  "description": "ASIRight P5A public beta preflight and offline rollback rehearsal",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -30,7 +30,9 @@
     "reports:check": "node scripts/check-reports.mjs",
     "reports:inspect": "node scripts/report-inspect.mjs",
     "reports:prepare": "node scripts/report-prepare.mjs",
-    "reports:archive": "node scripts/report-archive.mjs"
+    "reports:archive": "node scripts/report-archive.mjs",
+    "beta:preflight": "node scripts/beta-preflight.mjs",
+    "beta:release-check": "node scripts/beta-preflight.mjs --require-release"
   },
   "dependencies": {
     "astro": "7.5.1",

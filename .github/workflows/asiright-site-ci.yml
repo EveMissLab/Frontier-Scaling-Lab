@@ -65,11 +65,28 @@ jobs:
       - run: npm run reports:check -- --history-commit 772100c74065b7670b233a3e0d34cb5e681df053
       - uses: actions/upload-artifact@v4
         with:
-          name: asiright-p4c-observation-${{ matrix.os }}
+          name: asiright-p5a-observation-${{ matrix.os }}
           path: site/observation-receipts/
           if-no-files-found: error
       - run: npm run build
       - run: npm run verify:build
+      - uses: actions/download-artifact@v4
+        with:
+          name: asiright-dependency-security
+          path: site/security-reports
+      - name: Rehearse preview and enforce the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run beta:preflight
+          status=0
+          node scripts/beta-preflight.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5a-beta-${{ matrix.os }}
+          path: site/beta-receipts/
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -84,7 +101,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p4c-browser-preview
+          name: asiright-p5a-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore
 
@@ -95,15 +112,24 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: asiright-p4c-observation-*
+          pattern: asiright-p5a-observation-*
           path: receipts
-      - name: Compare five report files byte for byte across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5a-beta-*
+          path: receipts
+      - name: Compare the complete build manifest, preview decision and five reports across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
+          for name in contract manifest
+          do
+            cmp "receipts/asiright-p5a-beta-ubuntu-latest/$name.json" "receipts/asiright-p5a-beta-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5a-beta-ubuntu-latest/$name.json"
+          done
           for name in report-index report-drafts report-archive report-archive-index report-receipt
           do
-            file="receipts/asiright-p4c-observation-ubuntu-latest/$name.json"
-            cmp "$file" "receipts/asiright-p4c-observation-windows-latest/$name.json"
+            file="receipts/asiright-p5a-observation-ubuntu-latest/$name.json"
+            cmp "$file" "receipts/asiright-p5a-observation-windows-latest/$name.json"
             sha256sum "$file"
           done

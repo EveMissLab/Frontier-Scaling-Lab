@@ -18,6 +18,13 @@ jobs:
           python-version: "3.11"
       - name: Validate Python source syntax
         run: python -m compileall -q frontier_scaling.py fsl_adaptive fsl_sources fsl_timecourse fsl_functional fsl_observatory fsl_interventions fsl_affordability fsl_economics fsl_history fsl_discourse fsl_civilization fsl_connectivity fsl_singularity fsl_legal fsl_strategy fsl_manufacturing fsl_substitution fsl_epistemic fsl_epoch fsl_distribution fsl_reflexive scripts tests
+      - name: Rebuild missing RAI-GSE fixtures only after exact P02–P31 anchor checks
+        run: python -m scripts.replay_rai_gse --restore-missing --receipt "$RUNNER_TEMP/rai-replay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rai-gse-offline-replay
+          path: ${{ runner.temp }}/rai-replay.json
+          if-no-files-found: error
       - name: Legacy and adaptive regression tests
         run: python -m unittest discover -s tests -v
       - name: Legacy v0.1 reference estimate

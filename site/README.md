@@ -1,4 +1,4 @@
-# ASIRight.org — P4C development preview
+# ASIRight.org — P5A public beta preflight
 
 Independent static Astro site inside Frontier-Scaling-Lab. Not a production site; no deployment or DNS changes. P0 blueprint and P1/P1A receipts are in ../docs/asiright/.
 
@@ -22,6 +22,8 @@ npm run news:check
 npm run reports:check
 npm run build
 npm run verify:build
+npm run beta:preflight
+# To check the production hold separately, npm run beta:release-check exits 2 in P5A.
 npm run preview
 # Linux with google-chrome (or CHROME_BIN) and Traditional Chinese system fonts
 # CI installs fonts-noto-cjk and sets ASIRIGHT_CHECK_CJK=1 to check actual browser fonts.
@@ -81,3 +83,13 @@ npm run reports:check -- --history-commit 772100c74065b7670b233a3e0d34cb5e681df0
 ```
 
 The bilingual news pages and `/news/reports/archive/index.json` expose aggregate archive state only. Counts of overlapping windows describe the calendar. Empty selections do not measure the frequency of real events. See [P4C implementation and acceptance](../docs/asiright/ASIRIGHT_P4C_PERIODIC_ARCHIVE_2026-12-15.md).
+
+## P5A offline beta preflight
+
+Run the build and audit above in the same full checkout. The development preview remains unindexed. `npm run beta:preflight` verifies the dependency receipt against the current Git commit, CI run, raw audit and lock bytes. It checks the output file inventory, expected static host configuration, attachment headers, loopback GET/HEAD behavior and an offline cutover/rollback model. It writes an internal release decision, a per-platform file manifest and a comparable contract to `beta-receipts/`. A successful preflight can carry a blocked release. `npm run beta:release-check` additionally requires release authorization and exits 2 for that hold. An invalid preflight exits 1. Neither command deploys.
+
+The offline Python workflow reconstructs the exact historical regression inputs only in its disposable checkout. From the repository root, `python -m scripts.replay_rai_gse` checks the replay in a temporary directory. Use `--restore-missing` in a clean, disposable checkout before running the original Python suite there. This writes missing fixture files under validation and refuses to overwrite conflicting bytes. No restoration changes the published source pin.
+
+[Beta checks, approval boundaries and rollback procedure](../docs/asiright/ASIRIGHT_P5A_BETA_PREFLIGHT_2026-12-15.md)
+
+The parity job compares the complete build manifest and release decision plus five P4C report receipts byte for byte. The three plain-text files copied from `public/` use LF on both platforms. The comparison uses the original output digests without post-build line-ending conversions.

@@ -4,6 +4,7 @@ dist/
 browser-artifacts/
 security-reports/
 security-diagnostic/
+reader-diagnostic/
 .env
 .env.*
 !.env.example

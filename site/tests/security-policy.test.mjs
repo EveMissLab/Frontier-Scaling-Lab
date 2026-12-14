@@ -11,7 +11,7 @@ const fixture = (...severities) => {
 const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
 const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
 const clone=value=>structuredClone(value);
-test('actual lock is v3, pinned, trusted, integrity-checked',()=>{const result=validateLock(pkg,lock);assert.equal(result.direct_dependencies,4);assert.ok(result.packages>0);});
+test('actual lock is v3, pinned, trusted, integrity-checked',()=>{const result=validateLock(pkg,lock);assert.equal(result.direct_dependencies,6);assert.ok(result.packages>0);});
 test('reject root mismatch',()=>{const x=clone(lock);x.packages[''].name='wrong';assert.throws(()=>validateLock(pkg,x),/identity/);});
 test('reject range even if root agrees',()=>{const p=clone(pkg),l=clone(lock);p.dependencies.astro='^7.5.1';l.packages[''].dependencies.astro='^7.5.1';assert.throws(()=>validateLock(p,l),/exactly pinned/);});
 test('reject direct resolution mismatch',()=>{const x=clone(lock);x.packages['node_modules/astro'].version='7.5.0';assert.throws(()=>validateLock(pkg,x),/version mismatch/);});

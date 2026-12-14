@@ -7,6 +7,7 @@ import { join, resolve, extname, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
 import { variants } from '../src/lib/site.mjs';
+import { paperFor } from '../src/lib/reader-catalog.mjs';
 const root=resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json','.txt':'text/plain'};
 const server=createServer((req,res)=>{
@@ -36,7 +37,7 @@ try {
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -53,15 +54,21 @@ try {
       assert.equal(state.h1,1);assert.equal(state.lang,item.lang==='zh'?'zh-Hant':'en');assert.ok(state.main&&state.nav>=7);
       assert.equal(state.css,'rgb(246, 245, 240)','stylesheet loaded');
       checked++;
-      if(!item.route.slug){
+      if(item.route.kind==='paper'){
+        const p=paperFor(item.route.paperId);
+        const m=await evaluate('(()=>{const a=document.querySelector("article[data-paper-id]");const ms=[...a.querySelectorAll("math")];return {id:a.dataset.paperId,lang:a.lang,count:ms.length,expected:Number(a.dataset.inlineMath)+Number(a.dataset.displayMath),visible:ms.every(m=>m.getBoundingClientRect().width>0&&m.getBoundingClientRect().height>0),toc:document.querySelectorAll(".reader-toc a").length}})()');
+        assert.equal(m.id,p.id);assert.equal(m.lang,'zh-Hant');assert.equal(m.count,m.expected);assert.ok(m.count>0&&m.visible&&m.toc>0);
+        readerChecked++;
+      }
+      if(!item.route.slug||item.route.kind==='paper'){
         const shot=await cdp('Page.captureScreenshot',{format:'png'});
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
-        writeFileSync('browser-artifacts/'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));
+        writeFileSync('browser-artifacts/'+(item.route.paperId??'home')+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,widths,reduced_motion:true,screenshots:4}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

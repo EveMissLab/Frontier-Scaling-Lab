@@ -17,9 +17,11 @@ const title = (notFound ? t.noPage : pick(route.title,lang)) + ' · ASIRight.org
     <meta name="robots" content="noindex, nofollow" />
     {!notFound && <>
       <link rel="canonical" href={canonicalFor(route.slug,lang)} />
-      <link rel="alternate" hreflang="en" href={canonicalFor(route.slug,'en')} />
-      <link rel="alternate" hreflang="zh-Hant" href={canonicalFor(route.slug,'zh')} />
-      <link rel="alternate" hreflang="x-default" href={canonicalFor(route.slug,'en')} />
+      {route.kind!=='paper' && <>
+        <link rel="alternate" hreflang="en" href={canonicalFor(route.slug,'en')} />
+        <link rel="alternate" hreflang="zh-Hant" href={canonicalFor(route.slug,'zh')} />
+        <link rel="alternate" hreflang="x-default" href={canonicalFor(route.slug,'en')} />
+      </>}
     </>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f6f5f0" />

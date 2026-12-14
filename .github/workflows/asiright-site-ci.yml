@@ -55,6 +55,7 @@ jobs:
         run: npm run inventory:check
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
+      - run: npm run reader:check
       - run: npm run build
       - run: npm run verify:build
       - name: Chromium responsive smoke (Linux)
@@ -63,6 +64,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p2a-browser-preview
+          name: asiright-p2b-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore

@@ -1,5 +1,6 @@
-import { catalog } from './catalog.mjs';
-export { catalog };
+import { catalog as baseCatalog } from './catalog.mjs';
+import { paperRoutes } from './reader-catalog.mjs';
+export const catalog={...baseCatalog,routes:[...baseCatalog.routes,...paperRoutes()]};
 export const htmlLang = lang => lang === 'zh' ? 'zh-Hant' : 'en';
 export const otherLang = lang => lang === 'zh' ? 'en' : 'zh';
 export const pick = (pair, lang) => pair[lang];
@@ -23,13 +24,14 @@ export function manifest() {
     stage: catalog.stage, status: 'preview_not_published', production_ready: false,
     intended_origin: catalog.intendedOrigin, source_repository: catalog.repository,
     sister_site: catalog.sister, languages: catalog.locales.map(htmlLang),
-    routes: variants().map(({lang, route, href}) => ({id: route.slug || 'home', language: htmlLang(lang), href, status: 'preview'})),
-    capabilities: {research_catalog: 'candidate_inventory_only', observatory: 'planned', periodic_news: 'planned', evaluation: 'deferred'},
+    routes: variants().map(({lang, route, href}) => ({id: route.slug || 'home', language: htmlLang(lang), href, status: 'preview', ...(route.kind==='paper'?{language_scope:'interface',content_language:route.content_language,translation_status:route.translation_status}:{})})),
+    capabilities: {research_catalog: 'candidate_inventory_with_reader_preview', observatory: 'planned', periodic_news: 'planned', evaluation: 'deferred'},
     research_inventory: '/research/index.json',
-    evidence_policy: 'P2A projects aggregate candidate metadata only; no individual manuscripts, empirical results, rankings, certifications or news editions are published.',
+    paper_reader: '/papers/index.json',
+    evidence_policy: 'P2B contains aggregate candidate metadata and two original-language engineering reader previews. No production approval, reviewed translation, empirical certification, ranking or news edition is asserted.',
   };
 }
 export const ui = {
-  en: {preview:'P2A / Development preview', skip:'Skip to content', nav:'Primary navigation', language:'Language', home:'Home', research:'Research', observatory:'Observatory', news:'News', archive:'Archive', about:'About', domains:'Research domains', periods:'Periodic news', limits:'Evidence boundaries', notPublished:'Not yet published', source:'Canonical research repository', sister:'Sister platform', method:'Methodology', experiments:'Experiments', allNews:'All news periods', readResearch:'Explore research', readObservatory:'Explore observatory', meta:'Machine-readable preview', roadmap:'Publication roadmap', upcoming:'Upcoming research modules', back:'Back to home', noPage:'Page not found', newsNote:'Four windows. One future event registry.', legal:'Source rights and licenses remain attached to their respective materials.', footer:'Independent intelligence research • Development preview'},
-  zh: {preview:'P2A／開發預覽', skip:'跳至主要內容', nav:'主要導覽', language:'語言', home:'首頁', research:'研究', observatory:'觀測站', news:'新聞', archive:'典藏', about:'關於', domains:'智能研究領域', periods:'週期新聞', limits:'證據邊界', notPublished:'尚未發布', source:'正式研究倉庫', sister:'姊妹平台', method:'研究方法', experiments:'實驗與證書', allNews:'所有新聞週期', readResearch:'探索智能研究', readObservatory:'探索前沿觀測', meta:'機器可讀預覽', roadmap:'發布路線', upcoming:'規劃中的研究模組', back:'返回首頁', noPage:'找不到頁面', newsNote:'四種週期，共用未來的事件資料庫。', legal:'各項材料保留其原有來源、權利與授權。', footer:'獨立智能研究・開發預覽'},
+  en: {preview:'P2B / Development preview', skip:'Skip to content', nav:'Primary navigation', language:'Language', home:'Home', research:'Research', observatory:'Observatory', news:'News', archive:'Archive', about:'About', domains:'Research domains', periods:'Periodic news', limits:'Evidence boundaries', notPublished:'Not yet published', source:'Canonical research repository', sister:'Sister platform', method:'Methodology', experiments:'Experiments', allNews:'All news periods', readResearch:'Explore research', readObservatory:'Explore observatory', meta:'Machine-readable preview', roadmap:'Publication roadmap', upcoming:'Upcoming research modules', back:'Back to home', noPage:'Page not found', newsNote:'Four windows. One future event registry.', legal:'Source rights and licenses remain attached to their respective materials.', footer:'Independent intelligence research • Development preview'},
+  zh: {preview:'P2B／開發預覽', skip:'跳至主要內容', nav:'主要導覽', language:'語言', home:'首頁', research:'研究', observatory:'觀測站', news:'新聞', archive:'典藏', about:'關於', domains:'智能研究領域', periods:'週期新聞', limits:'證據邊界', notPublished:'尚未發布', source:'正式研究倉庫', sister:'姊妹平台', method:'研究方法', experiments:'實驗與證書', allNews:'所有新聞週期', readResearch:'探索智能研究', readObservatory:'探索前沿觀測', meta:'機器可讀預覽', roadmap:'發布路線', upcoming:'規劃中的研究模組', back:'返回首頁', noPage:'找不到頁面', newsNote:'四種週期，共用未來的事件資料庫。', legal:'各項材料保留其原有來源、權利與授權。', footer:'獨立智能研究・開發預覽'},
 };

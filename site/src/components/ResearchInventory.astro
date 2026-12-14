@@ -6,11 +6,11 @@ const c = summary.counts;
 const t = zh ? {
   label:'P2A / 正式來源盤點',title:'智能研究候選索引', intro:'固定 Git 快照的唯讀統計。來源身分已核對，但原稿內容、權利及翻譯仍待逐件審查。',
   candidates:'研究候選原稿',support:'輔助文件',approved:'網站核准發布',series:'研究系列',snapshot:'查看固定來源快照',json:'機器可讀索引摘要',commit:'來源版本',
-  limit:'目前只展示索引統計，未匯入完整論文、未發布翻譯、未提供能力評分。',
+  limit:'本區只展示索引統計；P2B 的兩份獨立原稿閱讀預覽列於下方，並非正式發布。',
 } : {
   label:'P2A / CANONICAL SOURCE INVENTORY',title:'Research candidate inventory',intro:'Read-only counts from a fixed Git snapshot. Source identity is verified; manuscript claims, rights, and translations still require item-level review.',
   candidates:'Research candidates',support:'Supporting documents',approved:'Approved for site',series:'Research series',snapshot:'View pinned source snapshot',json:'Machine-readable inventory summary',commit:'Source revision',
-  limit:'Aggregate metadata only. No manuscript bodies, reviewed translations or capability scores are published here.',
+  limit:'This inventory section contains aggregate metadata only. Two separate P2B reader previews appear below; neither is a production publication.',
 };
 const stats=[[t.candidates,c.research_candidates],[t.support,c.support_documents],[t.approved,c.approved_for_site]];
 ---

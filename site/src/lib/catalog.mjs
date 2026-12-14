@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P2A",
+  "stage": "P2B",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -54,8 +54,8 @@ export const catalog = {
         "zh": "01 / 研究"
       },
       "body": {
-        "en": "P2A inventories the canonical sources at an identified Git revision. Classifications remain provisional. Individual manuscript publication, rendering and translation review are not yet enabled.",
-        "zh": "P2A 以明確 Git 版本盤點正式研究來源。分類仍為候選，尚未開放個別原稿發布、論文渲染與翻譯審查。"
+        "en": "The fixed-source inventory is complemented by two explicitly selected original-language manuscript reader previews. No production publication or scientific certification is implied.",
+        "zh": "固定來源索引新增兩份明確選定的原語言論文閱讀預覽，不代表正式發布或科學認證。"
       }
     },
     {
@@ -214,8 +214,8 @@ export const catalog = {
         "zh": "05 / 典藏"
       },
       "body": {
-        "en": "The initial inventory covers existing FSL documentation. It records original byte hashes, source versions and review boundaries. No private or external repository is automatically imported.",
-        "zh": "初始索引涵蓋既有 FSL 文件，記錄原始位元組雜湊、來源版本及審查邊界。不自動匯入私人或外部倉庫。"
+        "en": "The aggregate inventory remains separate from the two reader previews. No private or external repository is automatically imported.",
+        "zh": "候選索引與兩份閱讀預覽分離；不自動匯入私人或外部倉庫。"
       }
     },
     {
@@ -234,8 +234,8 @@ export const catalog = {
         "zh": "06 / 方法"
       },
       "body": {
-        "en": "This is the P2A candidate inventory preview. Source-byte verification establishes identity, not scientific validity or publication approval. Future publications must preserve version, license, review status and evidentiary limits.",
-        "zh": "目前為 P2A 候選索引預覽。原始位元組驗證只確立來源身分，不代表科學有效或發布核准。未來發布須保留版本、授權、審查狀態與證據邊界。"
+        "en": "P2B verifies source identity and bounded rendering. Rendering is not a proof of the research or a translation review.",
+        "zh": "P2B 驗證來源身分與受控渲染；公式顯示不代表研究證明或翻譯審查。"
       }
     },
     {

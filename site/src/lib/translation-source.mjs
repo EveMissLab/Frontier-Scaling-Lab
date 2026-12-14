@@ -34,7 +34,9 @@ export function readTranslation(id,revision,siteDir=process.cwd()){
   assert(x?.preview_eligible===true&&x.record.revision===revision,'translation unavailable, stale or unselected: '+id);
   const original=readPaper(id,siteDir);
   assert(assessTranslation(x.record,original.paper,registry.policy).source_current,'source binding changed');
-  return {...readTranslationRevision(x.record,siteDir),paper:p,state:x.state,original};
+  const draft=readTranslationRevision(x.record,siteDir);
+  const fidelity=compareTranslation(original.text,draft.text,p.original_title,x.record.title);
+  return {...draft,paper:p,state:x.state,original,fidelity};
 }
 function structure(text){
   const md=new MarkdownIt({html:false,linkify:false}),tokens=md.parse(text,{});
@@ -78,7 +80,7 @@ export function verifyCurrentTranslations(siteDir=process.cwd()){
     assert(x?.preview_eligible,'current translation preview unavailable: '+p.id);
     const result=readTranslation(p.id,x.record.revision,siteDir);
     receipts.push({id:x.record.id,state:x.state,source_sha256:p.source_sha256,translation_sha256:x.record.translation.sha256,
-      bytes:result.bytes.length,...compareTranslation(result.original.text,result.text,p.original_title,x.record.title)});
+      bytes:result.bytes.length,...result.fidelity});
   }
   return receipts;
 }

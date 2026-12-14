@@ -29,10 +29,12 @@ test('exact four news periods, no evaluation route', () => {
 });
 test('manifest is bounded and consistent with route catalog', () => {
   const m = manifest();
-  assert.equal(m.stage,'P2B');
+  assert.equal(m.stage,'P2C');
+  assert.equal(m.translation_registry,'/translations/index.json');
+  assert.ok(m.routes.filter(r=>r.id.startsWith('papers/')).every(r=>r.language==='en'?r.content_language==='en'&&r.translation_status==='draft':r.content_language==='zh-Hant'&&r.translation_status==='original'));
   assert.equal(m.paper_reader,'/papers/index.json');
   assert.equal(m.research_inventory,'/research/index.json');
-  assert.equal(m.capabilities.research_catalog,'candidate_inventory_with_reader_preview');
+  assert.equal(m.capabilities.research_catalog,'candidate_inventory_with_bilingual_draft_preview');
   assert.equal(m.status,'preview_not_published');
   assert.equal(m.production_ready,false);
   assert.equal(m.capabilities.evaluation,'deferred');

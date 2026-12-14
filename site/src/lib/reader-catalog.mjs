@@ -63,7 +63,7 @@ export function paperRoutes(){
 }
 export function readerIndex(){
   return {schema_version:'1.1.0',stage:'P2C',status:'reader_engineering_preview_only',production_ready:false,scientific_review:false,
-    translation_review:false,source_count:papers.length,translation_registry:'/translations/index.json',records:papers.map(p=>{
+    translation_review:papers.every(p=>translationFor(p)?.state==='reviewed'),source_count:papers.length,translation_registry:'/translations/index.json',records:papers.map(p=>{
       const t=translationFor(p),available=t?.preview_eligible===true;
       return {
         id:p.id,series:p.series,original_title:p.original_title,navigation_title_en:p.navigation_title_en,english_title_status:'editorial_navigation_only',

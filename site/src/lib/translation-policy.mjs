@@ -75,3 +75,16 @@ export function latestRevision(registry,id){
   validateRegistry(registry);
   return registry.records.filter(r=>r.paper_id===id&&r.locale==='en').sort((a,b)=>b.revision-a.revision)[0]??null;
 }
+
+export function assertAppendOnlyRegistry(previous,next){
+  validateRegistry(previous);validateRegistry(next);
+  for(const r of previous.records){
+    const n=next.records.find(x=>x.id===r.id);
+    assert(n,'historical translation revision removed: '+r.id);
+    const {events:before,...immutableBefore}=r;
+    const {events:after,...immutableAfter}=n;
+    assert(JSON.stringify(immutableBefore)===JSON.stringify(immutableAfter),'historical revision rewritten: '+r.id);
+    assert(after.length>=before.length&&JSON.stringify(after.slice(0,before.length))===JSON.stringify(before),'historical review events rewritten: '+r.id);
+  }
+  return true;
+}

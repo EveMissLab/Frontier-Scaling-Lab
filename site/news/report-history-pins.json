@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_commit": "1cb5771ddfe2ae791526eb44c8811fc5c03d80cd",
+  "reports": [
+    {
+      "id": "weekly-2026-w50-r1",
+      "sha256": "f7e8d20158f618f45ca8abd4ae561eaa9e7a9299fbc30f902910af9e05946726"
+    },
+    {
+      "id": "monthly-2026-12-r1",
+      "sha256": "1ccc92ceab3513650564625d1e688f77eeaf883d0701412f518752e8a7327326"
+    }
+  ]
+}

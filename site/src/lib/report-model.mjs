@@ -11,7 +11,7 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function reportDigest(report){const {report_sha256,...body}=report;return digest(body);}
 export function makeReport(registry,spec){
   validateNewsRegistry(registry);
-  assert(['weekly','monthly'].includes(spec.kind),'P4B supports weekly and monthly editions');
+  assert(['weekly','monthly','quarterly','annual'].includes(spec.kind),'unsupported report period');
   assert(Number.isSafeInteger(spec.edition)&&spec.edition>=1&&str(spec.author)&&gitSha(spec.registry_commit),'invalid edition identity');
   assert(spec.edition===1?spec.previous_edition_sha256===null&&spec.correction_reason===null:hex(spec.previous_edition_sha256)&&str(spec.correction_reason),'invalid predecessor');
   const asOf=instant(spec.as_of),generated=instant(spec.generated_at);
@@ -40,13 +40,16 @@ export function makeReport(registry,spec){
   const analysis=spec.analysis;
   assert(Array.isArray(analysis),'analysis must be explicit');
   for(const a of analysis){
-    assert(pair(a.text)&&Array.isArray(a.event_refs)&&a.event_refs.length>0&&['technical_interpretation','comparison','open_question'].includes(a.kind),'invalid analysis section');
+    assert(pair(a.text)&&Array.isArray(a.event_refs)&&a.event_refs.length>0&&['technical_interpretation','comparison','open_question','trend_hypothesis','research_agenda'].includes(a.kind),'invalid analysis section');
     assert(new Set(a.event_refs.map(x=>x.event_id)).size===a.event_refs.length,'duplicate analysis reference');
     for(const ref of a.event_refs)assert(facts.some(f=>f.event_id===ref.event_id&&f.revision===ref.revision&&f.revision_sha256===ref.revision_sha256),'analysis cites unselected revision');
-    if(a.kind==='comparison')assert(spec.kind==='monthly'&&a.event_refs.length>=2,'comparison needs two selected monthly events');
+    if(a.kind==='comparison')assert(spec.kind!=='weekly'&&a.event_refs.length>=2,'comparison needs two selected events in monthly or longer periods');
+    if(a.kind==='trend_hypothesis')assert(['quarterly','annual'].includes(spec.kind)&&a.event_refs.length>=2,'trend hypothesis requires two selected long-period events');
+    if(a.kind==='research_agenda')assert(spec.kind==='annual','research agenda requires annual scope');
   }
   const noFacts=facts.length===0;
-  const title=spec.kind==='weekly'?{en:'AI frontier weekly report — '+spec.period_id,zh:'AI 前沿週報 — '+spec.period_id}:{en:'AI frontier monthly report — '+spec.period_id,zh:'AI 前沿月報 — '+spec.period_id};
+  const periodNames={weekly:'週報',monthly:'月報',quarterly:'季報',annual:'年報'};
+  const title={en:'AI frontier '+spec.kind+' report — '+spec.period_id,zh:'AI 前沿'+periodNames[spec.kind]+' — '+spec.period_id};
   const body={schema_version:'1.0.0',id:reportId(spec.kind,spec.period_id,spec.edition),kind:spec.kind,period_id:spec.period_id,edition:spec.edition,
     previous_edition_sha256:spec.previous_edition_sha256,correction_reason:spec.correction_reason,author:spec.author,
     generated_at:spec.generated_at,as_of:spec.as_of,window:w,registry_commit:spec.registry_commit,registry_sha256:digest(registry),selection,selection_sha256:digest(selection),coverage,
@@ -86,8 +89,8 @@ export function assertAppendOnlyReports(previous,next,resolveRegistry){
   return true;
 }
 export function projectReportIndex(reports){
-  return {schema_version:'1.0.0',stage:'P4B',status:'edition_engine_preview',production_ready:false,
-    periods:['weekly','monthly','quarterly','annual'].map(kind=>({kind,engine_ready:['weekly','monthly'].includes(kind),drafts:reports.filter(r=>r.kind===kind).length,
+  return {schema_version:'1.0.0',stage:'P4C',status:'four_period_edition_engine_preview',production_ready:false,
+    periods:['weekly','monthly','quarterly','annual'].map(kind=>({kind,engine_ready:true,drafts:reports.filter(r=>r.kind===kind).length,
       blocked:reports.filter(r=>r.kind===kind&&r.review_state==='blocked_no_eligible_events').length,reviewed:reports.filter(r=>r.kind===kind&&r.review_state==='approved').length,published:0})),
     counts:{draft_editions:reports.length,blocked_editions:reports.filter(r=>r.review_state==='blocked_no_eligible_events').length,approved_editions:reports.filter(r=>r.review_state==='approved').length,published_editions:0},
     // Deliberately omit unpublished draft bodies, source references and event identities.

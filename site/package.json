@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P3B indicator definition explorer preview",
+  "description": "ASIRight P3C retrospective temporal evidence preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -23,7 +23,8 @@
     "discovery:check": "node scripts/check-discovery.mjs",
     "inventory:search": "node scripts/search-inventory.mjs",
     "observatory:check": "node scripts/check-observatory.mjs",
-    "indicators:check": "node scripts/check-indicators.mjs"
+    "indicators:check": "node scripts/check-indicators.mjs",
+    "history:check": "node scripts/check-history.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

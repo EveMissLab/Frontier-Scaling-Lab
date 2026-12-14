@@ -19,7 +19,7 @@ const selected=id=>index.sources.find(s=>s.id===id);
     {stats.map(([name,n])=><article class="research-card"><p class="kicker">{name}</p><h3>{n}</h3></article>)}
   </div>
   <p style="margin-top:1rem"><strong>{t.fsl}</strong> <code>{index.source_commit}</code></p>
-  <div class="actions" style="margin-top:1rem"><a class="btn primary" href={hrefFor('observatory/indicators',lang)}>{zh?'開啟智能指標探索器':'Open indicator explorer'}</a><a class="btn" href="/observatory/index.json">{t.index}</a><a class="btn" href={hrefFor('experiments',lang)}>{t.evidence}</a></div>
+  <div class="actions" style="margin-top:1rem"><a class="btn primary" href={hrefFor('observatory/indicators',lang)}>{zh?'開啟智能指標探索器':'Open indicator explorer'}</a><a class="btn" href={hrefFor('observatory/history',lang)}>{zh?'歷史證據時間軸':'Historical evidence timeline'}</a><a class="btn" href="/observatory/index.json">{t.index}</a><a class="btn" href={hrefFor('experiments',lang)}>{t.evidence}</a></div>
   <details style="margin-top:1rem"><summary>{t.classification}</summary><p>{t.candidate}</p><dl class="observation-meta">{Object.entries(index.candidate_file_classes).map(([k,v])=><><dt>{k}</dt><dd>{v}</dd></>)}</dl></details>
 </section>
 <section class="section" id="observation-indicators">

@@ -8,6 +8,8 @@ import { translationFor, translationIndex } from '../src/lib/translation-catalog
 import { readTranslation } from '../src/lib/translation-source.mjs';
 import { buildDiscovery } from '../src/lib/discovery-source.mjs';
 import { buildObservatory } from '../src/lib/observation-source.mjs';
+import { buildHistory, historyPaths } from '../src/lib/history-source.mjs';
+import { validateHistoryModel } from '../src/lib/history-model.mjs';
 import { buildIndicatorExplorer } from '../src/lib/indicator-source.mjs';
 import { validateIndicatorModel } from '../src/lib/indicator-model.mjs';
 import { validateObservationProjection } from '../src/lib/observation-policy.mjs';
@@ -55,7 +57,7 @@ for(const {lang,route,href,path} of items){
   }
 }
 const htmlFiles=walk(dist).filter(p=>p.endsWith('.html')).map(p=>relative(dist,p).replaceAll('\\','/'));
-assert.equal(htmlFiles.length,items.length+1,'expected 32 content pages and 404');
+assert.equal(htmlFiles.length,items.length+1,'expected 34 content pages and 404');
 assert.ok(read('404.html').includes('noindex, nofollow'));
 assert.ok(read('robots.txt').includes('Disallow: /'));
 assert.ok(read('_headers').includes('X-Robots-Tag: noindex, nofollow'));
@@ -71,6 +73,18 @@ assert.equal(map.research_search,'/search/index.json');
 assert.equal(map.research_archive,'/archive/index.json');
 assert.equal(map.observation_index,'/observatory/index.json');
 assert.equal(map.indicator_index,'/observatory/indicators/index.json');
+assert.equal(map.history_index,'/observatory/history/index.json');
+const history=buildHistory();
+assert.deepEqual(validateHistoryModel(JSON.parse(read('observatory/history/index.json'))),history);
+for(const prefix of ['','zh/']){
+  const page=read(prefix+'observatory/history/index.html');
+  assert.ok(page.includes('id="history-explorer"')&&page.includes('id="history-form"'));
+  assert.equal((page.match(/data-history-event=/g)||[]).length,49);
+  assert.equal((page.match(/data-history-anchor=/g)||[]).length,5);
+  assert.equal((page.match(/data-history-price=/g)||[]).length,6);
+  assert.equal((page.match(/data-history-source-file=/g)||[]).length,2);
+  assert.ok(read(prefix+'observatory/index.html').includes('href="/'+prefix+'observatory/history/"'));
+}
 const indicators=buildIndicatorExplorer();
 assert.deepEqual(validateIndicatorModel(JSON.parse(read('observatory/indicators/index.json'))),indicators);
 for(const prefix of ['','zh/']){
@@ -123,9 +137,9 @@ for(const f of walk(dist)){
   assert.ok(!/(^|\/)(inventory|observation-receipts|source-inventory\.json|source-plan\.json|catalog\.json)(\/|$)/.test(rel),'internal inventory leaked: '+rel);
   if(/\.(html|json|js|txt|css|map)$/.test(rel)){
     const body=readFileSync(f,'utf8');
-    for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);
+    for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview&&!historyPaths.includes(x.path)))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);
     for(const r of internalInventory.records){if(papers.some(p=>p.id===r.id))continue;assert.ok(!body.includes(r.source.source_sha256)&&!body.includes(r.source.git_blob_sha)&&!body.includes(r.source.path),'unselected source record leaked: '+rel+' '+r.id);}
   }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }
-console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:10,indicator_definitions:indicators.records.length,indicator_groups:indicators.groups.catalogs.length+indicators.groups.dimensions.length+indicators.groups.roles.length,observation_sources:observation.index.counts.selected_sources,unmeasured_indicators:observation.index.counts.unmeasured_indicators,missing_full_receipts:observation.index.counts.missing_full_receipts,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));
+console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:11,historical_events:history.counts.events,historical_source_records:history.counts.source_records,indicator_definitions:indicators.records.length,indicator_groups:indicators.groups.catalogs.length+indicators.groups.dimensions.length+indicators.groups.roles.length,observation_sources:observation.index.counts.selected_sources,unmeasured_indicators:observation.index.counts.unmeasured_indicators,missing_full_receipts:observation.index.counts.missing_full_receipts,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));

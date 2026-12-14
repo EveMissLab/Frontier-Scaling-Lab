@@ -34,6 +34,7 @@ try {
   };
   let keyboardChecks=0,noScriptChecks=0;
   await cdp('Page.enable');
+  await cdp('Page.bringToFront');
   const verifyCjk=process.env.ASIRIGHT_CHECK_CJK==='1';
   if(verifyCjk){await cdp('DOM.enable');await cdp('CSS.enable');}
   let cjkChecks=0;
@@ -68,6 +69,28 @@ try {
       })()`);
       assert.deepEqual(access,{landmarks:true,alternatives:true,naturalOrder:true,links:true,reduced:true},item.href+' accessibility');
       checked++;
+      // Test the first keyboard action on the untouched document, before interacting with widgets.
+      await press('Tab',9);
+      const skip=(await cdp('Runtime.evaluate',{awaitPromise:true,returnByValue:true,expression:`new Promise(resolve=>{
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          const link=document.activeElement,box=link.getBoundingClientRect(),style=getComputedStyle(link);
+          resolve({skip:link.matches('a.skip[href="#main-content"]'),active:link.tagName,
+            top:box.top,bottom:box.bottom,left:box.left,right:box.right,outline:style.outlineStyle,
+            visible:box.width>0&&box.height>0&&box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth&&
+              style.visibility==='visible'&&style.opacity!=='0'&&document.elementFromPoint(box.left+2,box.top+2)===link});
+        }));
+      })`})).result.value;
+      assert.ok(skip?.skip&&skip.visible&&skip.outline!=='none','first Tab '+url+' '+JSON.stringify(skip));
+      await press('Enter',13);
+      for(let i=0;i<20;i++){
+        if(await evaluate('document.activeElement.id==="main-content"'))break;
+        await delay(25);
+      }
+      assert.ok(await evaluate('document.activeElement.id==="main-content"&&location.hash==="#main-content"'),
+        'skip link did not focus main '+url);
+      keyboardChecks++;
+      await evaluate('(()=>{document.activeElement.blur();history.replaceState(null,"",location.pathname);scrollTo(0,0)})()');
+
       if(item.route.kind==='paper'){
         const p=paperFor(item.route.paperId);
         const m=await evaluate('(()=>{const a=document.querySelector("article[data-paper-id]");const ms=[...a.querySelectorAll("math")];return {id:a.dataset.paperId,lang:a.lang,state:a.dataset.contentState,revision:a.dataset.translationRevision??null,count:ms.length,expected:Number(a.dataset.inlineMath)+Number(a.dataset.displayMath),visible:ms.every(m=>m.getBoundingClientRect().width>0&&m.getBoundingClientRect().height>0),toc:document.querySelectorAll(".reader-toc a").length}})()');
@@ -172,21 +195,7 @@ try {
         const {writeFileSync}=await import('node:fs');
         writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',png);screenshots++;
       }
-      await press('Tab',9);
-      const skip=await evaluate(`(()=>{
-        const link=document.activeElement,box=link.getBoundingClientRect();
-        return link.matches('a.skip[href="#main-content"]')&&box.top>=0&&box.bottom<=innerHeight&&
-          box.left>=0&&box.right<=innerWidth&&getComputedStyle(link).outlineStyle!=='none';
-      })()`);
-      assert.ok(skip,'first Tab must show an outlined skip link '+url);
-      await press('Enter',13);
-      for(let i=0;i<20;i++){
-        if(await evaluate('document.activeElement.id==="main-content"'))break;
-        await delay(25);
-      }
-      assert.ok(await evaluate('document.activeElement.id==="main-content"&&location.hash==="#main-content"'),
-        'skip link did not focus main '+url);
-      keyboardChecks++;
+
     }
   }
   // Exercise server-rendered fallback at a narrow viewport without running page scripts.

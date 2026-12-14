@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P3A",
+  "stage": "P3B",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -67,8 +67,8 @@ export const catalog = {
         "zh": "前沿智能觀測站"
       },
       "description": {
-        "en": "Read-only source inventory and evidence classes from a pinned FSL revision.",
-        "zh": "固定 FSL 研究版本的唯讀資料盤點與證據分類。"
+        "en": "Read-only evidence inventory, indicator explorer and contextual source assertions.",
+        "zh": "唯讀證據盤點、指標探索與保留脈絡的來源聲明。"
       },
       "kicker": {
         "en": "02 / OBSERVATORY",
@@ -277,6 +277,26 @@ export const catalog = {
       "body": {
         "en": "Full-text search covers the two selected original manuscripts and their eligible English drafts. The seven series and four revision records are metadata-only. All other candidates remain in the maintainer inventory.",
         "zh": "全文搜尋涵蓋兩份選定原稿與可用英文初稿；七個研究系列與四筆譯文版本紀錄僅提供資料索引。其他候選原稿留在維護者索引。"
+      }
+    },
+    {
+      "slug": "observatory/indicators",
+      "kind": "indicators",
+      "title": {
+        "en": "Intelligence indicator explorer",
+        "zh": "智能指標探索器"
+      },
+      "description": {
+        "en": "Explore definition coverage, missingness and contextual numeric source assertions.",
+        "zh": "探索指標定義覆蓋率、缺值及保留單位的來源數值聲明。"
+      },
+      "kicker": {
+        "en": "02 / INDICATORS",
+        "zh": "02 / 指標"
+      },
+      "body": {
+        "en": "The 92 selected indicator definitions contain no measured values. These charts count records and missingness, not intelligence. Historical prices are source-recorded point quotes, not current prices.",
+        "zh": "92 項選定指標定義均未提供測量值。圖表表示紀錄數量與缺值，並非智能能力。歷史價格為來源收錄的單點報價，不是現行價格。"
       }
     }
   ],

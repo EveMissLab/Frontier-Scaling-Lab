@@ -27,7 +27,7 @@ export function readPaper(id,siteDir=process.cwd()){
   const p=paperFor(id);
   validateReaderSelection(JSON.parse(readFileSync(resolve(siteDir,'inventory/catalog.json'),'utf8')));
   const git=args=>execFileSync('git',['-C',siteDir,...args],{encoding:'buffer',maxBuffer:2*1024*1024});
-  const listed=git(['ls-tree','-z',p.source_commit,'--',p.path]).toString('utf8');
+  const listed=git(['ls-tree','--full-tree','-z',p.source_commit,'--',p.path]).toString('utf8');
   requireValue(listed==='100644 blob '+p.git_blob_sha+'\t'+p.path+'\0','pinned source tree entry mismatch: '+id);
   const bytes=git(['cat-file','blob',p.git_blob_sha]),proof=verifyBytes(p,bytes);
   requireValue(proof.source_sha256===p.source_sha256,'source SHA-256 mismatch: '+id);

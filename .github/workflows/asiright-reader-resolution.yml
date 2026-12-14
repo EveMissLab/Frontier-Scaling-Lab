@@ -1,0 +1,59 @@
+name: ASIRight reader dependency resolution (diagnostic)
+on:
+  push:
+    paths:
+      - '.github/workflows/asiright-reader-resolution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+      - name: Resolve exact reader dependencies
+        run: |
+          mkdir -p reader-diagnostic
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const p=JSON.parse(fs.readFileSync('package.json'));
+          for(const name of ['markdown-it','katex']){
+            const v=JSON.parse(execFileSync('npm',['view',name+'@latest','version','--json','--registry=https://registry.npmjs.org/'],{encoding:'utf8'}));
+            if(typeof v!=='string'||!/^\d+\.\d+\.\d+$/.test(v))throw Error('Non-stable version '+name);
+            p.dependencies[name]=v;
+          }
+          console.log('RESOLUTION '+JSON.stringify(p.dependencies));
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          NODE
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm run security:check
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --input-type=module -e 'import MarkdownIt from "markdown-it";import katex from "katex";const m=new MarkdownIt({html:false});if(!m.render("# Title").includes("<h1>")||!katex.renderToString("x^2",{trust:false}).includes("katex"))throw Error("reader import smoke failed");'
+      - name: Emit exact candidate lock for review
+        run: |
+          cp package.json package-lock.json reader-diagnostic/
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          for(const name of ['package.json','package-lock.json']){
+            const raw=fs.readFileSync(name),chunks=raw.toString('base64').match(/.{1,3000}/g);
+            console.log('READER_LOCK_META '+JSON.stringify({name,bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex'),chunks:chunks.length}));
+            chunks.forEach((s,i)=>console.log('READER_LOCK_CHUNK '+name+' '+i+' '+s));
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asiright-reader-resolution
+          path: |
+            site/reader-diagnostic/
+            site/security-reports/
+          if-no-files-found: error

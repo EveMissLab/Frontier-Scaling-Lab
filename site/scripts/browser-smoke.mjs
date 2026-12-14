@@ -37,7 +37,7 @@ try {
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,screenshots=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -79,15 +79,21 @@ try {
         const e=await evaluate('({receipts:document.querySelectorAll("[data-evidence-receipt]").length,missing:document.querySelectorAll("[data-missing-receipt]").length})');
         assert.deepEqual(e,{receipts:3,missing:2});evidenceChecked++;
       }
-      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments'].includes(item.route.slug)){
+      if(item.route.slug==='observatory/indicators'){
+        for(let i=0;i<100;i++){if(await evaluate('document.querySelector("#indicator-explorer")?.dataset.ready==="true"'))break;await delay(50);}
+        const result=await evaluate('(()=>{const f=document.querySelector("#indicator-form");if(document.querySelector("#indicator-controls").disabled)throw Error("Indicator explorer not initialized");const fire=()=>f.dispatchEvent(new Event("input",{bubbles:true})),visible=()=>[...document.querySelectorAll("[data-indicator-key]")].filter(x=>!x.hidden).length,denom=()=>document.querySelector("#indicator-denominator").textContent,frac=()=>document.querySelector("#indicator-available-fraction").textContent;const initial=visible();f.elements.catalog.value="DCQ-ORIIT";f.elements.role.value="measurement";fire();const dcq=visible();const d1=denom();f.elements.role.value="";f.elements.catalog.value="RRAO";fire();const rrao=visible();f.elements.catalog.value="";f.elements.status.value="not_measured";fire();const missing=visible();f.elements.status.value="";f.elements.q.value="ＲＴＡ－０１";fire();const query=visible();f.elements.q.value="no-such-indicator-xyz";fire();const empty=visible()===0&&denom()==="0"&&frac()==="—"&&!document.querySelector("#indicator-empty").hidden;f.elements.q.value="";fire();return {initial,dcq,d1,rrao,missing,query,empty,restored:visible(),groups:document.querySelectorAll("[data-group-id]").length,vendor:document.querySelectorAll("[data-vendor-value]").length,price:document.querySelectorAll("[data-price-card]").length,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()');
+        assert.deepEqual(result,{initial:92,dcq:36,d1:'36',rrao:12,missing:48,query:1,empty:true,restored:92,groups:17,vendor:2,price:1,overflow:false});
+        indicatorChecked++;
+      }
+      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators'].includes(item.route.slug)){
         const shot=await cdp('Page.captureScreenshot',{format:'png'});
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
-        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home'))+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
+        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,widths,reduced_motion:true,screenshots}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

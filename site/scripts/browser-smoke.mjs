@@ -37,7 +37,7 @@ try {
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,screenshots=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -70,7 +70,16 @@ try {
         const archive=await evaluate('(()=>({series:document.querySelectorAll("#archive-series article").length,timeline:document.querySelectorAll("#archive-timeline [data-archive-kind]").length,relations:document.querySelectorAll("#archive-relations article").length,historical:[...document.querySelectorAll("#archive-timeline [id$=\\"-r1\\"]")].every(e=>!e.querySelector("a[download]"))}))()');
         assert.deepEqual(archive,{series:7,timeline:6,relations:1,historical:true});archiveChecked++;
       }
-      if(!item.route.slug||item.route.kind==='paper'||['search','archive'].includes(item.route.slug)){
+      if(item.route.slug==='observatory'){
+        const o=await evaluate('(()=>{const cards=[...document.querySelectorAll("[data-indicator-catalog]")];for(const c of cards)c.querySelector("details").open=true;return {catalogs:cards.length,nulls:[...document.querySelectorAll("[data-null-value]")].filter(e=>e.textContent.trim()==="null").length,assertions:document.querySelectorAll("[data-observation-class]").length,scenarios:document.querySelectorAll("[data-scenario-id]").length,sources:document.querySelectorAll("[data-observation-source]").length,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()');
+        assert.deepEqual(o,{catalogs:2,nulls:92,assertions:7,scenarios:5,sources:9,overflow:false});
+        observationChecked++;
+      }
+      if(item.route.slug==='experiments'){
+        const e=await evaluate('({receipts:document.querySelectorAll("[data-evidence-receipt]").length,missing:document.querySelectorAll("[data-missing-receipt]").length})');
+        assert.deepEqual(e,{receipts:3,missing:2});evidenceChecked++;
+      }
+      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments'].includes(item.route.slug)){
         const shot=await cdp('Page.captureScreenshot',{format:'png'});
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
@@ -78,7 +87,7 @@ try {
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,widths,reduced_motion:true,screenshots}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

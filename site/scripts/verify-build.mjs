@@ -7,6 +7,8 @@ import { readPaper } from '../src/lib/reader-source.mjs';
 import { translationFor, translationIndex } from '../src/lib/translation-catalog.mjs';
 import { readTranslation } from '../src/lib/translation-source.mjs';
 import { buildDiscovery } from '../src/lib/discovery-source.mjs';
+import { buildObservatory } from '../src/lib/observation-source.mjs';
+import { validateObservationProjection } from '../src/lib/observation-policy.mjs';
 import { validateDiscoveryIndex } from '../src/lib/discovery-search.mjs';
 import { renderPaper } from '../src/lib/paper-renderer.mjs';
 import { catalog, variants, canonicalFor, htmlLang, hrefFor, manifest } from '../src/lib/site.mjs';
@@ -65,6 +67,18 @@ assert.equal(map.paper_reader,'/papers/index.json');
 assert.equal(map.translation_registry,'/translations/index.json');
 assert.equal(map.research_search,'/search/index.json');
 assert.equal(map.research_archive,'/archive/index.json');
+assert.equal(map.observation_index,'/observatory/index.json');
+const observation=buildObservatory();
+assert.deepEqual(validateObservationProjection(JSON.parse(read('observatory/index.json'))),observation.index);
+for(const prefix of ['','zh/']){
+  const page=read(prefix+'observatory/index.html'),evidence=read(prefix+'experiments/index.html');
+  assert.equal((page.match(/data-null-value="true"/g)||[]).length,92);
+  assert.equal((page.match(/data-observation-class=/g)||[]).length,7);
+  assert.equal((page.match(/data-scenario-id=/g)||[]).length,5);
+  assert.equal((page.match(/data-observation-source=/g)||[]).length,9);
+  assert.equal((evidence.match(/data-evidence-receipt=/g)||[]).length,3);
+  assert.equal((evidence.match(/data-missing-receipt=/g)||[]).length,2);
+}
 const discovery=buildDiscovery();
 assert.deepEqual(validateDiscoveryIndex(JSON.parse(read('search/index.json'))),discovery.index);
 assert.deepEqual(JSON.parse(read('archive/index.json')),discovery.archive);
@@ -92,11 +106,12 @@ assert.equal(map.status,'preview_not_published');
 assert.ok(read('llms.txt').includes('not a live publication'));
 for(const f of walk(dist)){
   const rel=relative(dist,f).replaceAll('\\','/');
-  assert.ok(!/(^|\/)(inventory|source-plan\.json|catalog\.json)(\/|$)/.test(rel),'internal inventory leaked: '+rel);
+  assert.ok(!/(^|\/)(inventory|observation-receipts|source-inventory\.json|source-plan\.json|catalog\.json)(\/|$)/.test(rel),'internal inventory leaked: '+rel);
   if(/\.(html|json|js|txt|css|map)$/.test(rel)){
     const body=readFileSync(f,'utf8');
+    for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);
     for(const r of internalInventory.records){if(papers.some(p=>p.id===r.id))continue;assert.ok(!body.includes(r.source.source_sha256)&&!body.includes(r.source.git_blob_sha)&&!body.includes(r.source.path),'unselected source record leaked: '+rel+' '+r.id);}
   }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }
-console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:8,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));
+console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:9,observation_sources:observation.index.counts.selected_sources,unmeasured_indicators:observation.index.counts.unmeasured_indicators,missing_full_receipts:observation.index.counts.missing_full_receipts,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));

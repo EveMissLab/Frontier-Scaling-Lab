@@ -29,7 +29,9 @@ test('exact four news periods, no evaluation route', () => {
 });
 test('manifest is bounded and consistent with route catalog', () => {
   const m = manifest();
-  assert.equal(m.stage,'P2D');
+  assert.equal(m.stage,'P3A');
+  assert.equal(m.observation_index,'/observatory/index.json');
+  assert.equal(m.capabilities.observatory,'bounded_read_only_evidence_preview');
   assert.equal(m.research_search,'/search/index.json');
   assert.equal(m.research_archive,'/archive/index.json');
   assert.equal(m.translation_registry,'/translations/index.json');

@@ -26,5 +26,5 @@ export function translationIndex(papers){
     review_policy:'explicit_independent_reviewer_required; repository declarations are not signatures',
     counts:{records:entries.length,draft:entries.filter(e=>e.state==='draft').length,reviewed:entries.filter(e=>e.state==='reviewed').length,
       stale:entries.filter(e=>e.state==='stale').length,eligible_previews:entries.filter(e=>e.preview_eligible).length},
-    records:entries};
+    records:entries,history:registry.records.map(r=>({id:r.id,paper_id:r.paper_id,locale:r.locale,revision:r.revision,previous_revision:r.previous_revision,source_sha256:r.source.sha256,translation_sha256:r.translation.sha256,bytes:r.translation.bytes,created_on:r.translation.created_on,method:r.translation.method,active:entries.some(e=>e.id===r.id)}))};
 }

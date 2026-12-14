@@ -1,24 +1,84 @@
 ---
 import {buildNewsIndex} from '../lib/news-source.mjs';
-import {buildReportIndex} from '../lib/report-source.mjs';
+import {buildReportPreview} from '../lib/report-source.mjs';
 import {hrefFor} from '../lib/site.mjs';
 const {lang,period=null}=Astro.props;
 const zh=lang==='zh',model=buildNewsIndex(),c=model.counts;
-const t=zh?{title:'新聞事件登錄庫',candidate:'待編輯審查事件',source:'來源查閱紀錄',publishers:'來源機構',approved:'已核准事件',editions:'已發布報告',coverage:'資料收錄起點',timezone:'報告窗口時區',note:'來源查閱不代表獨立事實驗證或編輯核准。候選內容未進入網站輸出；沒有發布新聞報告。',empty:'本週期尚無已發布報告，不能將空白解讀為沒有全球事件。',historical:'歷史觀測資料（與新聞分離）',json:'機器可讀新聞索引',rules:'事件日期、來源發布日期、查閱日期、審查及報告截止日分開保存；四種週期共用事件版本。'}:{title:'Editorial event registry',candidate:'Candidates awaiting review',source:'Source captures',publishers:'Source organizations',approved:'Approved events',editions:'Published editions',coverage:'Capture coverage begins',timezone:'Report window timezone',note:'Source inspection is not independent fact verification or editorial approval. Candidate contents are excluded from site output; no report has been published.',empty:'No edition has been published. An empty archive does not mean that no global events occurred.',historical:'Historical observatory (separate from news)',json:'Machine-readable news index',rules:'Event, publication, retrieval, review and report cutoff dates are separate; all four periods share event revisions.'};
-const reports=buildReportIndex(),reportPeriod=period?reports.periods.find(p=>p.kind===period):null;
-const status=period?model.periods.find(p=>p.kind===period):null;
-const rt=zh?{title:'週期報告生成與典藏',ready:'生成引擎已建立',pending:'生成引擎待開發',drafts:'工程草稿',blocked:'無可納入核准事件',reviewed:'已核准報告',note:'工程草稿不等同正式發布。所有草稿內容及候選來源均不進入網站輸出。',json:'機器可讀報告索引'}:{title:'Edition generation and archive',ready:'Edition engine ready',pending:'Edition engine planned',drafts:'Engineering drafts',blocked:'Blocked: no eligible approved events',reviewed:'Approved editions',note:'Engineering drafts are not publications. Unpublished draft contents and candidate sources are excluded from the site output.',json:'Machine-readable report index'};
+const {reports,archive}=buildReportPreview(),windows=archive.counts;
+const current=reports.periods.find(p=>p.kind===period);
+const published=model.periods.find(p=>p.kind===period)?.published_editions;
+const stats=zh?[
+  ['待審事件',c.candidate_events,'candidate'],['查閱紀錄',c.source_captures,'sources'],
+  ['來源機構',c.publishers,'publishers'],['已核准事件',c.approved_events,'approved'],['已發布報告',c.published_editions,'editions']
+]:[
+  ['Awaiting review',c.candidate_events,'candidate'],['Source captures',c.source_captures,'sources'],
+  ['Organizations',c.publishers,'publishers'],['Approved events',c.approved_events,'approved'],['Published editions',c.published_editions,'editions']
+];
+const t=zh?{
+  title:'新聞事件登錄庫',start:'開始收錄',zone:'報告時區',published:'已發布報告',
+  note:'查閱來源後，事件仍須通過編輯審查。候選內容與草稿全文不在預覽頁面顯示。',
+  empty:'目前沒有已發布的報告。即使收錄清單為空，這段期間仍可能有事件發生。',
+  readiness:'可建立草稿',pending:'尚未開放編輯',progress:'報告編輯進度',
+  drafts:'草稿',blocked:'缺少合格事件',reviewed:'已核准報告',
+  blockedNote:'只有在資料截止前已可查閱且通過審查的事件才會入選。報告本身還須另行審查。',
+  history:'歷史觀測資料',newsJson:'事件索引',reportsJson:'報告索引',archiveJson:'典藏統計',
+  archive:'跨週期典藏',periods:'報告期間',closed:'已結束',interim:'尚未結束',pairs:'跨週期配對',overlap:'期間重疊的配對',
+  how:'同一事件跨週期出現時，如何計算？',
+  rule:'每個期間只採計最新版。週報、月報、季報和年報若引用同一件事件，合計時只算一件。引用不同修訂版時，典藏會保留版本差異。',
+  caveat:'期間是否結束以各版的資料截止時間為準。配對數只描述時間範圍，無法推算事件數量或能力趨勢。'
+}:{
+  title:'Editorial event registry',start:'Collection began',zone:'Report timezone',published:'Published editions',
+  note:'Each event needs editorial review after source inspection. This preview excludes candidate records and draft text.',
+  empty:'No edition has been published. Events may have occurred even if the registry has no eligible records.',
+  readiness:'Draft preparation available',pending:'Draft preparation planned',progress:'Editorial progress',
+  drafts:'Drafts',blocked:'No eligible events',reviewed:'Approved editions',
+  blockedNote:'Only events available and approved by the cutoff can qualify. Each report needs a separate review.',
+  history:'Historical observations',newsJson:'Event index',reportsJson:'Report index',archiveJson:'Archive counts',
+  archive:'Cross-period archive',periods:'Report windows',closed:'Ended',interim:'In progress',pairs:'Window pairs',overlap:'Overlapping pairs',
+  how:'How does the archive count a recurring event?',
+  rule:'Each window contributes its latest edition. An event cited in several periods counts once across the archive. The comparison retains any differences between cited revisions.',
+  caveat:'Window status uses the cutoff of each edition. Pairs describe calendar overlap and cannot establish event totals or capability trends.'
+};
+const metrics=[[t.periods,windows.periods,'periods'],[t.closed,windows.latest_closed,'closed'],
+  [t.interim,windows.latest_interim,'interim'],[t.pairs,windows.cross_period_comparisons,'pairs'],
+  [t.overlap,windows.overlapping_windows,'overlap']];
 ---
-{period?<section class="section" data-news-period={period}>
-  <div class="research-card"><p class="status">{status.status}</p><h2>{t.editions}: <span data-published-editions="true">{status.published_editions}</span></h2><p>{t.empty}</p><p>{t.timezone}: UTC</p><a href="/news/index.json">{t.json}</a></div>
-  <div class="research-card" style="margin-top:1rem" data-report-period={period}><h2>{rt.title}</h2><p class="status" data-report-engine={String(reportPeriod.engine_ready)}>{reportPeriod.engine_ready?rt.ready:rt.pending}</p><p>{rt.drafts}: <strong data-report-drafts="true">{reportPeriod.drafts}</strong> · {rt.blocked}: <strong data-report-blocked="true">{reportPeriod.blocked}</strong> · {rt.reviewed}: {reportPeriod.reviewed}</p><p>{rt.note}</p><a href="/news/reports/index.json">{rt.json}</a></div>
-</section>:<section class="section" id="news-registry-preview">
-  <div class="section-title"><p class="kicker">P4B / EDITORIAL REGISTRY</p><h2>{t.title}</h2><p>{t.note}</p></div>
-  <div class="card-grid">
-    {[[t.candidate,c.candidate_events,'candidate'],[t.source,c.source_captures,'sources'],[t.publishers,c.publishers,'publishers'],[t.approved,c.approved_events,'approved'],[t.editions,c.published_editions,'editions']].map(([label,value,key])=><article class="research-card"><p class="kicker">{label}</p><h3 data-news-count={key}>{value}</h3></article>)}
+<section class="section news-progress" id={period?undefined:'news-registry-preview'} data-news-period={period??undefined}>
+  {current ? <div class="section-title">
+    <p class="kicker">{t.zone} · {model.period_timezone}</p>
+    <h2>{t.published} · <span data-published-editions="true">{published}</span></h2>
+    <p>{t.empty}</p>
+  </div> : <div>
+    <div class="section-title">
+      <p class="kicker">P4C / {t.start} {model.coverage_started_on} · {model.period_timezone}</p>
+      <h2>{t.title}</h2>
+      <p>{t.note}</p>
+    </div>
+    <dl class="news-metrics">
+      {stats.map(([label,value,key])=><div><dt>{label}</dt><dd data-news-count={key}>{value}</dd></div>)}
+    </dl>
+  </div>}
+  <div class="split news-panels">
+    <section class="research-card" id="report-engine-summary" data-report-period={period??undefined}>
+      <h2>{t.progress}</h2>
+      {current&&<p class="status" data-report-engine={String(current.engine_ready)}>{current.engine_ready?t.readiness:t.pending}</p>}
+      <dl class="news-ledger">
+        <div><dt>{t.drafts}</dt><dd>{current?<strong data-report-drafts="true">{current.drafts}</strong>:<strong data-report-total-drafts="true">{reports.counts.draft_editions}</strong>}</dd></div>
+        <div><dt>{t.blocked}</dt><dd>{current?<strong data-report-blocked="true">{current.blocked}</strong>:<strong data-report-total-blocked="true">{reports.counts.blocked_editions}</strong>}</dd></div>
+        <div><dt>{t.reviewed}</dt><dd>{current?.reviewed??reports.counts.approved_editions}</dd></div>
+      </dl>
+      <p>{t.blockedNote}</p>
+      <div class="news-links"><a href="/news/index.json">{t.newsJson} · JSON</a><a href="/news/reports/index.json">{t.reportsJson} · JSON</a></div>
+    </section>
+    <section class="research-card" id="report-archive-summary">
+      <h2>{t.archive}</h2>
+      <dl class="news-ledger">
+        {metrics.map(([label,value,key])=><div><dt>{label}</dt><dd data-archive-count={key}>{value}</dd></div>)}
+      </dl>
+      <p>{t.caveat}</p>
+      <details data-archive-help="true"><summary>{t.how}</summary><p>{t.rule}</p></details>
+      <div class="news-links"><a href="/news/reports/archive/index.json">{t.archiveJson} · JSON</a></div>
+    </section>
   </div>
-  <p style="margin-top:1rem">{t.coverage}: {model.coverage_started_on} · {t.timezone}: {model.period_timezone}</p>
-  <p>{t.rules}</p>
-  <div class="research-card" id="report-engine-summary" style="margin-top:1rem"><h3>{rt.title}</h3><p>{rt.drafts}: <strong data-report-total-drafts="true">{reports.counts.draft_editions}</strong> · {rt.blocked}: <strong data-report-total-blocked="true">{reports.counts.blocked_editions}</strong> · {rt.reviewed}: {reports.counts.approved_editions}</p><p>{rt.note}</p><a href="/news/reports/index.json">{rt.json}</a></div>
-  <div class="actions" style="margin-top:1rem"><a class="btn" href="/news/index.json">{t.json}</a><a class="btn" href={hrefFor('observatory/history',lang)}>{t.historical}</a></div>
-</section>}
+  {!period&&<a href={hrefFor('observatory/history',lang)}>{t.history}</a>}
+</section>

@@ -23,7 +23,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const profile=mkdtempSync(join(tmpdir(),'asiright-chrome-'));
 let chrome,ws;
 try {
-  chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+  chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--hide-scrollbars','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
   let launchError; chrome.on('error',e=>{launchError=e;});
   const portFile=join(profile,'DevToolsActivePort');
   for(let i=0;i<100&&!existsSync(portFile);i++){if(launchError) throw launchError;if(chrome.exitCode!==null)throw Error('Chrome exited');await delay(100);}
@@ -36,8 +36,12 @@ try {
   const cdp=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},10000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
+  const verifyCjk=process.env.ASIRIGHT_CHECK_CJK==='1';
+  if(verifyCjk){await cdp('DOM.enable');await cdp('CSS.enable');}
+  let cjkChecks=0;
+  const cjkFamilies=new Set();
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,historyChecked=0,newsChecked=0,reportChecked=0,screenshots=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,historyChecked=0,newsChecked=0,reportChecked=0,reportArchiveChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -94,22 +98,73 @@ try {
       if(item.route.slug==='news'){
         const n=await evaluate('(()=>{const get=k=>Number(document.querySelector("[data-news-count="+k+"]").textContent);return {candidate:get("candidate"),sources:get("sources"),publishers:get("publishers"),approved:get("approved"),editions:get("editions")}})()');
         assert.deepEqual(n,{candidate:5,sources:5,publishers:5,approved:0,editions:0});newsChecked++;
-        const r=await evaluate('({drafts:Number(document.querySelector("[data-report-total-drafts]").textContent),blocked:Number(document.querySelector("[data-report-total-blocked]").textContent)})');assert.deepEqual(r,{drafts:2,blocked:2});reportChecked++;
+        const r=await evaluate('({drafts:Number(document.querySelector("[data-report-total-drafts]").textContent),blocked:Number(document.querySelector("[data-report-total-blocked]").textContent)})');assert.deepEqual(r,{drafts:4,blocked:4});reportChecked++;
       }
       if(item.route.kind==='period'){
         const n=await evaluate('({period:document.querySelector("[data-news-period]")?.dataset.newsPeriod,editions:Number(document.querySelector("[data-published-editions]")?.textContent)})');
         assert.deepEqual(n,{period:item.route.slug.split('/')[1],editions:0});newsChecked++;
-        const r=await evaluate('({engine:document.querySelector("[data-report-engine]").dataset.reportEngine,drafts:Number(document.querySelector("[data-report-drafts]").textContent),blocked:Number(document.querySelector("[data-report-blocked]").textContent)})');const ready=['weekly','monthly'].includes(n.period);assert.deepEqual(r,{engine:String(ready),drafts:ready?1:0,blocked:ready?1:0});reportChecked++;
+        const r=await evaluate('({engine:document.querySelector("[data-report-engine]").dataset.reportEngine,drafts:Number(document.querySelector("[data-report-drafts]").textContent),blocked:Number(document.querySelector("[data-report-blocked]").textContent)})');assert.deepEqual(r,{engine:'true',drafts:1,blocked:1});reportChecked++;
       }
-      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators','observatory/history','news','news/weekly','news/monthly'].includes(item.route.slug)){
-        const shot=await cdp('Page.captureScreenshot',{format:'png'});
+      if(['news','period'].includes(item.route.kind)){
+        const a=await evaluate(`(()=>{
+          const node=document.querySelector('#report-archive-summary');
+          const counts=Object.fromEntries([...node.querySelectorAll('[data-archive-count]')].map(el=>[el.dataset.archiveCount,Number(el.textContent)]));
+          const details=node.querySelector('details'),summary=details.querySelector('summary');
+          summary.click();
+          const expanded=details.open&&details.querySelector('p').getBoundingClientRect().height>0;
+          const fits=document.documentElement.scrollWidth<=document.documentElement.clientWidth+1;
+          const localized=summary.textContent.includes(document.documentElement.lang==='en'?'recurring event':'同一事件');
+          summary.click();
+          return {counts,expanded,fits,localized,collapsed:!details.open,path:node.querySelector('a').pathname};
+        })()`);
+        assert.deepEqual(a,{counts:{periods:4,closed:1,interim:3,pairs:6,overlap:6},expanded:true,fits:true,
+          localized:true,collapsed:true,path:'/news/reports/archive/index.json'});
+        reportArchiveChecked++;
+        if(item.lang==='zh'){
+          // A DOM string and a nonzero layout width can both pass with missing glyph boxes.
+          const glyphs=await evaluate(`(()=>{
+            const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+            const ctx=canvas.getContext('2d');
+            const draw=char=>{ctx.clearRect(0,0,64,64);ctx.fillText(char,2,48);return canvas.toDataURL();};
+            return ['#report-archive-summary h2','#report-archive-summary summary'].every(selector=>{
+              ctx.font='40px '+getComputedStyle(document.querySelector(selector)).fontFamily;
+              return new Set(['','典','藏','週','期'].map(draw)).size===5;
+            });
+          })()`);
+          assert.ok(glyphs,'Chinese glyphs missing or indistinguishable: '+item.href);
+          if(verifyCjk){
+            const {root}=await cdp('DOM.getDocument',{depth:0});
+            for(const selector of ['#report-archive-summary h2','#report-archive-summary summary']){
+              const {nodeId}=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector});
+              const {fonts}=await cdp('CSS.getPlatformFontsForNode',{nodeId});
+              const actual=fonts.filter(f=>f.glyphCount>0&&/Noto.*CJK/i.test(f.familyName));
+              assert.ok(actual.length,'Chinese font missing: '+item.href+' '+selector+' '+JSON.stringify(fonts));
+              for(const font of actual)cjkFamilies.add(font.familyName);
+            }
+          }
+          cjkChecks++;
+        }
+      }
+      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators','observatory/history','news','news/weekly','news/monthly','news/quarterly','news/annual'].includes(item.route.slug)){
+        const options={format:'png'};
+        if(['news','period'].includes(item.route.kind)){
+          // CDP captures the entire viewport, including the space otherwise used by a scrollbar.
+          const size=await evaluate('({width:window.innerWidth,height:document.documentElement.scrollHeight})');
+          assert.equal(size.width,width);
+          options.captureBeyondViewport=true;
+          options.clip={x:0,y:0,...size,scale:1};
+        }
+        const shot=await cdp('Page.captureScreenshot',options);
+        const png=Buffer.from(shot.data,'base64');
+        assert.equal(png.readUInt32BE(16),width,'unexpected PNG width for '+item.href);
+        assert.equal(png.readUInt32BE(20),options.clip?.height??900,'unexpected PNG height for '+item.href);
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
-        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
+        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',png);screenshots++;
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,widths,reduced_motion:true,screenshots}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,report_archive_interactions:reportArchiveChecked,cjk_viewport_checks:cjkChecks,cjk_platform_fonts:[...cjkFamilies].sort(),widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

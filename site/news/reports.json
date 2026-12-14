@@ -75,6 +75,78 @@
         },
         "publication_approved": false
       }
+    },
+    {
+      "spec": {
+        "kind": "quarterly",
+        "period_id": "2026-Q4",
+        "edition": 1,
+        "previous_edition_sha256": null,
+        "correction_reason": null,
+        "registry_commit": "f260c4784e7355b7cf87f4bee7ae3d29e9cf996c",
+        "as_of": "2026-12-14T22:00:00Z",
+        "generated_at": "2026-12-14T22:27:12Z",
+        "author": "GPT-6.2",
+        "analysis": []
+      },
+      "expected_registry_sha256": "51a5011d365de4c5e8489bd4773959df6969688e347651cd6d96f4a6e1b74452",
+      "selection_snapshot": {
+        "window": {
+          "kind": "quarterly",
+          "id": "2026-Q4",
+          "timezone": "UTC",
+          "start": "2026-10-01",
+          "end_exclusive": "2027-01-01",
+          "start_at": "2026-10-01T00:00:00.000Z",
+          "end_exclusive_at": "2027-01-01T00:00:00.000Z"
+        },
+        "as_of": "2026-12-14T22:00:00Z",
+        "eligible_event_refs": [],
+        "excluded": {
+          "not_yet_available": 5,
+          "not_approved": 0,
+          "unknown_event_date": 0,
+          "future_occurrence": 0,
+          "outside_period": 0
+        },
+        "publication_approved": false
+      }
+    },
+    {
+      "spec": {
+        "kind": "annual",
+        "period_id": "2026",
+        "edition": 1,
+        "previous_edition_sha256": null,
+        "correction_reason": null,
+        "registry_commit": "f260c4784e7355b7cf87f4bee7ae3d29e9cf996c",
+        "as_of": "2026-12-14T22:00:00Z",
+        "generated_at": "2026-12-14T22:27:12Z",
+        "author": "GPT-6.2",
+        "analysis": []
+      },
+      "expected_registry_sha256": "51a5011d365de4c5e8489bd4773959df6969688e347651cd6d96f4a6e1b74452",
+      "selection_snapshot": {
+        "window": {
+          "kind": "annual",
+          "id": "2026",
+          "timezone": "UTC",
+          "start": "2026-01-01",
+          "end_exclusive": "2027-01-01",
+          "start_at": "2026-01-01T00:00:00.000Z",
+          "end_exclusive_at": "2027-01-01T00:00:00.000Z"
+        },
+        "as_of": "2026-12-14T22:00:00Z",
+        "eligible_event_refs": [],
+        "excluded": {
+          "not_yet_available": 5,
+          "not_approved": 0,
+          "unknown_event_date": 0,
+          "future_occurrence": 0,
+          "outside_period": 0
+        },
+        "publication_approved": false
+      }
     }
   ],
   "review_events": []

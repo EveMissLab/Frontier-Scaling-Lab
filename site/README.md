@@ -1,4 +1,4 @@
-# ASIRight.org — P4B development preview
+# ASIRight.org — P4C development preview
 
 Independent static Astro site inside Frontier-Scaling-Lab. Not a production site; no deployment or DNS changes. P0 blueprint and P1/P1A receipts are in ../docs/asiright/.
 
@@ -23,7 +23,8 @@ npm run reports:check
 npm run build
 npm run verify:build
 npm run preview
-# Linux with google-chrome (or CHROME_BIN):
+# Linux with google-chrome (or CHROME_BIN) and Traditional Chinese system fonts
+# CI installs fonts-noto-cjk and sets ASIRIGHT_CHECK_CJK=1 to check actual browser fonts.
 npm run test:browser
 # Stricter future deployment gate (currently expected to block):
 npm run security:release
@@ -31,7 +32,7 @@ npm run security:release
 
 P1A supersedes P1's inherited Astro 5/Node 22 lock. Registry-current stable Astro 7.5.1, Tailwind 4.3.5 and GSAP 3.15.1 are pinned exactly, with the resolved registry lock digest recorded in the P1A receipt. Removed unused sitemap, Ajv and Ajv formats. No forced major audit fix, no install lifecycle scripts. The preview audit gate fails closed on unavailable or inconsistent audit data, invalid lock provenance or High/Critical findings. A successful preview audit with residual findings does not authorize deployment. Production dependency gate requires zero known findings under the current policy; no exception has been granted. See the raw and derived audit reports in GitHub Actions artifacts. Four Moderate package findings remain at the candidate observation date; avoid importing untrusted SVG/selectors or exposing dev/build servers until the remaining chain is resolved or separately reviewed.
 
-34 routes (17 per language, including two Chinese originals and two English draft reader pages), one generic 404, thirteen machine-readable preview endpoints. Four news periods have honest empty states. Research-domain links navigate to named sections; P2A adds a fixed-source candidate inventory: 124 tracked Markdown files (117 research candidates, 7 supporting docs) at FSL commit 3e7a2009883a9ba3f8c202a30eaf50537c71551b. `inventory/source-plan.json` is the explicit selection and `inventory/catalog.json` the verified internal index. `src/data/research-inventory-summary.json` is the aggregate inventory projection into the preview, at `/research/index.json` and the bilingual research/archive pages. Use `npm run inventory:write` only to regenerate against the pinned plan; check exact bytes before commit. No automatic cross-repository import, body publication or translation approval. P2B separately selects two already-public RAI-GSE originals for engineering preview only, with source-byte downloads, inert Markdown/MathML, and the /papers/index.json endpoint. P2C adds two full English AI-assisted draft translations under site/translations/en, bound to original source identity and immutable revision hashes in translations/registry.json. English readers show explicitly labeled drafts, Chinese readers show the original. Source and translation downloads remain separate; /translations/index.json describes revision and review state. No reviewed translations or production approval. No hreflang publication equivalence is asserted for these draft readers. Unselected manuscripts, private material, reviewed translations, search, observation values, news editions and evaluation are not included. No production publication approval.
+34 routes (17 per language, including two Chinese originals and two English draft reader pages), one generic 404, fourteen machine-readable preview endpoints. Four news periods have honest empty states. Research-domain links navigate to named sections; P2A adds a fixed-source candidate inventory: 124 tracked Markdown files (117 research candidates, 7 supporting docs) at FSL commit 3e7a2009883a9ba3f8c202a30eaf50537c71551b. `inventory/source-plan.json` is the explicit selection and `inventory/catalog.json` the verified internal index. `src/data/research-inventory-summary.json` is the aggregate inventory projection into the preview, at `/research/index.json` and the bilingual research/archive pages. Use `npm run inventory:write` only to regenerate against the pinned plan; check exact bytes before commit. No automatic cross-repository import, body publication or translation approval. P2B separately selects two already-public RAI-GSE originals for engineering preview only, with source-byte downloads, inert Markdown/MathML, and the /papers/index.json endpoint. P2C adds two full English AI-assisted draft translations under site/translations/en, bound to original source identity and immutable revision hashes in translations/registry.json. English readers show explicitly labeled drafts, Chinese readers show the original. Source and translation downloads remain separate; /translations/index.json describes revision and review state. No reviewed translations or production approval. No hreflang publication equivalence is asserted for these draft readers. Unselected manuscripts, private material, reviewed translations, search, observation values, news editions and evaluation are not included. No production publication approval.
 
 Original UI components and CSS follow the P0 reference design; no AGIRight source component is copied. License and NOTICE of this repository apply to this site code, subject to third-party dependency licenses. Original dependency graph provenance remains documented in the P1 handoff/history.
 
@@ -63,5 +64,20 @@ Five source-inspected candidates, no approved events or editions. Candidate cont
 
 ## P4B edition engine
 
-Weekly and monthly edition specs and frozen selection snapshots are in site/news/reports.json. Reconstruct from the exact pinned Git registry, verify source/selection SHA-256, distinguish closed and interim windows, retain exclusions, and require separate report approval. `npm run reports:inspect -- weekly-2026-w50-r1` returns a reconstructed engineering draft (JSON), never publishes. `npm run reports:check` writes deterministic receipts. Current two drafts are blocked because no event is eligible at their conservative cutoff. The pinned registry is a retrospective replay input, not evidence that this registry existed at the earlier cutoff. No automatic generation or publication; no unpublished content in dist. Full Git history is required. Quarter/year engines remain deferred.
+Weekly and monthly edition specs and frozen selection snapshots are in site/news/reports.json. Reconstruct from the exact pinned Git registry, verify source/selection SHA-256, distinguish closed and interim windows, retain exclusions, and require separate report approval. `npm run reports:inspect -- weekly-2026-w50-r1` returns a reconstructed engineering draft (JSON), never publishes. `npm run reports:check` writes deterministic receipts. The initial two drafts were blocked because no event is eligible at their conservative cutoff. The pinned registry is a retrospective replay input, not evidence that this registry existed at the earlier cutoff. No automatic generation or publication; no unpublished content in dist. Full Git history is required. P4C extends the same contract to quarters and years.
 To prepare a new ledger entry without writing or publishing, run `npm run reports:prepare -- path/to/spec.json`. The spec uses a full registry commit, explicit cutoff and generation timestamp, author, period and edition number, predecessor digest/correction reason (null for r1), and explicitly sourced analysis (empty array is allowed). Output includes the exact ledger entry and reconstructed draft. Append via reviewed Git change; do not overwrite prior entries.
+
+## P4C periodic archive
+
+Four blocked drafts share a retrospective cutoff. The quarterly timeline uses three months and the annual timeline uses four quarters. Cross-period comparisons use the latest revision of each report window. The archive distinguishes event identities, cited revisions and total appearances. Review actions never enable publication.
+
+Run the following from the site directory with full Git history. The first three commands only print internal JSON. The last writes five report files under `observation-receipts/` for cross-platform comparison.
+
+```sh
+npm run reports:inspect -- annual-2026-r1
+npm run reports:archive
+npm run reports:archive -- weekly-2026-w50-r1 quarterly-2026-q4-r1
+npm run reports:check -- --history-commit 772100c74065b7670b233a3e0d34cb5e681df053
+```
+
+The bilingual news pages and `/news/reports/archive/index.json` expose aggregate archive state only. Counts of overlapping windows describe the calendar. Empty selections do not measure the frequency of real events. See [P4C implementation and acceptance](../docs/asiright/ASIRIGHT_P4C_PERIODIC_ARCHIVE_2026-12-15.md).

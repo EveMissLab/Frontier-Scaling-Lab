@@ -62,20 +62,48 @@ jobs:
       - run: npm run indicators:check
       - run: npm run history:check
       - run: npm run news:check -- --history-commit 3aa2a3448961c4710a0fc9b4d2ddf39c71cfbdaf
-      - run: npm run reports:check -- --history-commit 0f934e2620da3baafb4525cdf5af099533a1a266
+      - run: npm run reports:check -- --history-commit 772100c74065b7670b233a3e0d34cb5e681df053
       - uses: actions/upload-artifact@v4
         with:
-          name: asiright-p4b-observation-${{ matrix.os }}
+          name: asiright-p4c-observation-${{ matrix.os }}
           path: site/observation-receipts/
           if-no-files-found: error
       - run: npm run build
       - run: npm run verify:build
+      - name: Provide Traditional Chinese glyphs for preview screenshots
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends fonts-noto-cjk
+          fc-match -f '%{family}\n' 'Noto Serif CJK TC:lang=zh-tw' | grep -F 'Noto Serif CJK TC'
       - name: Chromium responsive smoke (Linux)
         if: runner.os == 'Linux'
+        env:
+          ASIRIGHT_CHECK_CJK: '1'
         run: npm run test:browser
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p4b-browser-preview
+          name: asiright-p4c-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore
+
+  report-parity:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p4c-observation-*
+          path: receipts
+      - name: Compare five report files byte for byte across Linux and Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in report-index report-drafts report-archive report-archive-index report-receipt
+          do
+            file="receipts/asiright-p4c-observation-ubuntu-latest/$name.json"
+            cmp "$file" "receipts/asiright-p4c-observation-windows-latest/$name.json"
+            sha256sum "$file"
+          done

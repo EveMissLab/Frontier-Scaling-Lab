@@ -4,7 +4,7 @@ import { catalog, hrefFor, canonicalFor, htmlLang, otherLang, variants, manifest
 test('exact bilingual route pairs and unique paths', () => {
   assert.deepEqual(catalog.locales, ['en','zh']);
   const items = variants();
-  assert.equal(items.length, 32);
+  assert.equal(items.length, 34);
   assert.equal(new Set(items.map(x => x.href)).size, items.length);
   for (const x of items) assert.ok(items.some(y => y.route.slug === x.route.slug && y.lang === otherLang(x.lang)));
 });
@@ -29,7 +29,10 @@ test('exact four news periods, no evaluation route', () => {
 });
 test('manifest is bounded and consistent with route catalog', () => {
   const m = manifest();
-  assert.equal(m.stage,'P3B');
+  assert.equal(m.stage,'P3C');
+  assert.equal(m.history_index,'/observatory/history/index.json');
+  assert.equal(m.capabilities.historical_observatory,'retrospective_capture_aware_preview');
+  assert.equal(hrefFor('observatory/history','zh'),'/zh/observatory/history/');
   assert.equal(m.indicator_index,'/observatory/indicators/index.json');
   assert.equal(m.capabilities.indicator_explorer,'definition_coverage_only');
   assert.equal(hrefFor('observatory/indicators','zh'),'/zh/observatory/indicators/');

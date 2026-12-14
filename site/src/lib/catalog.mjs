@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P3B",
+  "stage": "P3C",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -67,8 +67,8 @@ export const catalog = {
         "zh": "前沿智能觀測站"
       },
       "description": {
-        "en": "Read-only evidence inventory, indicator explorer and contextual source assertions.",
-        "zh": "唯讀證據盤點、指標探索與保留脈絡的來源聲明。"
+        "en": "Read-only evidence inventory, indicator explorer and retrospective history.",
+        "zh": "唯讀證據盤點、指標探索與回溯歷史觀測。"
       },
       "kicker": {
         "en": "02 / OBSERVATORY",
@@ -297,6 +297,26 @@ export const catalog = {
       "body": {
         "en": "The 92 selected indicator definitions contain no measured values. These charts count records and missingness, not intelligence. Historical prices are source-recorded point quotes, not current prices.",
         "zh": "92 項選定指標定義均未提供測量值。圖表表示紀錄數量與缺值，並非智能能力。歷史價格為來源收錄的單點報價，不是現行價格。"
+      }
+    },
+    {
+      "slug": "observatory/history",
+      "kind": "history",
+      "title": {
+        "en": "Historical evidence timeline",
+        "zh": "歷史智能觀測與證據時間軸"
+      },
+      "description": {
+        "en": "Explore dated repository-recorded events and separate event, publication and capture dates.",
+        "zh": "探索研究倉庫保存的歷史事件，區分事件、發布與收錄日期。"
+      },
+      "kicker": {
+        "en": "02 / HISTORY",
+        "zh": "02 / 歷史觀測"
+      },
+      "body": {
+        "en": "This bounded retrospective catalog is not a complete record of the AI field or a capability trend. Source content was not independently rechecked. Compare event-date and capture-aware cutoffs without filling missing prices or availability.",
+        "zh": "有限回溯資料目錄不代表完整 AI 發展史或能力趨勢。來源內容未經本網站獨立重新查證。可比較事件日期與已收錄證據的截止日，不補造缺失價格或可用性。"
       }
     }
   ],

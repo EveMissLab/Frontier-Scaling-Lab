@@ -37,7 +37,7 @@ try {
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,screenshots=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,historyChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -85,7 +85,13 @@ try {
         assert.deepEqual(result,{initial:92,dcq:36,d1:'36',rrao:12,missing:48,query:1,empty:true,restored:92,groups:17,vendor:2,price:1,overflow:false});
         indicatorChecked++;
       }
-      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators'].includes(item.route.slug)){
+      if(item.route.slug==='observatory/history'){
+        for(let i=0;i<100;i++){if(await evaluate('document.querySelector("#history-explorer")?.dataset.ready==="true"'))break;await delay(50);}
+        const result=await evaluate('(()=>{const f=document.querySelector("#history-form");if(document.querySelector("#history-controls").disabled)throw Error("History explorer not initialized");const fire=()=>f.dispatchEvent(new Event("input",{bubbles:true})),visible=()=>[...document.querySelectorAll("[data-history-event]")].filter(e=>!e.hidden).length,count=()=>document.querySelector("#history-count").textContent;const initial=visible();f.elements.cutoff.value="2025-12-31";fire();const captured=visible(),empty=!document.querySelector("#history-empty").hidden;f.elements.mode.value="retrospective";fire();const retrospective=visible(),late=!document.querySelector("#history-late-capture").hidden;f.elements.year.value="2024";fire();const year=visible();f.elements.year.value="";f.elements.provider.value="anthropic";f.elements.kind.value="api_price_quote";fire();const quotes=visible();f.elements.provider.value="";f.elements.kind.value="";f.elements.cutoff.value="2026-11-07";f.elements.mode.value="captured";fire();return {initial,captured,empty,retrospective,late,year,quotes,restored:visible(),count:count(),anchors:document.querySelectorAll("[data-history-anchor]").length,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1}})()');
+        assert.deepEqual(result,{initial:49,captured:0,empty:true,retrospective:29,late:true,year:9,quotes:2,restored:49,count:'49',anchors:5,overflow:false});
+        historyChecked++;
+      }
+      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators','observatory/history'].includes(item.route.slug)){
         const shot=await cdp('Page.captureScreenshot',{format:'png'});
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
@@ -93,7 +99,7 @@ try {
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,widths,reduced_motion:true,screenshots}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

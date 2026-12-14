@@ -9,6 +9,7 @@ import ResearchArchive from './ResearchArchive.astro';
 import ObservationPreview from './ObservationPreview.astro';
 import EvidencePreview from './EvidencePreview.astro';
 import IndicatorExplorer from './IndicatorExplorer.astro';
+import HistoryExplorer from './HistoryExplorer.astro';
 const { lang, route } = Astro.props;
 const t = ui[lang];
 ---
@@ -31,6 +32,7 @@ const t = ui[lang];
   {route.slug === 'observatory' && <ObservationPreview lang={lang} />}
   {route.slug === 'experiments' && <EvidencePreview lang={lang} />}
   {route.slug === 'observatory/indicators' && <IndicatorExplorer lang={lang} />}
+  {route.slug === 'observatory/history' && <HistoryExplorer lang={lang} />}
   {route.kind === 'news' && <section class="section"><h2 class="section-title">{t.periods}</h2><NewsCards lang={lang} /></section>}
   {route.kind === 'period' && <section class="section prose"><p class="status">{t.notPublished}</p><a href={hrefFor('news',lang)}>{t.allNews}</a></section>}
   {(route.kind === 'methodology' || route.kind === 'observatory') && <section class="section"><h2 class="section-title">{t.limits}</h2><div class="card-grid">{catalog.evidence.map(item => <article class="research-card"><h3>{pick(item.title,lang)}</h3><p>{pick(item.description,lang)}</p></article>)}</div></section>}

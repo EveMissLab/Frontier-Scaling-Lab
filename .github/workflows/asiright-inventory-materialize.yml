@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - '.github/workflows/asiright-inventory-materialize.yml'
+      - 'site/inventory/source-plan.json'
+      - 'site/src/lib/research-inventory.mjs'
+      - 'site/scripts/research-inventory.mjs'
   workflow_dispatch:
 permissions:
   contents: read

@@ -3,7 +3,7 @@
   "inventory_id": "asiright-fsl-initial-2026-12-14",
   "source_repo": "EveMissLab/Frontier-Scaling-Lab",
   "source_commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
-  "source_tree": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+  "source_tree": "d04255ae807613f73a36f2522efc92268fca58ed",
   "scope": "all tracked .md blobs under docs/ at fixed source commit, including supporting documents; no cross-repository imports",
   "selection_status": "candidate_inventory_not_publication_approval",
   "license_reference": [

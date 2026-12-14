@@ -4,6 +4,8 @@ import { resolve, join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { papers, readerIndex, paperFor } from '../src/lib/reader-catalog.mjs';
 import { readPaper } from '../src/lib/reader-source.mjs';
+import { translationFor, translationIndex } from '../src/lib/translation-catalog.mjs';
+import { readTranslation } from '../src/lib/translation-source.mjs';
 import { renderPaper } from '../src/lib/paper-renderer.mjs';
 import { catalog, variants, canonicalFor, htmlLang, hrefFor, manifest } from '../src/lib/site.mjs';
 const inventorySummary = JSON.parse(readFileSync('src/data/research-inventory-summary.json','utf8'));
@@ -23,8 +25,13 @@ for(const {lang,route,href,path} of items){
   assert.ok(page.includes('href="'+canonicalFor(route.slug,lang)+'"'),file+': canonical');
   if(route.kind==='paper'){
     assert.ok(!/<link[^>]+rel="alternate"[^>]+hreflang=/.test(page),file+': untranslated alternate');
-    const p=paperFor(route.paperId),r=renderPaper(readPaper(p.id).text,p.original_title);
-    assert.ok(page.includes('data-paper-id="'+p.id+'"')&&page.includes('lang="zh-Hant"'),file+': manuscript identity');
+    const p=paperFor(route.paperId),t=translationFor(p),translated=lang==='en'&&t?.preview_eligible;
+    const draft=translated?readTranslation(p.id,t.record.revision):null;
+    const r=renderPaper(draft?draft.text:readPaper(p.id).text,draft?draft.record.title:p.original_title);
+    const article=page.match(/<article\b[^>]*data-paper-id="[^"]+"[^>]*>/)?.[0]??'';
+    assert.ok(article.includes('data-paper-id="'+p.id+'"')&&article.includes('lang="'+route.content_languages[lang]+'"')&&article.includes('data-content-state="'+route.translation_statuses[lang]+'"'),file+': manuscript identity');
+    if(draft){assert.ok(article.includes('data-translation-revision="'+draft.record.id+'"'),file+': draft revision');assert.ok(page.includes('AI-assisted English translation draft'),file+': draft disclosure');assert.ok(page.includes('href="'+draft.record.download_url+'"'),file+': draft download');}
+    else assert.ok(!article.includes('data-translation-revision='),file+': original not a translation');
     assert.equal((page.match(/<math(?:\s|>)/g)||[]).length,r.math.length,file+': math count');
     assert.ok(page.includes('href="'+p.download_url+'"'),file+': download');
     for(const h of r.headings)assert.ok(page.includes('id="'+h.id+'"')&&page.includes('href="#'+h.id+'"'),file+': contents');
@@ -53,10 +60,15 @@ assert.deepEqual(map.routes,manifest().routes);
 assert.deepEqual(map.action_endpoints,[]);
 assert.equal(map.research_inventory,'/research/index.json');
 assert.equal(map.paper_reader,'/papers/index.json');
+assert.equal(map.translation_registry,'/translations/index.json');
+assert.deepEqual(JSON.parse(read('translations/index.json')),translationIndex(papers));
 assert.deepEqual(JSON.parse(read('papers/index.json')),readerIndex());
 for(const p of papers){const bytes=readFileSync(join(dist,p.download_url.slice(1)));assert.ok(bytes.equals(readPaper(p.id).bytes),'original download differs '+p.id);assert.equal(createHash('sha256').update(bytes).digest('hex'),p.source_sha256);}
 const rawPaths=walk(dist).map(f=>relative(dist,f).replaceAll('\\','/')).filter(f=>f.endsWith('.md')).sort();
-assert.deepEqual(rawPaths,papers.map(p=>p.download_url.slice(1)).sort(),'unexpected manuscript downloads');
+const draftPaths=[];
+for(const p of papers){const t=translationFor(p);if(!t?.preview_eligible)continue;const draft=readTranslation(p.id,t.record.revision),path=t.record.download_url.slice(1);const b=readFileSync(join(dist,path));assert.ok(b.equals(draft.bytes),'draft download differs '+p.id);assert.equal(createHash('sha256').update(b).digest('hex'),t.record.translation.sha256);draftPaths.push(path);}
+assert.deepEqual(rawPaths,[...papers.map(p=>p.download_url.slice(1)),...draftPaths].sort(),'unexpected manuscript or historical translation downloads');
+assert.ok(!existsSync(join(dist,'translations/registry.json')),'internal translation registry leaked');
 assert.ok(read('_headers').includes('Content-Disposition: attachment'));
 assert.deepEqual(JSON.parse(read('research/index.json')),inventorySummary);
 assert.equal(inventorySummary.counts.approved_for_site,0);
@@ -73,4 +85,4 @@ for(const f of walk(dist)){
   }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }
-console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:5,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,production_ready:false}));
+console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:6,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));

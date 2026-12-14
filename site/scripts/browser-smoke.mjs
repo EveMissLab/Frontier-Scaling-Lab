@@ -56,8 +56,8 @@ try {
       checked++;
       if(item.route.kind==='paper'){
         const p=paperFor(item.route.paperId);
-        const m=await evaluate('(()=>{const a=document.querySelector("article[data-paper-id]");const ms=[...a.querySelectorAll("math")];return {id:a.dataset.paperId,lang:a.lang,count:ms.length,expected:Number(a.dataset.inlineMath)+Number(a.dataset.displayMath),visible:ms.every(m=>m.getBoundingClientRect().width>0&&m.getBoundingClientRect().height>0),toc:document.querySelectorAll(".reader-toc a").length}})()');
-        assert.equal(m.id,p.id);assert.equal(m.lang,'zh-Hant');assert.equal(m.count,m.expected);assert.ok(m.count>0&&m.visible&&m.toc>0);
+        const m=await evaluate('(()=>{const a=document.querySelector("article[data-paper-id]");const ms=[...a.querySelectorAll("math")];return {id:a.dataset.paperId,lang:a.lang,state:a.dataset.contentState,revision:a.dataset.translationRevision??null,count:ms.length,expected:Number(a.dataset.inlineMath)+Number(a.dataset.displayMath),visible:ms.every(m=>m.getBoundingClientRect().width>0&&m.getBoundingClientRect().height>0),toc:document.querySelectorAll(".reader-toc a").length}})()');
+        assert.equal(m.id,p.id);assert.equal(m.lang,item.route.content_languages[item.lang]);assert.equal(m.state,item.route.translation_statuses[item.lang]);if(item.lang==='en'&&m.lang==='en')assert.ok(m.revision);else assert.equal(m.revision,null);assert.equal(m.count,m.expected);assert.ok(m.count>0&&m.visible&&m.toc>0);
         readerChecked++;
       }
       if(!item.route.slug||item.route.kind==='paper'){

@@ -12,6 +12,8 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run reader:check
 npm run translation:check
+# Optional: check append-only history and compare the pinned source paths at an explicit Git revision
+# npm run translation:check -- --history-commit <commit> --against-commit <commit>
 npm run build
 npm run verify:build
 npm run preview

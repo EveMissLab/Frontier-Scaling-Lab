@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P4B weekly and monthly edition engine preview",
+  "description": "ASIRight P4C four-period reporting and archive preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -29,7 +29,8 @@
     "news:window": "node scripts/news-window.mjs",
     "reports:check": "node scripts/check-reports.mjs",
     "reports:inspect": "node scripts/report-inspect.mjs",
-    "reports:prepare": "node scripts/report-prepare.mjs"
+    "reports:prepare": "node scripts/report-prepare.mjs",
+    "reports:archive": "node scripts/report-archive.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

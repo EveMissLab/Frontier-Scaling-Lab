@@ -2,29 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildReports,buildReportIndex,readReportLedger,resolveRegistry} from '../src/lib/report-source.mjs';
 import {makeReport,reportDigest,validateReportLedger,assertAppendOnlyReports,projectReportIndex} from '../src/lib/report-model.mjs';
-import {readNewsRegistry} from '../src/lib/news-source.mjs';
-import {revisionDigest} from '../src/lib/news-registry.mjs';
-const actual=readReportLedger(),base=actual.editions[0].spec,registry=readNewsRegistry();
-const clone=x=>structuredClone(x);
-const spec=(patch={})=>({...clone(base),as_of:'2026-12-16T00:00:00Z',generated_at:'2026-12-16T01:00:00Z',...patch});
-function fixture(n=1){
- const r=clone(registry);r.reviewers=['fixture-event-editor'];
- for(const e of r.events.slice(0,n)){const v=e.revisions[0];e.review_events.push({id:'fixture-'+e.id,revision:1,action:'approve',actor:'fixture-event-editor',reason:'Synthetic test only',at:'2026-12-15T16:00:00Z',binding_sha256:revisionDigest(e,v,r.sources)});}
- return r;
-}
+import {actual,base,clone,fixture,registry,spec} from './report-fixtures.mjs';
 function entry(r,s){const x=makeReport(r,s);return {spec:s,expected_registry_sha256:x.registry_sha256,selection_snapshot:x.selection};}
 function ledger(r,s=spec()){return {schema_version:'1.0.0',registry_id:'asiright-report-ledger',publication_enabled:false,reviewers:[],editions:[entry(r,s)],review_events:[]};}
 function review(l,r,action='approve',at='2026-12-16T02:00:00Z'){
  const d=validateReportLedger(l,()=>r)[0];l.reviewers=['fixture-report-editor'];l.review_events.push({id:'fixture-'+action,edition_id:d.id,action,actor:'fixture-report-editor',reason:'Synthetic only',at,binding_sha256:d.report_sha256});return l;
 }
-test('actual two drafts reconstruct deterministically from pinned registry',()=>{
- const r=buildReports();assert.deepEqual(r,buildReports());assert.equal(r.length,2);assert.ok(r.every(x=>x.review_state==='blocked_no_eligible_events'&&x.sections.facts.length===0&&x.sections.sources.length===0&&x.published_at===null));
+test('actual four drafts reconstruct deterministically from pinned registry',()=>{
+ const r=buildReports();assert.deepEqual(r,buildReports());assert.equal(r.length,4);assert.ok(r.every(x=>x.review_state==='blocked_no_eligible_events'&&x.sections.facts.length===0&&x.sections.sources.length===0&&x.published_at===null));
  assert.ok(r.every(x=>x.selection.excluded.not_yet_available===5));assert.equal(r[0].coverage.timing,'closed_period');assert.equal(r[1].coverage.timing,'interim_period');
  assert.equal(r[0].coverage.capture_started_after_window,true);assert.equal(r[1].coverage.capture_started_inside_window,true);
 });
-test('index is aggregate-only and quarterly annual remain deferred',()=>{
- const i=buildReportIndex();assert.equal(i.counts.draft_editions,2);assert.equal(i.counts.blocked_editions,2);assert.equal(i.counts.published_editions,0);assert.deepEqual(i.editions,[]);
- assert.deepEqual(i.periods.map(p=>p.engine_ready),[true,true,false,false]);for(const r of buildReports())assert.ok(!JSON.stringify(i).includes(r.id));
+test('index is aggregate-only and all four periods are available',()=>{
+ const i=buildReportIndex();assert.equal(i.counts.draft_editions,4);assert.equal(i.counts.blocked_editions,4);assert.equal(i.counts.published_editions,0);assert.deepEqual(i.editions,[]);
+ assert.deepEqual(i.periods.map(p=>p.engine_ready),[true,true,true,true]);for(const r of buildReports())assert.ok(!JSON.stringify(i).includes(r.id));
 });
 test('weekly factual sections include only exact approved revision and linked source',()=>{
  const r=fixture(),d=makeReport(r,spec());assert.equal(d.sections.facts.length,1);assert.equal(d.sections.sources.length,1);assert.equal(d.sections.facts[0].event_id,r.events[0].id);assert.equal(d.sections.facts[0].revision_sha256,d.selection.eligible_event_refs[0].revision_sha256);assert.equal(d.sections.category_counts[0].count,1);assert.deepEqual(d.sections.editorial_analysis,[]);assert.equal(d.status,'draft');assert.equal(reportDigest(d),d.report_sha256);
@@ -48,7 +39,7 @@ test('empty or one-event comparison and weekly comparison cannot pass',()=>{
 });
 test('future generation and unsupported periods rejected',()=>{
  assert.throws(()=>makeReport(registry,spec({generated_at:'2026-12-15T00:00:00Z'})),/generated before/);
- assert.throws(()=>makeReport(registry,spec({kind:'quarterly',period_id:'2026-Q4'})),/P4B supports/);
+ assert.throws(()=>makeReport(registry,spec({kind:'daily',period_id:'2026-12-15'})),/unsupported report period/);
  assert.throws(()=>makeReport(registry,spec({period_id:'2026-W52'})),/cutoff before/);
 });
 test('registry digest or selection snapshot tampering blocks reconstruction',()=>{

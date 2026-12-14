@@ -6,9 +6,13 @@ const hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const gitSha=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s);
 const str=s=>typeof s==='string'&&s.trim().length>0&&s.length<=4000;
 const pair=x=>x&&str(x.en)&&str(x.zh);
-const reportId=(kind,id,n)=>kind+'-'+id.toLowerCase()+'-r'+n;
+export const reportId=(kind,id,n)=>kind+'-'+id.toLowerCase()+'-r'+n;
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
-export function reportDigest(report){const {report_sha256,...body}=report;return digest(body);}
+// Review decisions refer to the immutable edition hash and can arrive later.
+export function reportDigest(report){
+  const {report_sha256,review_state,...body}=report;
+  return digest(body);
+}
 export function makeReport(registry,spec){
   validateNewsRegistry(registry);
   assert(['weekly','monthly','quarterly','annual'].includes(spec.kind),'unsupported report period');

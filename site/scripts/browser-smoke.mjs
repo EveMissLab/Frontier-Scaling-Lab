@@ -37,7 +37,7 @@ try {
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,historyChecked=0,newsChecked=0,reportChecked=0,screenshots=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,observationChecked=0,evidenceChecked=0,indicatorChecked=0,historyChecked=0,newsChecked=0,reportChecked=0,reportArchiveChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -94,14 +94,30 @@ try {
       if(item.route.slug==='news'){
         const n=await evaluate('(()=>{const get=k=>Number(document.querySelector("[data-news-count="+k+"]").textContent);return {candidate:get("candidate"),sources:get("sources"),publishers:get("publishers"),approved:get("approved"),editions:get("editions")}})()');
         assert.deepEqual(n,{candidate:5,sources:5,publishers:5,approved:0,editions:0});newsChecked++;
-        const r=await evaluate('({drafts:Number(document.querySelector("[data-report-total-drafts]").textContent),blocked:Number(document.querySelector("[data-report-total-blocked]").textContent)})');assert.deepEqual(r,{drafts:2,blocked:2});reportChecked++;
+        const r=await evaluate('({drafts:Number(document.querySelector("[data-report-total-drafts]").textContent),blocked:Number(document.querySelector("[data-report-total-blocked]").textContent)})');assert.deepEqual(r,{drafts:4,blocked:4});reportChecked++;
       }
       if(item.route.kind==='period'){
         const n=await evaluate('({period:document.querySelector("[data-news-period]")?.dataset.newsPeriod,editions:Number(document.querySelector("[data-published-editions]")?.textContent)})');
         assert.deepEqual(n,{period:item.route.slug.split('/')[1],editions:0});newsChecked++;
-        const r=await evaluate('({engine:document.querySelector("[data-report-engine]").dataset.reportEngine,drafts:Number(document.querySelector("[data-report-drafts]").textContent),blocked:Number(document.querySelector("[data-report-blocked]").textContent)})');const ready=['weekly','monthly'].includes(n.period);assert.deepEqual(r,{engine:String(ready),drafts:ready?1:0,blocked:ready?1:0});reportChecked++;
+        const r=await evaluate('({engine:document.querySelector("[data-report-engine]").dataset.reportEngine,drafts:Number(document.querySelector("[data-report-drafts]").textContent),blocked:Number(document.querySelector("[data-report-blocked]").textContent)})');assert.deepEqual(r,{engine:'true',drafts:1,blocked:1});reportChecked++;
       }
-      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators','observatory/history','news','news/weekly','news/monthly'].includes(item.route.slug)){
+      if(['news','period'].includes(item.route.kind)){
+        const a=await evaluate(`(()=>{
+          const node=document.querySelector('#report-archive-summary');
+          const counts=Object.fromEntries([...node.querySelectorAll('[data-archive-count]')].map(el=>[el.dataset.archiveCount,Number(el.textContent)]));
+          const details=node.querySelector('details'),summary=details.querySelector('summary');
+          summary.click();
+          const expanded=details.open&&details.querySelector('p').getBoundingClientRect().height>0;
+          const fits=document.documentElement.scrollWidth<=document.documentElement.clientWidth+1;
+          const localized=summary.textContent.includes(document.documentElement.lang==='en'?'recurring event':'同一事件');
+          summary.click();
+          return {counts,expanded,fits,localized,collapsed:!details.open,path:node.querySelector('a').pathname};
+        })()`);
+        assert.deepEqual(a,{counts:{periods:4,closed:1,interim:3,pairs:6,overlap:6},expanded:true,fits:true,
+          localized:true,collapsed:true,path:'/news/reports/archive/index.json'});
+        reportArchiveChecked++;
+      }
+      if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators','observatory/history','news','news/weekly','news/monthly','news/quarterly','news/annual'].includes(item.route.slug)){
         const shot=await cdp('Page.captureScreenshot',{format:'png'});
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
@@ -109,7 +125,7 @@ try {
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,widths,reduced_motion:true,screenshots}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,report_archive_interactions:reportArchiveChecked,widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

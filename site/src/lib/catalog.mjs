@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P4B",
+  "stage": "P4C",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -107,16 +107,16 @@ export const catalog = {
         "zh": "AI 前沿新聞"
       },
       "description": {
-        "en": "One editorial event registry for four reporting periods.",
-        "zh": "支援週報、月報、季報及年報的統一新聞事件資料庫。"
+        "en": "Weekly, monthly, quarterly and annual reports draw on a shared event registry.",
+        "zh": "週報、月報、季報與年報共用一份事件登錄庫。"
       },
       "kicker": {
         "en": "04 / NEWS",
         "zh": "04 / 新聞"
       },
       "body": {
-        "en": "The weekly and monthly edition engine is available for editorial previews. Selected event revisions are bound to immutable source snapshots. No report is published.",
-        "zh": "週報與月報生成引擎已進入編輯預覽，入選事件版本綁定不可覆寫的來源快照；尚未正式發布任何報告。"
+        "en": "Each draft records which event revisions qualified at its cutoff. This preview shows only editorial progress and aggregate archive counts.",
+        "zh": "每一版草稿都記錄截至當時符合條件的事件版本。此處只顯示編輯進度與典藏統計。"
       }
     },
     {
@@ -135,8 +135,8 @@ export const catalog = {
         "zh": "新聞 / 週報"
       },
       "body": {
-        "en": "The edition engine is available. Draft snapshots preserve cutoff, source references, exclusions and review state. No edition has been published.",
-        "zh": "報告生成引擎已建立。草稿快照保留截止日、來源參照、排除項目與審查狀態；尚未正式發布報告。"
+        "en": "An ISO week begins on Monday at 00:00 UTC. A week that crosses a year boundary retains its original dates.",
+        "zh": "每週從 UTC 週一零時開始。跨年週保留完整七天，年報再依事件日期分年收錄。"
       }
     },
     {
@@ -147,16 +147,16 @@ export const catalog = {
         "zh": "AI 前沿月報"
       },
       "description": {
-        "en": "Monthly capability changes and diverging technical directions.",
-        "zh": "每月能力變化及技術路線分歧。"
+        "en": "Compare reported developments and diverging technical approaches.",
+        "zh": "比較各項進展與技術路線的分歧。"
       },
       "kicker": {
         "en": "NEWS / MONTHLY",
         "zh": "新聞 / 月報"
       },
       "body": {
-        "en": "The edition engine is available. Draft snapshots preserve cutoff, source references, exclusions and review state. No edition has been published.",
-        "zh": "報告生成引擎已建立。草稿快照保留截止日、來源參照、排除項目與審查狀態；尚未正式發布報告。"
+        "en": "Monthly comparisons cite at least two distinct events selected for that month. A week spanning two months contributes only the events inside the calendar month.",
+        "zh": "月報比較至少引用兩件當月入選的事件。遇到橫跨兩個月份的週次，依事件日期分別歸入各月。"
       }
     },
     {
@@ -167,16 +167,16 @@ export const catalog = {
         "zh": "AI 前沿季報"
       },
       "description": {
-        "en": "Quarterly trends, research hypotheses and capability changes.",
-        "zh": "季度趨勢、研究假說及能力變化。"
+        "en": "Review developments by month and identify hypotheses worth testing.",
+        "zh": "按月整理研究進展，提出值得驗證的趨勢假說。"
       },
       "kicker": {
         "en": "NEWS / QUARTERLY",
         "zh": "新聞 / 季報"
       },
       "body": {
-        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
-        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
+        "en": "The quarterly timeline groups selected events into three months. Each trend hypothesis must cite at least two distinct events. Event counts alone cannot establish a change in capability.",
+        "zh": "季報將入選事件按月排列。每項趨勢假說至少要引用兩件不同事件，單憑事件數量無法判定能力變化。"
       }
     },
     {
@@ -187,16 +187,16 @@ export const catalog = {
         "zh": "AI 前沿年報"
       },
       "description": {
-        "en": "Annual intelligence history, turning points and open questions.",
-        "zh": "年度智能發展史、轉折與未解問題。"
+        "en": "Trace the year’s developments and outstanding research questions.",
+        "zh": "回顧年度發展脈絡，整理仍待解答的研究問題。"
       },
       "kicker": {
         "en": "NEWS / ANNUAL",
         "zh": "新聞 / 年報"
       },
       "body": {
-        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
-        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
+        "en": "The annual timeline groups events by quarter and preserves the date precision of each source. Research questions link directly to selected event revisions. Empty quarters may reflect gaps in collection.",
+        "zh": "年報按季整理事件，保留來源的日期精度，研究議題直接連結入選的事件版本。某一季沒有收錄紀錄，也可能是資料蒐集尚未涵蓋。"
       }
     },
     {

@@ -4,3 +4,4 @@ src/data/research-inventory-summary.json text eol=lf
 # Translation source bytes and registry are immutable UTF-8/LF artifacts.
 translations/**/*.md text eol=lf
 translations/*.json text eol=lf
+news/*.json text eol=lf

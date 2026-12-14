@@ -50,7 +50,7 @@ export function validateNewsRegistry(registry){
       assert(localized(r.title)&&localized(r.summary)&&str(r.evidence_limit)&&str(r.author)&&validDay(r.created_on)&&r.created_on>=registry.coverage_started_on,'invalid editorial content');
       assert(!i||r.created_on>=e.revisions[i-1].created_on,'revision chronology');
       dates(r.occurred_on,r.occurred_at,r.date_precision);
-      assert(['publisher_dated_announcement','explicit_event_timestamp','unknown'].includes(r.event_date_basis)&&((r.date_precision==='unknown')===(r.event_date_basis==='unknown'))&&(r.date_precision!=='instant'||r.event_date_basis==='explicit_event_timestamp'),'invalid event placement basis');
+      assert(['publisher_dated_announcement','explicit_event_timestamp','unknown'].includes(r.event_date_basis)&&((r.date_precision==='unknown')===(r.event_date_basis==='unknown'))&&(r.date_precision!=='instant'||r.event_date_basis==='explicit_event_timestamp')&&(r.date_precision!=='day'||r.event_date_basis==='publisher_dated_announcement'),'invalid event placement basis');
       assert((r.first_published_on===null||validDay(r.first_published_on))&&(r.first_published_at===null||typeof r.first_published_at==='string'),'invalid publication date');if(r.first_published_at!==null)instant(r.first_published_at);
       assert(r.first_published_on===null||r.first_published_on<=r.created_on,'publication chronology');
       assert(ep.includes(r.epistemic_status)&&r.independent_confirmation===false&&r.translation_reviewed===false&&r.origin==='current_candidate_capture'&&(r.editorial_analysis===null||localized(r.editorial_analysis)),'unsupported editorial or evidence promotion');
@@ -90,13 +90,14 @@ export function assertAppendOnlyNews(previous,next){
 export function selectNewsWindow(registry,{kind,id:periodId,as_of}){
   validateNewsRegistry(registry);
   const w=periodWindow(kind,periodId),cutoff=instant(as_of),sourceById=new Map(registry.sources.map(s=>[s.id,s]));
-  const included=[],excluded={not_yet_available:0,not_approved:0,unknown_event_date:0,outside_period:0};
+  const included=[],excluded={not_yet_available:0,not_approved:0,unknown_event_date:0,future_occurrence:0,outside_period:0};
   for(const e of registry.events){
     // Conservative day-resolution revision availability; do not select a later edit at earlier as-of.
     const r=e.revisions.filter(r=>Date.parse(r.created_on+'T00:00:00+08:00')+86400000<=cutoff&&r.source_refs.every(x=>captureUpperBound(sourceById.get(x))<=cutoff)).at(-1);
     if(!r){excluded.not_yet_available++;continue;}
     const placement=eventPlacement(r,w);
     if(placement.basis==='unknown_event_date'){excluded.unknown_event_date++;continue;}
+    if((r.occurred_at!==null&&instant(r.occurred_at)>cutoff)||(r.occurred_at===null&&r.occurred_on>new Date(cutoff).toISOString().slice(0,10))){excluded.future_occurrence++;continue;}
     if(!placement.inside){excluded.outside_period++;continue;}
     const review=reviewState(e,r,registry,cutoff);
     if(review.state!=='approved'){excluded.not_approved++;continue;}

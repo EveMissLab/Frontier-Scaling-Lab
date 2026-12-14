@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P3C",
+  "stage": "P4A",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -107,16 +107,16 @@ export const catalog = {
         "zh": "AI 前沿新聞"
       },
       "description": {
-        "en": "Weekly, monthly, quarterly and annual editions.",
-        "zh": "週報、月報、季報與年報。"
+        "en": "One editorial event registry for four reporting periods.",
+        "zh": "支援週報、月報、季報及年報的統一新聞事件資料庫。"
       },
       "kicker": {
         "en": "04 / NEWS",
         "zh": "04 / 新聞"
       },
       "body": {
-        "en": "One future event registry, four distinct editorial windows. P4 will establish source verification, cutoffs, revisions and bilingual editions. No edition has been published here yet.",
-        "zh": "未來以統一事件資料庫支援四種編輯週期。P4 將建立來源驗證、截點、修訂與雙語報告。本網站尚未發布任何一期新聞。"
+        "en": "The registry contains source-inspected candidates, not approved publications. All four report archives remain empty until editorial approval and edition validation.",
+        "zh": "資料庫已收錄查閱來源的候選事件，並非核准發布內容。四種報告典藏仍待編輯核准與報告驗收。"
       }
     },
     {
@@ -135,8 +135,8 @@ export const catalog = {
         "zh": "新聞 / 週報"
       },
       "body": {
-        "en": "No weekly editions published. Coverage and editorial cutoff will be declared at P4.",
-        "zh": "尚未發布週報。涵蓋起點與編輯截點將於 P4 定義。"
+        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
+        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
       }
     },
     {
@@ -155,8 +155,8 @@ export const catalog = {
         "zh": "新聞 / 月報"
       },
       "body": {
-        "en": "No monthly editions published. Monthly analysis will use the underlying event registry.",
-        "zh": "尚未發布月報。月度分析將以底層事件資料庫為來源。"
+        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
+        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
       }
     },
     {
@@ -175,8 +175,8 @@ export const catalog = {
         "zh": "新聞 / 季報"
       },
       "body": {
-        "en": "No quarterly editions published. Editorial synthesis will distinguish observation from interpretation.",
-        "zh": "尚未發布季報。編輯綜合分析將區分觀測與詮釋。"
+        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
+        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
       }
     },
     {
@@ -195,8 +195,8 @@ export const catalog = {
         "zh": "新聞 / 年報"
       },
       "body": {
-        "en": "No annual editions published. Historical reconstruction will be explicitly dated and labeled.",
-        "zh": "尚未發布年報。歷史回溯將明確標示日期及性質。"
+        "en": "No edition has been published. This period uses UTC calendar boundaries and the shared event revision registry.",
+        "zh": "尚未發布本週期報告。報告使用 UTC 曆法邊界，並共用事件版本登錄庫。"
       }
     },
     {

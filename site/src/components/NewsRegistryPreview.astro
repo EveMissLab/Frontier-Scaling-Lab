@@ -1,0 +1,19 @@
+---
+import {buildNewsIndex} from '../lib/news-source.mjs';
+import {hrefFor} from '../lib/site.mjs';
+const {lang,period=null}=Astro.props;
+const zh=lang==='zh',model=buildNewsIndex(),c=model.counts;
+const t=zh?{title:'新聞事件登錄庫',candidate:'待編輯審查事件',source:'來源查閱紀錄',publishers:'來源機構',approved:'已核准事件',editions:'已發布報告',coverage:'資料收錄起點',timezone:'報告窗口時區',note:'來源查閱不代表獨立事實驗證或編輯核准。候選內容未進入網站輸出；沒有發布新聞報告。',empty:'本週期尚無已發布報告，不能將空白解讀為沒有全球事件。',historical:'歷史觀測資料（與新聞分離）',json:'機器可讀新聞索引',rules:'事件日期、來源發布日期、查閱日期、審查及報告截止日分開保存；四種週期共用事件版本。'}:{title:'Editorial event registry',candidate:'Candidates awaiting review',source:'Source captures',publishers:'Source organizations',approved:'Approved events',editions:'Published editions',coverage:'Capture coverage begins',timezone:'Report window timezone',note:'Source inspection is not independent fact verification or editorial approval. Candidate contents are excluded from site output; no report has been published.',empty:'No edition has been published. An empty archive does not mean that no global events occurred.',historical:'Historical observatory (separate from news)',json:'Machine-readable news index',rules:'Event, publication, retrieval, review and report cutoff dates are separate; all four periods share event revisions.'};
+const status=period?model.periods.find(p=>p.kind===period):null;
+---
+{period?<section class="section" data-news-period={period}>
+  <div class="research-card"><p class="status">{status.status}</p><h2>{t.editions}: <span data-published-editions="true">{status.published_editions}</span></h2><p>{t.empty}</p><p>{t.timezone}: UTC</p><a href="/news/index.json">{t.json}</a></div>
+</section>:<section class="section" id="news-registry-preview">
+  <div class="section-title"><p class="kicker">P4A / EDITORIAL REGISTRY</p><h2>{t.title}</h2><p>{t.note}</p></div>
+  <div class="card-grid">
+    {[[t.candidate,c.candidate_events,'candidate'],[t.source,c.source_captures,'sources'],[t.publishers,c.publishers,'publishers'],[t.approved,c.approved_events,'approved'],[t.editions,c.published_editions,'editions']].map(([label,value,key])=><article class="research-card"><p class="kicker">{label}</p><h3 data-news-count={key}>{value}</h3></article>)}
+  </div>
+  <p style="margin-top:1rem">{t.coverage}: {model.coverage_started_on} · {t.timezone}: {model.period_timezone}</p>
+  <p>{t.rules}</p>
+  <div class="actions" style="margin-top:1rem"><a class="btn" href="/news/index.json">{t.json}</a><a class="btn" href={hrefFor('observatory/history',lang)}>{t.historical}</a></div>
+</section>}

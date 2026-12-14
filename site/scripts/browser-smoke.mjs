@@ -23,7 +23,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const profile=mkdtempSync(join(tmpdir(),'asiright-chrome-'));
 let chrome,ws;
 try {
-  chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+  chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--hide-scrollbars','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
   let launchError; chrome.on('error',e=>{launchError=e;});
   const portFile=join(profile,'DevToolsActivePort');
   for(let i=0;i<100&&!existsSync(portFile);i++){if(launchError) throw launchError;if(chrome.exitCode!==null)throw Error('Chrome exited');await delay(100);}
@@ -148,14 +148,19 @@ try {
       if(!item.route.slug||item.route.kind==='paper'||['search','archive','observatory','experiments','observatory/indicators','observatory/history','news','news/weekly','news/monthly','news/quarterly','news/annual'].includes(item.route.slug)){
         const options={format:'png'};
         if(['news','period'].includes(item.route.kind)){
-          const size=await evaluate('({width:document.documentElement.clientWidth,height:document.documentElement.scrollHeight})');
+          // CDP captures the entire viewport, including the space otherwise used by a scrollbar.
+          const size=await evaluate('({width:window.innerWidth,height:document.documentElement.scrollHeight})');
+          assert.equal(size.width,width);
           options.captureBeyondViewport=true;
           options.clip={x:0,y:0,...size,scale:1};
         }
         const shot=await cdp('Page.captureScreenshot',options);
+        const png=Buffer.from(shot.data,'base64');
+        assert.equal(png.readUInt32BE(16),width,'unexpected PNG width for '+item.href);
+        assert.equal(png.readUInt32BE(20),options.clip?.height??900,'unexpected PNG height for '+item.href);
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
-        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
+        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home')).replaceAll('/','-')+'-'+item.lang+'-'+width+'.png',png);screenshots++;
       }
     }
   }

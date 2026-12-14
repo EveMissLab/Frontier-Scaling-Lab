@@ -187,7 +187,7 @@ export const catalog = {
         "zh": "AI 前沿年報"
       },
       "description": {
-        "en": "Trace the year’s developments and outstanding research questions.",
+        "en": "Trace developments across the year and identify open research questions.",
         "zh": "回顧年度發展脈絡，整理仍待解答的研究問題。"
       },
       "kicker": {

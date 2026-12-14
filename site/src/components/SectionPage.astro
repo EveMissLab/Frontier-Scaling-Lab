@@ -2,6 +2,7 @@
 import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
 import DomainCards from './DomainCards.astro';
 import NewsCards from './NewsCards.astro';
+import ResearchInventory from './ResearchInventory.astro';
 const { lang, route } = Astro.props;
 const t = ui[lang];
 ---
@@ -16,6 +17,7 @@ const t = ui[lang];
 <div class="container-site">
   <section class="section prose"><p>{pick(route.body,lang)}</p></section>
   {route.kind === 'research' && <section class="section"><h2 class="section-title">{t.domains}</h2><DomainCards lang={lang} /></section>}
+  {(route.kind === 'research' || route.slug === 'archive') && <ResearchInventory lang={lang} />}
   {route.kind === 'news' && <section class="section"><h2 class="section-title">{t.periods}</h2><NewsCards lang={lang} /></section>}
   {route.kind === 'period' && <section class="section prose"><p class="status">{t.notPublished}</p><a href={hrefFor('news',lang)}>{t.allNews}</a></section>}
   {(route.kind === 'methodology' || route.kind === 'observatory') && <section class="section"><h2 class="section-title">{t.limits}</h2><div class="card-grid">{catalog.evidence.map(item => <article class="research-card"><h3>{pick(item.title,lang)}</h3><p>{pick(item.description,lang)}</p></article>)}</div></section>}

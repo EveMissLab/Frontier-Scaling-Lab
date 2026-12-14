@@ -1,5 +1,5 @@
 import { catalog, manifest } from '../../lib/site.mjs';
 export const prerender = true;
 export function GET() {
-  return new Response(JSON.stringify({ schema_version: '0.1.0', status: 'preview_not_published', intended_origin: catalog.intendedOrigin, manifest: '/ai/manifest.json', discovery: '/llms.txt', routes: manifest().routes, action_endpoints: [] }, null, 2) + '\n', { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+  return new Response(JSON.stringify({ schema_version: '0.1.0', status: 'preview_not_published', intended_origin: catalog.intendedOrigin, manifest: '/ai/manifest.json', discovery: '/llms.txt', research_inventory: '/research/index.json', routes: manifest().routes, action_endpoints: [] }, null, 2) + '\n', { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

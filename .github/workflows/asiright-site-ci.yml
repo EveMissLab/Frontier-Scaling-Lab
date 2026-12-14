@@ -44,11 +44,15 @@ jobs:
         working-directory: site
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: site/.nvmrc
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - name: Rebuild and compare fixed-source research inventory
+        run: npm run inventory:check
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
@@ -59,6 +63,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p1a-browser-preview
+          name: asiright-p2a-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore

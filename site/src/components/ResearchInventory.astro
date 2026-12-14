@@ -1,0 +1,29 @@
+---
+import summary from '../data/research-inventory-summary.json';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const c = summary.counts;
+const t = zh ? {
+  label:'P2A / 正式來源盤點',title:'智能研究候選索引', intro:'固定 Git 快照的唯讀統計。來源身分已核對，但原稿內容、權利及翻譯仍待逐件審查。',
+  candidates:'研究候選原稿',support:'輔助文件',approved:'網站核准發布',series:'研究系列',snapshot:'查看固定來源快照',json:'機器可讀索引摘要',commit:'來源版本',
+  limit:'目前只展示索引統計，未匯入完整論文、未發布翻譯、未提供能力評分。',
+} : {
+  label:'P2A / CANONICAL SOURCE INVENTORY',title:'Research candidate inventory',intro:'Read-only counts from a fixed Git snapshot. Source identity is verified; manuscript claims, rights, and translations still require item-level review.',
+  candidates:'Research candidates',support:'Supporting documents',approved:'Approved for site',series:'Research series',snapshot:'View pinned source snapshot',json:'Machine-readable inventory summary',commit:'Source revision',
+  limit:'Aggregate metadata only. No manuscript bodies, reviewed translations or capability scores are published here.',
+};
+const stats=[[t.candidates,c.research_candidates],[t.support,c.support_documents],[t.approved,c.approved_for_site]];
+---
+<section class="section" id="research-inventory">
+  <div class="section-title"><p class="kicker">{t.label}</p><h2>{t.title}</h2><p>{t.intro}</p></div>
+  <div class="card-grid">
+    {stats.map(([name,value])=><article class="research-card"><p class="kicker">{name}</p><h3>{value}</h3></article>)}
+  </div>
+  <div class="section-title" style="margin-top:1.5rem"><h3>{t.series}</h3></div>
+  <div class="card-grid">
+    {summary.series.map(item=><article class="research-card"><h3>{item.series}</h3><p>{t.candidates}: {item.research_candidates}</p><p>{t.support}: {item.support_documents}</p></article>)}
+  </div>
+  <p class="lead" style="margin-top:1rem">{t.limit}</p>
+  <p style="margin-top:.8rem"><strong>{t.commit}</strong> <code style="font-size:.8rem">{summary.source_commit}</code></p>
+  <div class="actions" style="margin-top:1rem"><a class="btn" href={summary.snapshot_url}>{t.snapshot}</a><a class="btn" href="/research/index.json">{t.json}</a></div>
+</section>

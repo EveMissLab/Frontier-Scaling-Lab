@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P2D",
+  "stage": "P3A",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -67,16 +67,16 @@ export const catalog = {
         "zh": "前沿智能觀測站"
       },
       "description": {
-        "en": "A planned read-only view of versioned research observations.",
-        "zh": "規劃中的版本化研究觀測唯讀介面。"
+        "en": "Read-only source inventory and evidence classes from a pinned FSL revision.",
+        "zh": "固定 FSL 研究版本的唯讀資料盤點與證據分類。"
       },
       "kicker": {
         "en": "02 / OBSERVATORY",
         "zh": "02 / 觀測"
       },
       "body": {
-        "en": "P3 will project approved observations, conditional estimates and evidence statuses from FSL. No measurements or rankings are currently published by this site.",
-        "zh": "P3 將呈現 FSL 核准的觀測、條件式估算與證據狀態。本網站目前尚未發布測量結果或排名。"
+        "en": "P3A separates recorded provider assertions, unmeasured indicator definitions, scenario configurations and validation records. No independent capability measurement, current price claim, computed scenario estimate or provider ranking is established by this projection.",
+        "zh": "P3A 區分來源收錄聲明、未測量指標、情境設定與驗證紀錄。本投影不建立獨立能力實測、現行價格、已計算的情境估算或供應商排名。"
       }
     },
     {
@@ -95,8 +95,8 @@ export const catalog = {
         "zh": "03 / 證據"
       },
       "body": {
-        "en": "The P3 evidence projection is not yet implemented. Synthetic regression is not empirical certification; read the source repository for its original records.",
-        "zh": "P3 證據投影尚未實作。合成回歸並不等同實證認證；原始紀錄請參閱研究倉庫。"
+        "en": "Read the selected synthetic and finite-fixture validation records and their limitations. Two expected full receipts are absent from the pinned tree; available summaries do not replace them.",
+        "zh": "檢視選定的合成及有限數學驗證紀錄與限制。固定來源缺少兩份完整回執，現有摘要不得替代完整證書。"
       }
     },
     {
@@ -235,8 +235,8 @@ export const catalog = {
         "zh": "06 / 方法"
       },
       "body": {
-        "en": "P2C verifies source identity, translation revision bytes and structural fidelity. Translation review, scientific validation and production release are separate gates.",
-        "zh": "P2C 驗證來源身分、譯文版本位元組與結構一致性；翻譯審查、科學驗證和正式發布是不同關卡。"
+        "en": "P3A verifies original source identity and evidence-class preservation. Source assertions, definitions, scenarios, validation records and empirical measurements remain distinct.",
+        "zh": "P3A 驗證原始來源身分與證據分類保留；來源聲明、指標定義、情境設定、驗證紀錄及實證測量各自獨立。"
       }
     },
     {

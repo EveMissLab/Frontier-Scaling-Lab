@@ -1,24 +1,29 @@
-# ASIRight.org — P1 development preview
+# ASIRight.org — P1/P1A development preview
 
-Independent static Astro site inside Frontier-Scaling-Lab. Not a production site; no deployment or DNS changes. P0 blueprint is in ../docs/asiright/.
+Independent static Astro site inside Frontier-Scaling-Lab. Not a production site; no deployment or DNS changes. P0 blueprint and P1/P1A receipts are in ../docs/asiright/.
 
 ## Build and verification
 
-Node 22.16.0, npm 10.9.2; lockfile v3. From this directory:
+Node 24.22.3 (see .nvmrc), npm 11.19.1 in the resolution runner, lockfile v3. From this directory:
 ```sh
-npm ci
+npm run security:check
+npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
 npm run verify:build
 npm run preview
 # Linux with google-chrome (or CHROME_BIN):
 npm run test:browser
+# Stricter future deployment gate (currently expected to block):
+npm run security:release
 ```
+
+P1A supersedes P1's inherited Astro 5/Node 22 lock. Registry-current stable Astro 7.5.1, Tailwind 4.3.5 and GSAP 3.15.1 are pinned exactly, with the resolved registry lock digest recorded in the P1A receipt. Removed unused sitemap, Ajv and Ajv formats. No forced major audit fix, no install lifecycle scripts. The preview audit gate fails closed on unavailable or inconsistent audit data, invalid lock provenance or High/Critical findings. A successful preview audit with residual findings does not authorize deployment. Production dependency gate requires zero known findings under the current policy; no exception has been granted. See the raw and derived audit reports in GitHub Actions artifacts. Four Moderate package findings remain at the candidate observation date; avoid importing untrusted SVG/selectors or exposing dev/build servers until the remaining chain is resolved or separately reviewed.
 
 24 paired English / Traditional Chinese routes (12 per language), one generic 404, three machine-readable preview endpoints. Four news periods have honest empty states. Research-domain links navigate to named sections; paper imports, observation values, search, news editions and evaluation are not implemented. No canonical research bytes or private material are copied.
 
-The dependency graph is derived from the existing AGIRight lockfile at commit 823a275bb9b8cdce218a6ef902a111c1b40ce85a (lock blob 1935a4a689f5eec1a21b9b7438736e65753c88f4), with only the root package identity/version/engine changed. Dependency names/ranges and locked integrity records are preserved. Original UI components and CSS follow the P0 reference design; no AGIRight source component is copied. License and NOTICE of this repository apply to this site code, subject to third-party dependency licenses.
+Original UI components and CSS follow the P0 reference design; no AGIRight source component is copied. License and NOTICE of this repository apply to this site code, subject to third-party dependency licenses. Original dependency graph provenance remains documented in the P1 handoff/history.
 
-Separate workflow builds Linux/Windows and runs a real Chromium responsive smoke on Linux. Browser test checks all 24 pages at 390 and 1280 CSS pixels; captures four homepage screenshots. No deploy credentials, routes, worker binding or publication schedule. The preview blocks indexing via HTML metadata, robots.txt and static headers; this is not access control. Use only approved content in a preview.
+Separate workflow first audits the lock, then builds Linux/Windows and runs a Chromium responsive smoke on Linux. Browser test checks all 24 pages at 390 and 1280 CSS pixels; captures four homepage screenshots. No deploy credentials, routes, worker binding or publication schedule. The preview blocks indexing via HTML metadata, robots.txt and static headers; this is not access control. Use only approved content in a preview.
 
-P1 uses directory-form trailing-slash URLs, intended self canonical links and explicit en/zh-Hant counterparts; do not enable a production sitemap or remove noindex until a separate publication gate. Cloudflare config is a non-deploying scaffold: no custom routes, workers.dev or preview URLs. Do not run wrangler deploy until P5 approval.
+Directory-form trailing-slash URLs, intended self canonical links and explicit en/zh-Hant counterparts; do not enable a production sitemap or remove noindex until a separate publication gate. Cloudflare config is a non-deploying scaffold: no custom routes, workers.dev or preview URLs. Do not run wrangler deploy until P5 approval.

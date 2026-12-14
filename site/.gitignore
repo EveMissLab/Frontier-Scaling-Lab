@@ -2,6 +2,8 @@ node_modules/
 .astro/
 dist/
 browser-artifacts/
+security-reports/
+security-diagnostic/
 .env
 .env.*
 !.env.example

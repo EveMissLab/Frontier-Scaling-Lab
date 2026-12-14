@@ -1,0 +1,3 @@
+# Canonical generated inventory JSON must retain LF checkout bytes on every OS.
+inventory/*.json text eol=lf
+src/data/research-inventory-summary.json text eol=lf

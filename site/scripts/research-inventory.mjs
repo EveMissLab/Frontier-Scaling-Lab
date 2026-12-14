@@ -37,7 +37,14 @@ const receipts=[];
 for(const [url,data] of destinations){
   const bytes=Buffer.from(JSON.stringify(data,null,2)+'\n','utf8');
   if(mode==='--write'){mkdirSync(new URL('.',url),{recursive:true});writeFileSync(url,bytes);}
-  else if(!readFileSync(url).equals(bytes))throw Error('inventory snapshot differs: '+url.pathname);
+  else {
+    const actual=readFileSync(url);
+    if(!actual.equals(bytes)){
+      // Normalized equality is diagnostic only; never use it as acceptance.
+      const crlfOnly=Buffer.from(actual.toString('utf8').replace(/\r\n/g,'\n'),'utf8').equals(bytes);
+      throw Error('inventory snapshot differs: '+url.pathname+'; expected_sha256='+createHash('sha256').update(bytes).digest('hex')+'; actual_sha256='+createHash('sha256').update(actual).digest('hex')+'; actual_bytes='+actual.length+'; CRLF_only='+crlfOnly);
+    }
+  }
   receipts.push({file:url.pathname.split('/').at(-1),bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
 }
 console.log(JSON.stringify({status:'PASS',mode,source_commit:plan.source_commit,counts:summary.counts,series:summary.series,receipts,metadata:{titles:catalog.records.filter(r=>r.metadata.original_title).length,source_english_titles:catalog.records.filter(r=>r.metadata.source_provided_english_title).length,declared_languages:catalog.records.filter(r=>r.metadata.source_language).length,declared_versions:catalog.records.filter(r=>r.metadata.declared_version).length,declared_dates:catalog.records.filter(r=>r.metadata.declared_date).length},source_bytes_verified:catalog.records.length,license_blobs_verified:catalog.license_reference.length}));

@@ -1,4 +1,4 @@
-# ASIRight.org — P1/P1A development preview
+# ASIRight.org — P2A development preview
 
 Independent static Astro site inside Frontier-Scaling-Lab. Not a production site; no deployment or DNS changes. P0 blueprint and P1/P1A receipts are in ../docs/asiright/.
 
@@ -7,6 +7,7 @@ Independent static Astro site inside Frontier-Scaling-Lab. Not a production site
 Node 24.22.3 (see .nvmrc), npm 11.19.1 in the resolution runner, lockfile v3. From this directory:
 ```sh
 npm run security:check
+npm run inventory:check # requires source commit in local Git object database; use full checkout
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
@@ -20,7 +21,7 @@ npm run security:release
 
 P1A supersedes P1's inherited Astro 5/Node 22 lock. Registry-current stable Astro 7.5.1, Tailwind 4.3.5 and GSAP 3.15.1 are pinned exactly, with the resolved registry lock digest recorded in the P1A receipt. Removed unused sitemap, Ajv and Ajv formats. No forced major audit fix, no install lifecycle scripts. The preview audit gate fails closed on unavailable or inconsistent audit data, invalid lock provenance or High/Critical findings. A successful preview audit with residual findings does not authorize deployment. Production dependency gate requires zero known findings under the current policy; no exception has been granted. See the raw and derived audit reports in GitHub Actions artifacts. Four Moderate package findings remain at the candidate observation date; avoid importing untrusted SVG/selectors or exposing dev/build servers until the remaining chain is resolved or separately reviewed.
 
-24 paired English / Traditional Chinese routes (12 per language), one generic 404, three machine-readable preview endpoints. Four news periods have honest empty states. Research-domain links navigate to named sections; paper imports, observation values, search, news editions and evaluation are not implemented. No canonical research bytes or private material are copied.
+24 paired English / Traditional Chinese routes (12 per language), one generic 404, four machine-readable preview endpoints. Four news periods have honest empty states. Research-domain links navigate to named sections; P2A adds a fixed-source candidate inventory: 124 tracked Markdown files (117 research candidates, 7 supporting docs) at FSL commit 3e7a2009883a9ba3f8c202a30eaf50537c71551b. `inventory/source-plan.json` is the explicit selection and `inventory/catalog.json` the verified internal index. `src/data/research-inventory-summary.json` is the only projection into the preview, at `/research/index.json` and the bilingual research/archive pages. Use `npm run inventory:write` only to regenerate against the pinned plan; check exact bytes before commit. No automatic cross-repository import, body publication or translation approval. Paper reader, reviewed translations, search, observation values, news editions and evaluation are not implemented. No canonical research bodies or private material are copied into the site build.
 
 Original UI components and CSS follow the P0 reference design; no AGIRight source component is copied. License and NOTICE of this repository apply to this site code, subject to third-party dependency licenses. Original dependency graph provenance remains documented in the P1 handoff/history.
 

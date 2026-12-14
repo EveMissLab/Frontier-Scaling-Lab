@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
 import { catalog, variants, canonicalFor, htmlLang, hrefFor, manifest } from '../src/lib/site.mjs';
+const inventorySummary = JSON.parse(readFileSync('src/data/research-inventory-summary.json','utf8'));
+const internalInventory = JSON.parse(readFileSync('inventory/catalog.json','utf8'));
 const dist = resolve('dist');
 const read = p => readFileSync(join(dist,p),'utf8');
 function walk(dir) {
@@ -38,10 +40,20 @@ assert.deepEqual(JSON.parse(read('ai/manifest.json')),manifest());
 const map=JSON.parse(read('.well-known/agent-map.json'));
 assert.deepEqual(map.routes,manifest().routes);
 assert.deepEqual(map.action_endpoints,[]);
+assert.equal(map.research_inventory,'/research/index.json');
+assert.deepEqual(JSON.parse(read('research/index.json')),inventorySummary);
+assert.equal(inventorySummary.counts.approved_for_site,0);
+assert.equal(inventorySummary.limits.individual_records_projected,false);
+for(const file of ['research/index.html','zh/research/index.html','archive/index.html','zh/archive/index.html'])assert.ok(read(file).includes('id="research-inventory"'),file);
 assert.equal(map.status,'preview_not_published');
 assert.ok(read('llms.txt').includes('not a live publication'));
 for(const f of walk(dist)){
   const rel=relative(dist,f).replaceAll('\\','/');
+  assert.ok(!/(^|\/)(inventory|source-plan\.json|catalog\.json)(\/|$)/.test(rel),'internal inventory leaked: '+rel);
+  if(/\.(html|json|js|txt|css|map)$/.test(rel)){
+    const body=readFileSync(f,'utf8');
+    for(const r of internalInventory.records)assert.ok(!body.includes(r.source.source_sha256)&&!body.includes(r.source.git_blob_sha)&&!body.includes(r.source.path),'unapproved source record leaked: '+rel+' '+r.id);
+  }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }
-console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:3,production_ready:false}));
+console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:4,inventory_aggregate_only:true,source_records_projected:0,production_ready:false}));

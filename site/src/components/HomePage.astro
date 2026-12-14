@@ -4,7 +4,7 @@ import DomainCards from './DomainCards.astro';
 import NewsCards from './NewsCards.astro';
 const { lang, route } = Astro.props;
 const t = ui[lang];
-const sample = { site: 'ASIRight.org', stage: 'P1', status: 'preview_not_published', languages: ['en','zh-Hant'], research: 'Frontier Scaling Lab', evaluation: 'deferred' };
+const sample = { site: 'ASIRight.org', stage: catalog.stage, status: 'preview_not_published', languages: ['en','zh-Hant'], research: 'Frontier Scaling Lab', evaluation: 'deferred' };
 ---
 <section class="hero">
   <div class="container-site hero-grid">
@@ -41,7 +41,7 @@ const sample = { site: 'ASIRight.org', stage: 'P1', status: 'preview_not_publish
   <section class="section">
     <div class="section-title"><p class="kicker">04 / Sources</p><h2>{t.roadmap}</h2></div>
     <div class="split">
-      <a class="research-card" href={hrefFor('archive',lang)}><h3>{t.archive}</h3><p>{lang === 'zh' ? '既有研究原稿與雙語發布，P2 規劃。' : 'Original research and bilingual publication, planned for P2.'}</p></a>
+      <a class="research-card" href={hrefFor('archive',lang)}><h3>{t.archive}</h3><p>{lang === 'zh' ? '已核對研究候選索引；原稿與雙語發布待審查。' : 'Verified candidate inventory; manuscript publication and translations remain under review.'}</p></a>
       <a class="research-card" href={hrefFor('methodology',lang)}><h3>{t.method}</h3><p>{lang === 'zh' ? '區分理論、觀測、證據與發布狀態。' : 'Distinguish theory, observation, evidence and publication status.'}</p></a>
       <a class="research-card" href={catalog.repository}><h3>{t.source}</h3><p>Frontier Scaling Lab</p></a>
       <a class="research-card" href={catalog.sister}><h3>{t.sister}</h3><p>AGIRight.org</p></a>

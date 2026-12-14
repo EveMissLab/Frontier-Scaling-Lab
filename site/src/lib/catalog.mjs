@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P1",
+  "stage": "P2A",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -46,16 +46,16 @@ export const catalog = {
         "zh": "智能研究"
       },
       "description": {
-        "en": "Explore the planned research collection and its canonical sources.",
-        "zh": "探索規劃中的研究分類與正式來源。"
+        "en": "Explore the fixed-source research inventory and its candidate domains.",
+        "zh": "探索固定來源的研究候選索引及智能研究領域。"
       },
       "kicker": {
         "en": "01 / RESEARCH",
         "zh": "01 / 研究"
       },
       "body": {
-        "en": "The research repository remains authoritative. Paper-level imports, translations, and original downloads are scheduled for P2; no new research is certified here.",
-        "zh": "研究倉庫仍為正式來源。論文匯入、雙語翻譯及原稿下載預定於 P2 完成；本頁不對任何研究作新增認證。"
+        "en": "P2A inventories the canonical sources at an identified Git revision. Classifications remain provisional. Individual manuscript publication, rendering and translation review are not yet enabled.",
+        "zh": "P2A 以明確 Git 版本盤點正式研究來源。分類仍為候選，尚未開放個別原稿發布、論文渲染與翻譯審查。"
       }
     },
     {
@@ -206,16 +206,16 @@ export const catalog = {
         "zh": "研究典藏"
       },
       "description": {
-        "en": "Historical intelligence research and future approved cross-repository imports.",
-        "zh": "歷史智能研究及未來核准的跨倉庫匯入。"
+        "en": "Verified source inventory and future approved historical imports.",
+        "zh": "已核對的來源索引及未來核准的歷史研究匯入。"
       },
       "kicker": {
         "en": "05 / ARCHIVE",
         "zh": "05 / 典藏"
       },
       "body": {
-        "en": "The P2 archive will link original UTF-8 manuscripts to reviewed translations, source hashes and revision history. Private research is not automatically imported.",
-        "zh": "P2 典藏將連結原始 UTF-8 原稿、經審查的譯文、來源雜湊及版本歷史。不會自動匯入私人研究。"
+        "en": "The initial inventory covers existing FSL documentation. It records original byte hashes, source versions and review boundaries. No private or external repository is automatically imported.",
+        "zh": "初始索引涵蓋既有 FSL 文件，記錄原始位元組雜湊、來源版本及審查邊界。不自動匯入私人或外部倉庫。"
       }
     },
     {
@@ -234,8 +234,8 @@ export const catalog = {
         "zh": "06 / 方法"
       },
       "body": {
-        "en": "This is the P1 site foundation. Each future publication must retain its source, version, license, review status and evidentiary limits.",
-        "zh": "目前為 P1 網站基礎工程。未來每一項發布均須保留來源、版本、授權、審查狀態及證據邊界。"
+        "en": "This is the P2A candidate inventory preview. Source-byte verification establishes identity, not scientific validity or publication approval. Future publications must preserve version, license, review status and evidentiary limits.",
+        "zh": "目前為 P2A 候選索引預覽。原始位元組驗證只確立來源身分，不代表科學有效或發布核准。未來發布須保留版本、授權、審查狀態與證據邊界。"
       }
     },
     {

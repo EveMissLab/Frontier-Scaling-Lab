@@ -91,3 +91,5 @@ Run the build and audit above in the same full checkout. The development preview
 The offline Python workflow reconstructs the exact historical regression inputs only in its disposable checkout. From the repository root, `python -m scripts.replay_rai_gse` checks the replay in a temporary directory. Use `--restore-missing` in a clean, disposable checkout before running the original Python suite there. This writes missing fixture files under validation and refuses to overwrite conflicting bytes. No restoration changes the published source pin.
 
 [Beta checks, approval boundaries and rollback procedure](../docs/asiright/ASIRIGHT_P5A_BETA_PREFLIGHT_2026-12-15.md)
+
+The parity job compares the complete build manifest and release decision plus five P4C report receipts byte for byte. The three plain-text files copied from `public/` use LF on both platforms. The comparison uses the original output digests without post-build line-ending conversions.

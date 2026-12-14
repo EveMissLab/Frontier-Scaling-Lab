@@ -118,12 +118,15 @@ jobs:
         with:
           pattern: asiright-p5a-beta-*
           path: receipts
-      - name: Compare the preview decision and five report files across Linux and Windows
+      - name: Compare the complete build manifest, preview decision and five reports across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
-          cmp receipts/asiright-p5a-beta-{ubuntu,windows}-latest/contract.json
-          sha256sum receipts/asiright-p5a-beta-ubuntu-latest/contract.json
+          for name in contract manifest
+          do
+            cmp "receipts/asiright-p5a-beta-ubuntu-latest/$name.json" "receipts/asiright-p5a-beta-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5a-beta-ubuntu-latest/$name.json"
+          done
           for name in report-index report-drafts report-archive report-archive-index report-receipt
           do
             file="receipts/asiright-p5a-observation-ubuntu-latest/$name.json"

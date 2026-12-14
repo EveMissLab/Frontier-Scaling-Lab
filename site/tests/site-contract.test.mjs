@@ -29,7 +29,9 @@ test('exact four news periods, no evaluation route', () => {
 });
 test('manifest is bounded and consistent with route catalog', () => {
   const m = manifest();
-  assert.equal(m.stage,'P3C');
+  assert.equal(m.stage,'P4A');
+  assert.equal(m.news_index,'/news/index.json');
+  assert.equal(m.capabilities.periodic_news,'editorial_registry_preview_no_editions');
   assert.equal(m.history_index,'/observatory/history/index.json');
   assert.equal(m.capabilities.historical_observatory,'retrospective_capture_aware_preview');
   assert.equal(hrefFor('observatory/history','zh'),'/zh/observatory/history/');

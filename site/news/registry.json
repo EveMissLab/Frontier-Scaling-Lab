@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "asiright-news",
+  "coverage_started_on": "2026-12-15",
+  "capture_calendar": "Asia/Taipei",
+  "period_timezone": "UTC",
+  "publication_approved": false,
+  "reviewers": [],
+  "sources": [
+    {
+      "id": "anthropic-risk-updates-source-2026-12-15",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "source_class": "primary_announcement",
+      "document_kind": "dated_announcement",
+      "published_on": "2026-12-10",
+      "published_at": null,
+      "date_precision": "day",
+      "retrieved_on": "2026-12-15",
+      "retrieval_calendar": "Asia/Taipei",
+      "retrieved_at": null,
+      "last_inspected_on": "2026-12-15",
+      "inspection_method": "web_source_text_read",
+      "external_payload_sha256": null,
+      "raw_payload_retained": false,
+      "redistribution_rights": "not_granted_by_registry",
+      "attribution": "Anthropic"
+    },
+    {
+      "id": "deepmind-alphafold-kinome-source-2026-12-15",
+      "publisher": "Google DeepMind",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source_class": "primary_announcement",
+      "document_kind": "dated_announcement",
+      "published_on": "2026-12-10",
+      "published_at": null,
+      "date_precision": "day",
+      "retrieved_on": "2026-12-15",
+      "retrieval_calendar": "Asia/Taipei",
+      "retrieved_at": null,
+      "last_inspected_on": "2026-12-15",
+      "inspection_method": "web_source_text_read",
+      "external_payload_sha256": null,
+      "raw_payload_retained": false,
+      "redistribution_rights": "not_granted_by_registry",
+      "attribution": "Google DeepMind"
+    },
+    {
+      "id": "openai-gpt-6-3-astra-source-2026-12-15",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_class": "primary_announcement",
+      "document_kind": "dated_announcement",
+      "published_on": "2026-12-11",
+      "published_at": null,
+      "date_precision": "day",
+      "retrieved_on": "2026-12-15",
+      "retrieval_calendar": "Asia/Taipei",
+      "retrieved_at": null,
+      "last_inspected_on": "2026-12-15",
+      "inspection_method": "web_source_text_read",
+      "external_payload_sha256": null,
+      "raw_payload_retained": false,
+      "redistribution_rights": "not_granted_by_registry",
+      "attribution": "OpenAI"
+    },
+    {
+      "id": "cloudflare-clef-2-source-2026-12-15",
+      "publisher": "Cloudflare",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+      "source_class": "primary_announcement",
+      "document_kind": "dated_announcement",
+      "published_on": "2026-12-11",
+      "published_at": null,
+      "date_precision": "day",
+      "retrieved_on": "2026-12-15",
+      "retrieval_calendar": "Asia/Taipei",
+      "retrieved_at": null,
+      "last_inspected_on": "2026-12-15",
+      "inspection_method": "web_source_text_read",
+      "external_payload_sha256": null,
+      "raw_payload_retained": false,
+      "redistribution_rights": "not_granted_by_registry",
+      "attribution": "Cloudflare"
+    },
+    {
+      "id": "deepseek-v41-flash-1214-source-2026-12-15",
+      "publisher": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "source_class": "primary_announcement",
+      "document_kind": "dated_changelog_section",
+      "published_on": "2026-12-14",
+      "published_at": null,
+      "date_precision": "day",
+      "retrieved_on": "2026-12-15",
+      "retrieval_calendar": "Asia/Taipei",
+      "retrieved_at": null,
+      "last_inspected_on": "2026-12-15",
+      "inspection_method": "web_source_text_read",
+      "external_payload_sha256": null,
+      "raw_payload_retained": false,
+      "redistribution_rights": "not_granted_by_registry",
+      "attribution": "DeepSeek"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-anthropic-risk-updates",
+      "category": "safety_policy",
+      "entity_refs": [
+        "Anthropic"
+      ],
+      "subject": "2026-12 risk report updates",
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_revision": null,
+          "correction_reason": null,
+          "occurred_on": "2026-12-10",
+          "occurred_at": null,
+          "date_precision": "day",
+          "event_date_basis": "publisher_dated_announcement",
+          "first_published_on": "2026-12-10",
+          "first_published_at": null,
+          "title": {
+            "en": "Anthropic updates two frontier-risk assessments",
+            "zh": "Anthropic 更新兩項前沿 AI 風險評估"
+          },
+          "summary": {
+            "en": "Anthropic reported increased uncertainty about misalignment and changed its automated AI research-and-development risk assessment from low to uncertain.",
+            "zh": "Anthropic 表示對失準風險的不確定性增加，並將自動化 AI 研發的風險評估由低改為不確定。"
+          },
+          "epistemic_status": "primary_source_reported",
+          "source_refs": [
+            "anthropic-risk-updates-source-2026-12-15"
+          ],
+          "claim_refs": [
+            {
+              "source_id": "anthropic-risk-updates-source-2026-12-15",
+              "scope": "announcement_claim_only"
+            }
+          ],
+          "evidence_limit": "Company assessment, partly judgment-based; not an independent risk measurement or evidence that recursive self-improvement is complete.",
+          "editorial_analysis": null,
+          "author": "GPT-6.2",
+          "created_on": "2026-12-15",
+          "independent_confirmation": false,
+          "translation_reviewed": false,
+          "origin": "current_candidate_capture"
+        }
+      ],
+      "review_events": []
+    },
+    {
+      "id": "event-deepmind-alphafold-kinome",
+      "category": "science_research",
+      "entity_refs": [
+        "Google DeepMind"
+      ],
+      "subject": "AlphaFold Kinome",
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_revision": null,
+          "correction_reason": null,
+          "occurred_on": "2026-12-10",
+          "occurred_at": null,
+          "date_precision": "day",
+          "event_date_basis": "publisher_dated_announcement",
+          "first_published_on": "2026-12-10",
+          "first_published_at": null,
+          "title": {
+            "en": "DeepMind introduces AlphaFold Kinome",
+            "zh": "Google DeepMind 介紹 AlphaFold Kinome"
+          },
+          "summary": {
+            "en": "DeepMind announced a molecular model intended to predict kinase-mediated protein signaling, building on AlphaFold 3.",
+            "zh": "DeepMind 介紹以 AlphaFold 3 為基礎、旨在預測激酶介導蛋白質訊號的分子模型。"
+          },
+          "epistemic_status": "primary_source_reported",
+          "source_refs": [
+            "deepmind-alphafold-kinome-source-2026-12-15"
+          ],
+          "claim_refs": [
+            {
+              "source_id": "deepmind-alphafold-kinome-source-2026-12-15",
+              "scope": "announcement_claim_only"
+            }
+          ],
+          "evidence_limit": "Publisher research announcement; clinical utility and independent replication are not established by this entry.",
+          "editorial_analysis": null,
+          "author": "GPT-6.2",
+          "created_on": "2026-12-15",
+          "independent_confirmation": false,
+          "translation_reviewed": false,
+          "origin": "current_candidate_capture"
+        }
+      ],
+      "review_events": []
+    },
+    {
+      "id": "event-openai-gpt-6-3-astra",
+      "category": "model_release",
+      "entity_refs": [
+        "OpenAI"
+      ],
+      "subject": "GPT-6.3 Astra",
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_revision": null,
+          "correction_reason": null,
+          "occurred_on": "2026-12-11",
+          "occurred_at": null,
+          "date_precision": "day",
+          "event_date_basis": "publisher_dated_announcement",
+          "first_published_on": "2026-12-11",
+          "first_published_at": null,
+          "title": {
+            "en": "OpenAI announces GPT-6.3 Astra",
+            "zh": "OpenAI 發布 GPT-6.3 Astra 公告"
+          },
+          "summary": {
+            "en": "OpenAI introduced a new Astra model, describing improvements in engineering and professional tasks and direct audio and video processing.",
+            "zh": "OpenAI 介紹新版 Astra 模型，宣稱工程與專業任務能力改善，並可直接處理音訊與影片。"
+          },
+          "epistemic_status": "primary_source_reported",
+          "source_refs": [
+            "openai-gpt-6-3-astra-source-2026-12-15"
+          ],
+          "claim_refs": [
+            {
+              "source_id": "openai-gpt-6-3-astra-source-2026-12-15",
+              "scope": "announcement_claim_only"
+            }
+          ],
+          "evidence_limit": "Announcement and provider-stated capabilities only; no independent benchmark reproduction or universal availability claim.",
+          "editorial_analysis": null,
+          "author": "GPT-6.2",
+          "created_on": "2026-12-15",
+          "independent_confirmation": false,
+          "translation_reviewed": false,
+          "origin": "current_candidate_capture"
+        }
+      ],
+      "review_events": []
+    },
+    {
+      "id": "event-cloudflare-clef-2",
+      "category": "open_source",
+      "entity_refs": [
+        "Cloudflare"
+      ],
+      "subject": "Clef 2 on Workers AI",
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_revision": null,
+          "correction_reason": null,
+          "occurred_on": "2026-12-11",
+          "occurred_at": null,
+          "date_precision": "day",
+          "event_date_basis": "publisher_dated_announcement",
+          "first_published_on": "2026-12-11",
+          "first_published_at": null,
+          "title": {
+            "en": "Cloudflare announces Clef 2 on Workers AI",
+            "zh": "Cloudflare 公告 Workers AI 的 Clef 2"
+          },
+          "summary": {
+            "en": "Cloudflare announced its second-generation multimodal decision model on Workers AI and stated that the downloadable weights use Apache 2.0.",
+            "zh": "Cloudflare 公告第二代多模態決策模型登上 Workers AI，並表示可下載權重採 Apache 2.0 授權。"
+          },
+          "epistemic_status": "primary_source_reported",
+          "source_refs": [
+            "cloudflare-clef-2-source-2026-12-15"
+          ],
+          "claim_refs": [
+            {
+              "source_id": "cloudflare-clef-2-source-2026-12-15",
+              "scope": "announcement_claim_only"
+            }
+          ],
+          "evidence_limit": "Provider announcement; weight artifact, license file and performance claims were not independently inspected.",
+          "editorial_analysis": null,
+          "author": "GPT-6.2",
+          "created_on": "2026-12-15",
+          "independent_confirmation": false,
+          "translation_reviewed": false,
+          "origin": "current_candidate_capture"
+        }
+      ],
+      "review_events": []
+    },
+    {
+      "id": "event-deepseek-v41-flash-1214",
+      "category": "model_update",
+      "entity_refs": [
+        "DeepSeek"
+      ],
+      "subject": "DeepSeek-V4.1-Flash-1214",
+      "revisions": [
+        {
+          "revision": 1,
+          "previous_revision": null,
+          "correction_reason": null,
+          "occurred_on": "2026-12-14",
+          "occurred_at": null,
+          "date_precision": "day",
+          "event_date_basis": "publisher_dated_announcement",
+          "first_published_on": "2026-12-14",
+          "first_published_at": null,
+          "title": {
+            "en": "DeepSeek announces V4.1 Flash 1214 update",
+            "zh": "DeepSeek 公告 V4.1 Flash 1214 更新"
+          },
+          "summary": {
+            "en": "DeepSeek's dated changelog reports an updated Flash model across web, app and API, emphasizing longer agent tasks and stating unchanged API pricing.",
+            "zh": "DeepSeek 的日期化更新紀錄指出 Flash 模型已更新至網站、App 與 API，重點為較長的代理任務，並表示 API 定價不變。"
+          },
+          "epistemic_status": "primary_source_reported",
+          "source_refs": [
+            "deepseek-v41-flash-1214-source-2026-12-15"
+          ],
+          "claim_refs": [
+            {
+              "source_id": "deepseek-v41-flash-1214-source-2026-12-15",
+              "scope": "announcement_claim_only"
+            }
+          ],
+          "evidence_limit": "Dated changelog claim; benchmark harness differences and current service availability are not independently verified.",
+          "editorial_analysis": null,
+          "author": "GPT-6.2",
+          "created_on": "2026-12-15",
+          "independent_confirmation": false,
+          "translation_reviewed": false,
+          "origin": "current_candidate_capture"
+        }
+      ],
+      "review_events": []
+    }
+  ],
+  "editions": [],
+  "historical_reference": {
+    "endpoint": "/observatory/history/index.json",
+    "relationship": "separate_retrospective_catalog_not_news",
+    "imported_events": 0
+  }
+}

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P3C retrospective temporal evidence preview",
+  "description": "ASIRight P4A editorial news registry preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -24,7 +24,9 @@
     "inventory:search": "node scripts/search-inventory.mjs",
     "observatory:check": "node scripts/check-observatory.mjs",
     "indicators:check": "node scripts/check-indicators.mjs",
-    "history:check": "node scripts/check-history.mjs"
+    "history:check": "node scripts/check-history.mjs",
+    "news:check": "node scripts/check-news.mjs",
+    "news:window": "node scripts/news-window.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

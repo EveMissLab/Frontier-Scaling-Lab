@@ -9,6 +9,7 @@ import { readTranslation } from '../src/lib/translation-source.mjs';
 import { buildDiscovery } from '../src/lib/discovery-source.mjs';
 import { buildObservatory } from '../src/lib/observation-source.mjs';
 import { buildHistory, historyPaths } from '../src/lib/history-source.mjs';
+import { buildNewsIndex, readNewsRegistry } from '../src/lib/news-source.mjs';
 import { validateHistoryModel } from '../src/lib/history-model.mjs';
 import { buildIndicatorExplorer } from '../src/lib/indicator-source.mjs';
 import { validateIndicatorModel } from '../src/lib/indicator-model.mjs';
@@ -74,6 +75,15 @@ assert.equal(map.research_archive,'/archive/index.json');
 assert.equal(map.observation_index,'/observatory/index.json');
 assert.equal(map.indicator_index,'/observatory/indicators/index.json');
 assert.equal(map.history_index,'/observatory/history/index.json');
+assert.equal(map.news_index,'/news/index.json');
+const news=buildNewsIndex(),internalNews=readNewsRegistry();
+assert.deepEqual(JSON.parse(read('news/index.json')),news);
+assert.equal(news.counts.published_editions,0);assert.equal(news.counts.approved_events,0);
+for(const prefix of ['','zh/']){
+  const hub=read(prefix+'news/index.html');assert.ok(hub.includes('id="news-registry-preview"'));
+  assert.equal((hub.match(/data-news-count=/g)||[]).length,5);
+  for(const period of news.periods){const page=read(prefix+'news/'+period.kind+'/index.html');assert.ok(page.includes('data-news-period="'+period.kind+'"')&&page.includes('data-published-editions="true">0<'));}
+}
 const history=buildHistory();
 assert.deepEqual(validateHistoryModel(JSON.parse(read('observatory/history/index.json'))),history);
 for(const prefix of ['','zh/']){
@@ -137,9 +147,10 @@ for(const f of walk(dist)){
   assert.ok(!/(^|\/)(inventory|observation-receipts|source-inventory\.json|source-plan\.json|catalog\.json)(\/|$)/.test(rel),'internal inventory leaked: '+rel);
   if(/\.(html|json|js|txt|css|map)$/.test(rel)){
     const body=readFileSync(f,'utf8');
+    for(const e of internalNews.events)for(const v of e.revisions)assert.ok(!body.includes(e.id)&&!body.includes(v.title.en)&&!body.includes(v.title.zh)&&!body.includes(v.summary.en)&&!body.includes(v.summary.zh),'unapproved news record leaked: '+rel+' '+e.id);
     for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview&&!historyPaths.includes(x.path)))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);
     for(const r of internalInventory.records){if(papers.some(p=>p.id===r.id))continue;assert.ok(!body.includes(r.source.source_sha256)&&!body.includes(r.source.git_blob_sha)&&!body.includes(r.source.path),'unselected source record leaked: '+rel+' '+r.id);}
   }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }
-console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:11,historical_events:history.counts.events,historical_source_records:history.counts.source_records,indicator_definitions:indicators.records.length,indicator_groups:indicators.groups.catalogs.length+indicators.groups.dimensions.length+indicators.groups.roles.length,observation_sources:observation.index.counts.selected_sources,unmeasured_indicators:observation.index.counts.unmeasured_indicators,missing_full_receipts:observation.index.counts.missing_full_receipts,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));
+console.log(JSON.stringify({status:'PASS',pages:items.length,not_found_pages:1,internal_links_checked:links,machine_readable_endpoints:12,news_candidates:news.counts.candidate_events,published_news_editions:news.counts.published_editions,historical_events:history.counts.events,historical_source_records:history.counts.source_records,indicator_definitions:indicators.records.length,indicator_groups:indicators.groups.catalogs.length+indicators.groups.dimensions.length+indicators.groups.roles.length,observation_sources:observation.index.counts.selected_sources,unmeasured_indicators:observation.index.counts.unmeasured_indicators,missing_full_receipts:observation.index.counts.missing_full_receipts,discovery_records:discovery.index.counts.records,archive_timeline:discovery.archive.timeline.length,declared_relations:discovery.archive.relations.length,inventory_aggregate_only:true,reader_previews:papers.length,original_downloads_verified:papers.length,translation_downloads_verified:draftPaths.length,production_ready:false}));

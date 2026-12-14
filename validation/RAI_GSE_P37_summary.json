@@ -1,0 +1,23 @@
+{
+  "body_sha256": "6ed252d92b02876e7a32a786f9fefa25e6b2ce9c7f262566a5d90ecb057c9783",
+  "counts": {
+    "bases": 284,
+    "candidates": 38,
+    "cases": 11,
+    "compatible": 9,
+    "endpoint_witnesses": 18,
+    "grid_contracts": 25,
+    "grid_pairs": 225,
+    "inconsistent": 2,
+    "p36_crosschecks": 9
+  },
+  "evidence_level": "finite_mathematical_fixture_only",
+  "full_report_sha256": "b3f5024c305350bb4eba80c8d5a533a3c5fc5e1504096006ccfde02d5fde995d",
+  "tests": {
+    "P37": 14,
+    "normal_passed": 541,
+    "optimized_passed": 541
+  },
+  "verification": "complete_exact_arrangement_replay",
+  "version": "3.8.0"
+}

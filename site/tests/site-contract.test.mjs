@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { catalog, hrefFor, canonicalFor, htmlLang, otherLang, variants, manifest, ui } from '../src/lib/site.mjs';
+test('exact bilingual route pairs and unique paths', () => {
+  assert.deepEqual(catalog.locales, ['en','zh']);
+  const items = variants();
+  assert.equal(items.length, 24);
+  assert.equal(new Set(items.map(x => x.href)).size, items.length);
+  for (const x of items) assert.ok(items.some(y => y.route.slug === x.route.slug && y.lang === otherLang(x.lang)));
+});
+test('route paths and canonical host', () => {
+  assert.equal(hrefFor('', 'en'), '/');
+  assert.equal(hrefFor('', 'zh'), '/zh/');
+  assert.equal(hrefFor('news/weekly','zh'), '/zh/news/weekly/');
+  assert.equal(canonicalFor('news/weekly','zh'), 'https://asiright.org/zh/news/weekly/');
+  assert.throws(() => hrefFor('evaluation','en'));
+  assert.throws(() => hrefFor('','de'));
+  assert.equal(htmlLang('zh'), 'zh-Hant');
+});
+test('complete localized editorial fields and UI keys', () => {
+  for (const item of catalog.routes) for (const key of ['title','description','body','kicker']) for (const lang of catalog.locales) assert.ok(item[key][lang].trim(), item.slug + ':' + key + ':' + lang);
+  for (const item of [...catalog.domains,...catalog.evidence]) for (const key of ['title','description']) for (const lang of catalog.locales) assert.ok(item[key][lang].trim());
+  assert.deepEqual(Object.keys(ui.en).sort(),Object.keys(ui.zh).sort());
+  for (const lang of catalog.locales) for (const key of catalog.nav) assert.ok(ui[lang][key]);
+});
+test('exact four news periods, no evaluation route', () => {
+  assert.deepEqual(catalog.routes.filter(x => x.kind === 'period').map(x => x.slug), ['news/weekly','news/monthly','news/quarterly','news/annual']);
+  assert.ok(!catalog.routes.some(x => x.slug.startsWith('evaluation')));
+});
+test('manifest is bounded and consistent with route catalog', () => {
+  const m = manifest();
+  assert.equal(m.stage,'P1');
+  assert.equal(m.status,'preview_not_published');
+  assert.equal(m.production_ready,false);
+  assert.equal(m.capabilities.evaluation,'deferred');
+  assert.deepEqual(m.routes.map(x => x.href),variants().map(x => x.href));
+  assert.ok(m.routes.every(x => x.status === 'preview'));
+});
+test('source URLs remain separate from intended publication origin', () => {
+  assert.equal(new URL(catalog.repository).hostname,'github.com');
+  assert.equal(new URL(catalog.sister).hostname,'agiright.org');
+  assert.equal(new URL(catalog.intendedOrigin).hostname,'asiright.org');
+  assert.equal(catalog.productionReady,false);
+});

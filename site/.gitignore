@@ -1,0 +1,9 @@
+node_modules/
+.astro/
+dist/
+browser-artifacts/
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/

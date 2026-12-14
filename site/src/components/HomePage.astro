@@ -1,0 +1,57 @@
+---
+import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
+import DomainCards from './DomainCards.astro';
+import NewsCards from './NewsCards.astro';
+const { lang, route } = Astro.props;
+const t = ui[lang];
+const sample = { site: 'ASIRight.org', stage: 'P1', status: 'preview_not_published', languages: ['en','zh-Hant'], research: 'Frontier Scaling Lab', evaluation: 'deferred' };
+---
+<section class="hero">
+  <div class="container-site hero-grid">
+    <div class="hero-copy" data-hero>
+      <p class="kicker">EVEMISSLAB · {pick(route.kicker,lang)}</p>
+      <div><span class="status">{t.preview}</span></div>
+      <h1>{pick(route.title,lang)}</h1>
+      <p class="lead">{pick(route.description,lang)}</p>
+      <p>{pick(route.body,lang)}</p>
+      <div class="actions"><a class="btn primary" href={hrefFor('research',lang)}>{t.readResearch}</a><a class="btn" href={hrefFor('observatory',lang)}>{t.readObservatory}</a></div>
+    </div>
+    <div class="terminal">
+      <p>{t.meta} · <a href="/ai/manifest.json">/ai/manifest.json</a></p>
+      <pre>{JSON.stringify(sample,null,2)}</pre>
+    </div>
+  </div>
+</section>
+<div class="container-site">
+  <section class="section">
+    <div class="section-title"><p class="kicker">01 / Research</p><h2>{t.domains}</h2></div>
+    <DomainCards lang={lang} linked={true} />
+  </section>
+  <section class="section">
+    <div class="section-title"><p class="kicker">02 / Observatory</p><h2>{t.observatory}</h2></div>
+    <div class="split">
+      <a class="research-card" href={hrefFor('observatory',lang)}><h3>{t.readObservatory}</h3><p>{lang === 'zh' ? '唯讀觀測與條件式估算；P3 規劃。' : 'Read-only observations and conditional estimates; planned for P3.'}</p></a>
+      <a class="research-card" href={hrefFor('experiments',lang)}><h3>{t.experiments}</h3><p>{lang === 'zh' ? '研究證書、實驗方法與證據狀態。' : 'Research receipts, experimental methods and evidence status.'}</p></a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-title"><p class="kicker">03 / News</p><h2>{t.periods}</h2><p>{t.newsNote}</p><a href={hrefFor('news',lang)}>{t.allNews}</a></div>
+    <NewsCards lang={lang} />
+  </section>
+  <section class="section">
+    <div class="section-title"><p class="kicker">04 / Sources</p><h2>{t.roadmap}</h2></div>
+    <div class="split">
+      <a class="research-card" href={hrefFor('archive',lang)}><h3>{t.archive}</h3><p>{lang === 'zh' ? '既有研究原稿與雙語發布，P2 規劃。' : 'Original research and bilingual publication, planned for P2.'}</p></a>
+      <a class="research-card" href={hrefFor('methodology',lang)}><h3>{t.method}</h3><p>{lang === 'zh' ? '區分理論、觀測、證據與發布狀態。' : 'Distinguish theory, observation, evidence and publication status.'}</p></a>
+      <a class="research-card" href={catalog.repository}><h3>{t.source}</h3><p>Frontier Scaling Lab</p></a>
+      <a class="research-card" href={catalog.sister}><h3>{t.sister}</h3><p>AGIRight.org</p></a>
+    </div>
+  </section>
+</div>
+<script>
+  import gsap from 'gsap';
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hero = document.querySelector('[data-hero]');
+    if (hero) gsap.from(hero, { y: 8, duration: 0.45, ease: 'power2.out', clearProps: 'transform' });
+  }
+</script>

@@ -1,0 +1,3 @@
+# P1 preview: publication and search indexing are not enabled.
+User-agent: *
+Disallow: /

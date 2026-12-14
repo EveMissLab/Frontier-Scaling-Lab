@@ -1,0 +1,12 @@
+---
+import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
+const { lang } = Astro.props;
+---
+<div class="card-grid period-grid">
+  {catalog.routes.filter(route => route.kind === 'period').map(route => <a class="research-card" href={hrefFor(route.slug,lang)}>
+    <p class="kicker">{route.slug.split('/')[1]}</p>
+    <h3>{pick(route.title,lang)}</h3>
+    <p>{pick(route.description,lang)}</p>
+    <span class="status">{ui[lang].notPublished}</span>
+  </a>)}
+</div>

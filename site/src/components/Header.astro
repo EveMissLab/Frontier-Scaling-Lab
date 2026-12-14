@@ -1,0 +1,18 @@
+---
+import { catalog, hrefFor, ui } from '../lib/site.mjs';
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+---
+<a class="skip" href="#main-content">{t.skip}</a>
+<header class="site-header">
+  <div class="container-site header-inner">
+    <a class="brand" href={hrefFor('',lang)}><img src="/favicon.svg" alt="" width="30" height="30" />ASIRight.org</a>
+    <nav class="nav" aria-label={t.nav}>
+      {catalog.nav.map(id => <a href={hrefFor(id,lang)} aria-current={slug === id || slug.startsWith(id + '/') ? 'page' : undefined}>{t[id]}</a>)}
+    </nav>
+    <nav class="language" aria-label={t.language}>
+      <a href={hrefFor(slug,'en')} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      <a href={hrefFor(slug,'zh')} lang="zh-Hant" hreflang="zh-Hant" aria-current={lang === 'zh' ? 'page' : undefined}>繁中</a>
+    </nav>
+  </div>
+</header>

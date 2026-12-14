@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "policy": {
+    "stage": "P2C",
+    "approved_reviewers": [],
+    "publication_approved": false
+  },
+  "records": [
+    {
+      "id": "rai-gse-00-en-r1",
+      "paper_id": "rai-gse-00",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-00 | Global-spectrum intelligence evolution research: research axioms and experimental baseline",
+      "path": "translations/en/rai-gse-00/r1.md",
+      "download_url": "/papers/rai-gse-00/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_00_Foundation_v0.1_2026-12-13.md",
+        "version": "v0.1.0",
+        "sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb"
+      },
+      "translation": {
+        "sha256": "24df368395c2031edd8b7c080f2c535d7b9910bdaed46de284df2064d1e901e9",
+        "bytes": 5544,
+        "encoding": "UTF-8",
+        "author": "GPT-6.2",
+        "method": "AI-assisted full-text draft from pinned original",
+        "created_on": "2026-12-15"
+      },
+      "events": [
+        {
+          "id": "rai-gse-00-en-r1-created",
+          "type": "draft_created",
+          "actor": "GPT-6.2",
+          "date": "2026-12-15",
+          "source_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb",
+          "translation_sha256": "24df368395c2031edd8b7c080f2c535d7b9910bdaed46de284df2064d1e901e9"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-06-en-r1",
+      "paper_id": "rai-gse-06",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-06 | Compatible-world space, objective bounds and robust identifiability",
+      "path": "translations/en/rai-gse-06/r1.md",
+      "download_url": "/papers/rai-gse-06/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_06_Compatible_World_Bounds_v0.7_2026-12-13.md",
+        "version": "v0.7.0",
+        "sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f"
+      },
+      "translation": {
+        "sha256": "7b919144ca3c6820c0e664af9f384902d600868f4a2b85d35c471196474b73ba",
+        "bytes": 7062,
+        "encoding": "UTF-8",
+        "author": "GPT-6.2",
+        "method": "AI-assisted full-text draft from pinned original",
+        "created_on": "2026-12-15"
+      },
+      "events": [
+        {
+          "id": "rai-gse-06-en-r1-created",
+          "type": "draft_created",
+          "actor": "GPT-6.2",
+          "date": "2026-12-15",
+          "source_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f",
+          "translation_sha256": "7b919144ca3c6820c0e664af9f384902d600868f4a2b85d35c471196474b73ba"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    }
+  ]
+}

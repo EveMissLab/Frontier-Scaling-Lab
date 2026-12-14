@@ -1,0 +1,43 @@
+name: ASIRight inventory materialization (diagnostic)
+on:
+  push:
+    paths:
+      - '.github/workflows/asiright-inventory-materialize.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+      - run: node scripts/research-inventory.mjs --write
+      - run: node scripts/research-inventory.mjs --check
+      - name: Emit deterministic catalog handoff
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          import zlib from 'node:zlib';
+          for(const name of ['inventory/catalog.json','src/data/research-inventory-summary.json']){
+            const raw=fs.readFileSync(name), packed=zlib.gzipSync(raw), data=raw.toString('base64'), chunks=data.match(/.{1,3000}/g);
+            console.log('INVENTORY_META '+JSON.stringify({name,bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex'),chunks:chunks.length,packed_bytes:packed.length}));
+            chunks.forEach((chunk,i)=>console.log('INVENTORY_CHUNK '+name+' '+i+' '+chunk));
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p2a-inventory
+          path: |
+            site/inventory/catalog.json
+            site/src/data/research-inventory-summary.json
+          if-no-files-found: error

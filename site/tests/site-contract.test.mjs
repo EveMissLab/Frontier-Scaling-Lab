@@ -4,7 +4,7 @@ import { catalog, hrefFor, canonicalFor, htmlLang, otherLang, variants, manifest
 test('exact bilingual route pairs and unique paths', () => {
   assert.deepEqual(catalog.locales, ['en','zh']);
   const items = variants();
-  assert.equal(items.length, 28);
+  assert.equal(items.length, 30);
   assert.equal(new Set(items.map(x => x.href)).size, items.length);
   for (const x of items) assert.ok(items.some(y => y.route.slug === x.route.slug && y.lang === otherLang(x.lang)));
 });
@@ -29,12 +29,14 @@ test('exact four news periods, no evaluation route', () => {
 });
 test('manifest is bounded and consistent with route catalog', () => {
   const m = manifest();
-  assert.equal(m.stage,'P2C');
+  assert.equal(m.stage,'P2D');
+  assert.equal(m.research_search,'/search/index.json');
+  assert.equal(m.research_archive,'/archive/index.json');
   assert.equal(m.translation_registry,'/translations/index.json');
   assert.ok(m.routes.filter(r=>r.id.startsWith('papers/')).every(r=>r.language==='en'?r.content_language==='en'&&r.translation_status==='draft':r.content_language==='zh-Hant'&&r.translation_status==='original'));
   assert.equal(m.paper_reader,'/papers/index.json');
   assert.equal(m.research_inventory,'/research/index.json');
-  assert.equal(m.capabilities.research_catalog,'candidate_inventory_with_bilingual_draft_preview');
+  assert.equal(m.capabilities.research_catalog,'candidate_inventory_with_bounded_discovery');
   assert.equal(m.status,'preview_not_published');
   assert.equal(m.production_ready,false);
   assert.equal(m.capabilities.evaluation,'deferred');

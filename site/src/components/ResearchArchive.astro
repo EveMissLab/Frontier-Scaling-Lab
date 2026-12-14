@@ -1,0 +1,39 @@
+---
+import { buildDiscovery } from '../lib/discovery-source.mjs';
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const {archive}=buildDiscovery();
+const t=zh?{series:'研究系列彙總',timeline:'原稿及譯文版本歷史',relation:'原稿明示關聯',history:'歷史版本只顯示資料，不提供舊版譯文下載。',candidates:'研究候選',support:'輔助文件',active:'目前閱讀版本',past:'歷史紀錄',source:'來源雜湊',artifact:'版本雜湊',previous:'前一版本',read:'閱讀',download:'下載此原稿／譯文',index:'機器可讀典藏索引',date:'原稿或譯文記載日期，不是網站發布日。'}:{series:'Research series inventory',timeline:'Original and translation revision history',relation:'Source-declared relationships',history:'Historical versions expose metadata only; obsolete translation bodies are not downloadable here.',candidates:'Research candidates',support:'Supporting documents',active:'Current reading version',past:'Historical record',source:'Source hash',artifact:'Artifact hash',previous:'Predecessor',read:'Read',download:'Download this artifact',index:'Machine-readable archive index',date:'Dates describe manuscripts or translation creation, not website publication.'};
+---
+<section class="section" id="archive-series">
+  <h2 class="section-title">{t.series}</h2>
+  <div class="card-grid">
+    {archive.series.map(s=><article class="research-card" id={s.id}><h3>{s.title[lang]}</h3><p>{t.candidates}: {s.research_candidates} · {t.support}: {s.support_documents}</p><span class="status">{zh?'僅彙總':'Aggregate only'}</span></article>)}
+  </div>
+</section>
+<section class="section" id="archive-timeline">
+  <div class="section-title"><h2>{t.timeline}</h2><p>{t.history} {t.date}</p></div>
+  <div class="archive-timeline">
+    {archive.timeline.map(r=><article class="research-card" id={r.id} data-archive-kind={r.kind}>
+      <div class="actions"><span class="status">{r.date}</span><span class="status">{r.status}</span><span class="status">{r.active?t.active:t.past}</span></div>
+      <h3>{r.title[lang]} · {r.version}</h3>
+      <dl class="archive-meta"><dt>{t.source}</dt><dd><code>{r.source_sha256}</code></dd><dt>{t.artifact}</dt><dd><code>{r.artifact_sha256}</code></dd>
+        {r.previous_revision&&<><dt>{t.previous}</dt><dd><a href={'#'+r.previous_revision}>{r.previous_revision}</a></dd></>}
+      </dl>
+      <div class="actions">{r.href&&<a class="btn" href={r.href[lang]}>{t.read}</a>}{r.download&&<a class="btn" href={r.download} download>{t.download}</a>}</div>
+    </article>)}
+  </div>
+</section>
+<section class="section" id="archive-relations">
+  <h2 class="section-title">{t.relation}</h2>
+  {archive.relations.map(r=><article class="research-card" id={r.id}><p class="kicker">{r.from.toUpperCase()} → {r.to.toUpperCase()}</p><p>{r.description[lang]}</p><p lang="zh-Hant">{r.evidence_excerpt}</p>
+    <div class="actions"><a class="btn" href={'/zh/papers/'+r.from+'/'}>{r.from.toUpperCase()}</a><a class="btn" href={'/zh/papers/'+r.to+'/'}>{r.to.toUpperCase()}</a></div>
+  </article>)}
+  <p style="margin-top:1rem"><a href="/archive/index.json">{t.index}</a></p>
+</section>
+<style>
+.archive-timeline{display:grid;gap:1rem}
+.archive-meta{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:.4rem .8rem;font-size:.83rem}
+.archive-meta dt{font-weight:600}.archive-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){.archive-meta{grid-template-columns:minmax(0,1fr)}}
+</style>

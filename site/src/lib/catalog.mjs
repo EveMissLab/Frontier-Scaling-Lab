@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
   "version": "0.1.0",
-  "stage": "P2C",
+  "stage": "P2D",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -15,6 +15,7 @@ export const catalog = {
     "observatory",
     "news",
     "archive",
+    "search",
     "about"
   ],
   "routes": [
@@ -54,8 +55,8 @@ export const catalog = {
         "zh": "01 / 研究"
       },
       "body": {
-        "en": "Two selected research manuscripts now have original Chinese and English draft reading views. Source identity and structural checks do not constitute translation or scientific approval.",
-        "zh": "兩份選定研究原稿現有繁中原文與英文初稿閱讀介面；來源身分及結構檢查不等同翻譯審查或科學認證。"
+        "en": "Explore the candidate inventory, selected original and draft readers, and the bounded discovery index.",
+        "zh": "探索候選索引、選定正式原稿及英文初稿閱讀器，以及受控研究搜尋。"
       }
     },
     {
@@ -214,8 +215,8 @@ export const catalog = {
         "zh": "05 / 典藏"
       },
       "body": {
-        "en": "The aggregate candidate inventory remains separate from the two source-bound translation drafts. No private or external repository is automatically imported.",
-        "zh": "候選索引與兩份來源綁定英文譯文分離；不自動匯入私人或外部倉庫。"
+        "en": "Browse the fixed-source series inventory, selected original snapshots, translation revision history and explicitly declared source relationships. This is an engineering preview, not a production publication.",
+        "zh": "瀏覽固定來源研究系列、選定原稿快照、譯文版本歷史與原稿明示的研究關聯。本區為工程預覽，非正式發布。"
       }
     },
     {
@@ -256,6 +257,26 @@ export const catalog = {
       "body": {
         "en": "ASIRight is planned as EveMissLab’s intelligence research publication platform, with Frontier Scaling Lab as its canonical research repository. AGIRight is its sister platform for rights, governance and coexistence. The ASIRight domain is not activated by this preview.",
         "zh": "ASIRight 規劃為 EveMissLab 的智能研究發布平台，以 Frontier Scaling Lab 為正式研究倉庫；AGIRight 為權利、治理與共存的姊妹平台。本預覽不會啟用 ASIRight 正式網域。"
+      }
+    },
+    {
+      "slug": "search",
+      "kind": "search",
+      "title": {
+        "en": "Research discovery",
+        "zh": "研究搜尋"
+      },
+      "description": {
+        "en": "Search selected manuscripts, research series and version history locally.",
+        "zh": "在本地搜尋選定論文、研究系列及版本歷史。"
+      },
+      "kicker": {
+        "en": "06 / DISCOVERY",
+        "zh": "06 / 搜尋"
+      },
+      "body": {
+        "en": "Full-text search covers the two selected original manuscripts and their eligible English drafts. The seven series and four revision records are metadata-only. All other candidates remain in the maintainer inventory.",
+        "zh": "全文搜尋涵蓋兩份選定原稿與可用英文初稿；七個研究系列與四筆譯文版本紀錄僅提供資料索引。其他候選原稿留在維護者索引。"
       }
     }
   ],

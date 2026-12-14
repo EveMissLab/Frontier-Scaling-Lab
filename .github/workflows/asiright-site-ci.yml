@@ -57,6 +57,7 @@ jobs:
       - run: npm test
       - run: npm run reader:check
       - run: npm run translation:check -- --history-commit 65a92a4e03d4022cea97d885cbb1413d1c733688 --against-commit 3e7a2009883a9ba3f8c202a30eaf50537c71551b
+      - run: npm run discovery:check
       - run: npm run build
       - run: npm run verify:build
       - name: Chromium responsive smoke (Linux)
@@ -65,6 +66,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
-          name: asiright-p2c-browser-preview
+          name: asiright-p2d-browser-preview
           path: site/browser-artifacts/
           if-no-files-found: ignore

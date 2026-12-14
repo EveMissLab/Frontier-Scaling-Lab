@@ -37,7 +37,7 @@ try {
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   await cdp('Page.enable');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  const widths=[390,1280];let checked=0,readerChecked=0,screenshots=0;
+  const widths=[390,1280];let checked=0,readerChecked=0,searchChecked=0,archiveChecked=0,screenshots=0;
   for(const width of widths){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
@@ -60,15 +60,25 @@ try {
         assert.equal(m.id,p.id);assert.equal(m.lang,item.route.content_languages[item.lang]);assert.equal(m.state,item.route.translation_statuses[item.lang]);if(item.lang==='en'&&m.lang==='en')assert.ok(m.revision);else assert.equal(m.revision,null);assert.equal(m.count,m.expected);assert.ok(m.count>0&&m.visible&&m.toc>0);
         readerChecked++;
       }
-      if(!item.route.slug||item.route.kind==='paper'){
+      if(item.route.slug==='search'){
+        for(let i=0;i<100;i++){if(await evaluate('document.querySelector("#discovery-search")?.dataset.ready==="true"'))break;await delay(50);}
+        const result=await evaluate('(()=>{const f=document.querySelector("#discovery-form"),q=f.elements.q,kind=f.elements.kind,lang=f.elements.language,series=f.elements.series,status=f.elements.status,visible=()=>[...document.querySelectorAll("[data-discovery-id]")].filter(x=>!x.hidden).map(x=>x.dataset.discoveryId),fire=()=>f.dispatchEvent(new Event("input",{bubbles:true}));if(document.querySelector("#discovery-controls").disabled)throw Error("Search not initialized");const initial=visible();q.value="Farkas";kind.value="manuscript";lang.value="en";fire();const english=visible();q.value="相容世界";lang.value="zh-Hant";fire();const chinese=visible();q.value="zz-no-match-zzz";fire();const empty=visible().length===0&&!document.querySelector("#discovery-empty").hidden;q.value="";kind.value="revision";lang.value="en";series.value="RAI-GSE";status.value="historical";fire();const history=visible();q.value="";kind.value="";lang.value="";series.value="";status.value="";fire();return {initial:initial.length,english,chinese,empty,history,restored:visible().length}})()');
+        assert.equal(result.initial,15);assert.deepEqual(result.english,['rai-gse-06-english']);assert.deepEqual(result.chinese,['rai-gse-06-original']);assert.ok(result.empty);assert.deepEqual(result.history,['rai-gse-00-en-r1','rai-gse-06-en-r1']);assert.equal(result.restored,15);
+        searchChecked++;
+      }
+      if(item.route.slug==='archive'){
+        const archive=await evaluate('(()=>({series:document.querySelectorAll("#archive-series article").length,timeline:document.querySelectorAll("#archive-timeline [data-archive-kind]").length,relations:document.querySelectorAll("#archive-relations article").length,historical:[...document.querySelectorAll("#archive-timeline [id$=\\"-r1\\"]")].every(e=>!e.querySelector("a[download]"))}))()');
+        assert.deepEqual(archive,{series:7,timeline:6,relations:1,historical:true});archiveChecked++;
+      }
+      if(!item.route.slug||item.route.kind==='paper'||['search','archive'].includes(item.route.slug)){
         const shot=await cdp('Page.captureScreenshot',{format:'png'});
         mkdirSync('browser-artifacts',{recursive:true});
         const {writeFileSync}=await import('node:fs');
-        writeFileSync('browser-artifacts/'+(item.route.paperId??'home')+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
+        writeFileSync('browser-artifacts/'+(item.route.paperId??(item.route.slug||'home'))+'-'+item.lang+'-'+width+'.png',Buffer.from(shot.data,'base64'));screenshots++;
       }
     }
   }
-  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,widths,reduced_motion:true,screenshots}));
+  console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,widths,reduced_motion:true,screenshots}));
 } finally {
   if(ws)ws.close();
   if(chrome&&chrome.exitCode===null){chrome.kill();await delay(300);}

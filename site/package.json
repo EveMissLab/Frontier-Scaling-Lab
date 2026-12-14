@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ASIRight P2C bilingual source-bound draft translation preview",
+  "description": "ASIRight P2D bounded bilingual research discovery preview",
   "engines": {
     "node": ">=24.0.0 <25"
   },
@@ -19,7 +19,9 @@
     "inventory:write": "node scripts/research-inventory.mjs --write",
     "inventory:check": "node scripts/research-inventory.mjs --check",
     "reader:check": "node scripts/check-reader.mjs",
-    "translation:check": "node scripts/check-translations.mjs"
+    "translation:check": "node scripts/check-translations.mjs",
+    "discovery:check": "node scripts/check-discovery.mjs",
+    "inventory:search": "node scripts/search-inventory.mjs"
   },
   "dependencies": {
     "astro": "7.5.1",

@@ -45,6 +45,8 @@ const t=zh?{
       <h2>{t.identity}</h2>
       <dl><dt>{t.version}</dt><dd>{p.version}</dd><dt>{t.date}</dt><dd>{p.date}</dd><dt>{t.size}</dt><dd>{p.bytes}</dd><dt>SHA-256</dt><dd><code>{p.source_sha256}</code></dd><dt>Git blob</dt><dd><code>{p.git_blob_sha}</code></dd><dt>Git commit</dt><dd><code>{p.source_commit}</code></dd><dt>{t.license}</dt><dd><a href={'https://github.com/'+p.source_repo+'/blob/'+p.source_commit+'/LICENSE'}>Apache-2.0</a> · <a href={'https://github.com/'+p.source_repo+'/blob/'+p.source_commit+'/NOTICE'}>NOTICE</a></dd></dl>
       <p>{t.licenseNote}</p>
+      <a href={hrefFor('archive',lang)+'#'+p.id+'-original'}>{zh?'原稿歷史紀錄':'Original archive record'}</a>
+      <a href={hrefFor('archive',lang)+'#archive-relations'}>{zh?'原稿明示的研究關聯':'Source-declared relationships'}</a>
     </section>
     {candidate&&<section class="research-card reader-meta" id="translation-provenance">
       <h2>{zh?'譯文來源與版本':'Translation provenance and revision'}</h2>

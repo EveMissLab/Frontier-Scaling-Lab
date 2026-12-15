@@ -1,0 +1,63 @@
+#timing{background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;padding:0 18px;overflow-wrap:anywhere}
+#timing>summary{color:var(--ink);padding:13px 0;font-size:16px}
+#timing>summary::marker{color:var(--teal)}
+#timeSummary{margin-left:22px;font-size:14px;color:var(--teal);font-weight:550}
+#timing[open]>summary{border-bottom:1px solid var(--line)}
+.timeBar,#timeSetup,#timeDemo,#clockTools,.timeFiles{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.timeBar{justify-content:space-between}
+#timeScope{font-weight:600;color:var(--muted)}
+#timing.exercise{border-color:#c7955b;background:#fffdf8}
+.exercise #timeScope,.exercise #timeSummary{color:#824313}
+#timeDemo{padding:12px;border-radius:9px;background:#fbf2df}
+#timeDemo span{font-weight:650;color:#804414}
+#timeSetup input{width:78px;margin-left:5px}
+#timeSetup label{display:flex;align-items:center}
+#timeSetup button{margin-left:auto}
+#timeStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:13px 0}
+.stat{padding:11px 15px;background:#eef3f5;display:flex;gap:4px;justify-content:space-between;align-items:center;border-radius:8px}
+.stat b{font-size:21px;font-weight:650;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat.ready{background:var(--wash);color:var(--teal)}
+.stat.editor,.stat.warning{background:#fbefdc;color:#8a4915}
+.stat.final{background:#f8e8e4;color:#933c2b}
+.stat small{color:inherit;font-weight:500}
+#timeHint,#timePrivacy{font-size:13px;color:var(--muted);margin:7px 0 14px}
+#clockTools select{width:auto;max-width:100%}
+#timeCount{margin-left:auto}
+#timeList{max-height:380px;overflow:auto;padding:3px}
+.clockRow{display:grid;grid-template-columns:1.2fr 1fr 1.2fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:11px 5px}
+.clockRow>div{min-width:0}
+.clockRow small{display:block}
+.clockRow b,.clockRow strong{font-weight:600}
+.clockRow button{max-width:100%}
+.clockRow .late,#timeMessage.error,#handoffError{color:#952f1e}
+.clockRow .onTime,#timeMessage{color:var(--teal)}
+.timeFiles{border-top:1px solid var(--line);padding-top:13px}
+#timeMessage:not(:empty){padding:8px 0 14px;font-size:14px}
+#handoff{width:min(94vw,500px);max-height:90vh;border:none;border-radius:14px;padding:22px;color:var(--ink)}
+#handoff::backdrop{background:#142d3c80}
+#handoffInfo,#handoffHistory{margin:10px 0;font-size:14px}
+#handoffHistory{max-height:22vh;overflow:auto}
+#handoffHistory p{padding:7px 12px;white-space:pre-wrap;border-left:3px solid var(--teal);background:var(--wash);margin:4px 0}
+#handoffActions label,#handoffActions select{display:block;margin:8px 0}
+#handoff .controls{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+@media(max-width:840px){
+  #timeStats{gap:6px}
+  .stat{flex-direction:column;padding:9px 6px}
+  .clockRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .clockRow button{justify-self:start}
+}
+@media(max-width:600px){
+  #timing{padding:0 14px}
+  #timeSummary{display:block;margin:3px 0 0 0;font-size:13px}
+  #timeSetup{display:grid;grid-template-columns:minmax(0,1fr)}
+  #timeSetup label{justify-content:space-between}
+  #timeSetup button{margin-left:0}
+  #timeDemo span{flex-basis:100%}
+  #timing button,#timing select{font-size:14px;padding:7px 9px}
+  #timeStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #clockTools select{width:100%}
+  .clockRow{gap:6px 10px;font-size:13px}
+  .clockRow small{font-size:12px}
+  #timeScope{font-size:14px}
+  #timeList{max-height:350px}
+}

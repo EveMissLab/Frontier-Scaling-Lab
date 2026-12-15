@@ -126,3 +126,7 @@ Run `npm run candidate:build` and `npm run desk:build` before the combined brows
 ## P5F · Review assignments, exceptions and signed returns
 
 Build the P5E-compatible console with `npm run candidate:build` and `npm run desk:build`. Run `npm run routing:check` for the current plan, signed rehearsal and isolation checks. Use the local console to inspect assignments and record dispositions. A separate CLI stages verified P5D returns in a new private directory. [Workflow, simulation and scope](../docs/asiright/ASIRIGHT_P5F_REVIEW_ROUTING_2026-12-15.md)
+
+## P5G · Offline collaboration and review deadlines
+
+Run `npm run deadlines:check` after the P5F check. Open the schedule panel in `desk-output/Review.html` to rehearse the 42, 48 and 72 hour transitions. Share one common work file privately, keep personal drafts separate and resolve divergent handoffs before exchanging further updates. [Clock rules, privacy, verification and CLI](../docs/asiright/ASIRIGHT_P5G_REVIEW_DEADLINES_2026-12-15.md)

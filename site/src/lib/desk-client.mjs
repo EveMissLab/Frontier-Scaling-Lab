@@ -100,7 +100,7 @@ export function deskClient(data,deskModel,mountRouting){
     $('prompt').textContent=r.paper==='rai-gse-00'?
       '核對重點　兩種計分方式的最大跳幅分別是 1/8 和 1。文案是否避免將分數跳升解讀成能力突破？':
       '核對重點　相異機率的上下界是否都能達到？兩個語言版本有沒有把可行範圍誤寫成信賴區間？';
-    $('diff').replaceChildren(node('p','英譯 r'+delta.from+' → r'+delta.to+'，第 '+delta.line+' 行新增下列聲明及一個空行，其餘文字相同。繁中摘要目前只有送審第 1 版。'),
+    $('diff').replaceChildren(node('p','英譯 r'+delta.from+' → r'+delta.to+'，第 '+delta.line+' 行新增下列聲明及一個空行，其餘文字相同。繁中摘要目前為送審第 '+rows.find(x=>x.paper===r.paper&&x.language==='zh-Hant').revision+' 版。'),
       node('blockquote',delta.added[0]));
     for(const [k,v] of [['英譯 r1',delta.old_sha256],['英譯 r2',delta.new_sha256],['所選來源',r.source_sha256],
       ['所選摘要',r.excerpt_sha256],['前次事件',r.tip_sha256],['整批快照',data.snapshot_sha256]])

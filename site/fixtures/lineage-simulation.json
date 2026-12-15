@@ -1,0 +1,173 @@
+{
+  "simulation": true,
+  "policy": {
+    "schema_version": 1,
+    "reviewers": [
+      {
+        "id": "demo-text-a",
+        "role": "text",
+        "public_key": "MCowBQYDK2VwAyEAeYniC5Ne2gzJKvSlh/6yehvl5NK0pO7r/5+kMNWzFmg="
+      },
+      {
+        "id": "demo-text-b",
+        "role": "text",
+        "public_key": "MCowBQYDK2VwAyEAtTrY3UcDbQLh7uwUjRb6CUbqbeTi8I7x1Uk7wPX5+6Q="
+      },
+      {
+        "id": "demo-rights-a",
+        "role": "rights",
+        "public_key": "MCowBQYDK2VwAyEAEnaSYi4i62Uqa9a6ZbNou4jp98jjWiuD45sV6tu2Zvw="
+      },
+      {
+        "id": "demo-rights-b",
+        "role": "rights",
+        "public_key": "MCowBQYDK2VwAyEAIxbQh8vhj64veGqLxBUuC48HEhncKgQLh7Sj5TTbp5k="
+      },
+      {
+        "id": "demo-language",
+        "role": "fidelity",
+        "public_key": "MCowBQYDK2VwAyEAlUpDzuIfa2ZI5L3mc0S2arP5x+tQ4bHooDpNUan9X2M="
+      },
+      {
+        "id": "demo-editor",
+        "role": "editor",
+        "public_key": "MCowBQYDK2VwAyEAYGWQ1vpzHMMQQtpwmAgMBmJvmZsqyRjmcuuKPTbOat0="
+      }
+    ]
+  },
+  "fidelity": [
+    "demo-language"
+  ],
+  "events": [
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/zh-Hant",
+      "revision": 1,
+      "binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "previous_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "text",
+      "actor": "demo-text-b",
+      "evidence_sha256": "20af55e2519f3864fafc10cbcd391a43d55d3c551f893703746ed0efbeb5e612",
+      "signature": "UvTbBgjPF/4mSQqXfzDbqIK93S3xMGQueY5OjopqKbU3ch1cogIeezPaj51dnIHaOhPFHKvXWFZIhE8bLjdGAQ=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/zh-Hant",
+      "revision": 1,
+      "binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "previous_sha256": "502d919eff0178a3d2839687d59fa9b4bc59a7814445c7ee186b3d6716691dad",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "rights",
+      "actor": "demo-rights-b",
+      "evidence_sha256": "af0aca97a02b0ef461325453538704c62240203a9d1c5dbb2ad57dfde89057e3",
+      "signature": "N+n9Rdlx4Oi49dF9GeKuxJXbQZ1aR0kp4iRhSLHAyT0jg+jM/n/sfDAqmXeZNwZlXKpN8JpNE3CltQ30jIiSDw=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/zh-Hant",
+      "revision": 1,
+      "binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "previous_sha256": "b6d25723784826b65738de97327a7001b41379057409d71538bf3312ca5a42e0",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "recommend",
+      "actor": "demo-editor",
+      "evidence_sha256": "794fbf2d779ff9d7f550d9e4596c164b7cbbfc95aa493a2d809e27f49109fbad",
+      "signature": "Wmk/5RiVrDjPdib1qiVocYaHsLlFMqCf2OYfa7hkL/G+MQO3Gl66HDxUZcqTjx+nMe+7sFWOfEgD0begVsapCg=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/en",
+      "revision": 1,
+      "binding_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "previous_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "text",
+      "actor": "demo-text-a",
+      "evidence_sha256": "adae8a7bc8719b4e024243182fb4407f4b5cb6bed5a7586a383b63bf6469db4f",
+      "signature": "rwOC7D3i+bJccwN+3g5PsxF1Z+h9OXBAShUPsaAWDb7LTnkhuZwXjDol36xibkWjlDgv6scztVkrSbcil84LAw=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/en",
+      "revision": 1,
+      "binding_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "previous_sha256": "5333eb5debfba27c330e0f9c9961494e2b2e4a6f6fabd6ef68f842f354cb2101",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "rights",
+      "actor": "demo-rights-a",
+      "evidence_sha256": "818308e165d57d230187663165812468d191a664b3d135bcc7b50bbd509ca898",
+      "signature": "HruIRX21WzAklSfTKuwx7KSpMDc1PaLA2PM9MVc2aARPE0BhsaioXdoOcfrKp+u0lqCn+9XUYbqASDVWYU0+BQ=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/en",
+      "revision": 1,
+      "binding_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "previous_sha256": "d8b339a7e581142f4b9773dce3d2f80ad50226091caa848842295e59abd24c18",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "fidelity",
+      "actor": "demo-language",
+      "evidence_sha256": "c0531ab73cb44b792238a8a18b0d5b3c3e6ef7d978c2059b98ad67ef788f8533",
+      "signature": "yQGlwKTIw8yeNIXQQsVmYGtDnC3eJen47B0sjcDjeoIBqnVGfzrZwQ51Qh5Jxsp7CaKdWVrWro8FiNWcrH1IAg=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/en",
+      "revision": 1,
+      "binding_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "previous_sha256": "2c9214f10b03f8a5c96fb081d96937620939b12892a5debfb33cb577b26cb0e0",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "recommend",
+      "actor": "demo-editor",
+      "evidence_sha256": "09536bee33e4c26d9c216db059eb29dd130261dcc4425dc055b093b327601f67",
+      "signature": "lZ0K6Mg+2tOrkpo99Zb49x81Oo6/CSjk3EsT26n1Sl+uoav1T5w3LoTQn8HYXld6u6mACADWFZsRhArOITeBAA=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/zh-Hant",
+      "revision": 1,
+      "binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "previous_sha256": "f6e778023dbb96faa6ac5be8e49a40463bdeb9dfb481b1f5e88cb3b46da4113f",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "withdraw",
+      "actor": "demo-editor",
+      "evidence_sha256": "8e866e5efbed573df360af850819ff804f803c8430586b871802e2d8edd8cbb8",
+      "signature": "jP66547JSBsghVDqcH3BQpN1hOhz6SUwRKpzHR1VJBU63NOi7VILZkSxkH9PI5WGZOZkLi1iovcoI/mKG2IsCA=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "slot": "rai-gse-00/zh-Hant",
+      "revision": 1,
+      "binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "previous_sha256": "662e0776c867e40b5416ca1206c0313060f66956fb5f0de0853773c59b8d40dc",
+      "policy_sha256": "953e6cf050941c6bd20882dd01478b946e442c2a07bd17d878d7a7b0014c7757",
+      "action": "reopen",
+      "actor": "demo-editor",
+      "evidence_sha256": "a299fbd77e9a50ce0bde877ddb652d5aa0e6daba10821c8e8226dddbd6bf522b",
+      "signature": "6j0jgKecMqpwOel3f4nsuPGNj18SuMcXXINuPexGZ/GkTGD1xYKKrBaBVIUEos+121TpHVOM8gz05hdhKx6KBQ=="
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "action": "register",
+      "slot": "rai-gse-00/en",
+      "revision": 2,
+      "previous_sha256": "d6a901f0608236f992aa496ea78edf00ab7cc452ee5c7c6a1fed94bc5337fa99",
+      "parent_binding_sha256": "3fa51c9bc2ddba75c8adab335f85a774b42a343f2004d5024e69550e27f65bb3",
+      "subject": {
+        "paper": "rai-gse-00",
+        "id": "rai-gse-00-en-r2",
+        "language": "en",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "version": "v0.1.0",
+        "original_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb",
+        "source_sha256": "fc60d9f2dfef07969deebf71c0fbb969d99b48f8ba642ed194eca4d84fbfdb53",
+        "excerpt_sha256": "0b5b825dd653b5f723e0a29b2187da26c8f53a59cf408aa773362d725a7597d5",
+        "creators": [
+          "chatgpt",
+          "gpt-6.2"
+        ]
+      }
+    }
+  ]
+}

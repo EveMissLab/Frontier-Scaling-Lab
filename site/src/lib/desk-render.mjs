@@ -6,14 +6,19 @@ import {routingModel,exampleDirectory} from './routing-model.mjs';
 import {routingClient} from './routing-client.mjs';
 import {deadlineModel} from './deadline-model.mjs';
 import {deadlineClient} from './deadline-client.mjs';
+import {lineageClient} from './lineage-client.mjs';
+import {transferDraft} from './lineage-model.mjs';
+import {priorDesk,reviewHistory,examples} from './lineage-source.mjs';
 import {official} from './routing-source.mjs';
 
 export function deskHtml(snapshot){
-  const css=['desk','routing','deadline'].map(id=>readFileSync(new URL('./'+id+'.css',import.meta.url),'utf8')).join('\n').replaceAll('\r\n','\n');
+  const css=['desk','routing','deadline','lineage'].map(id=>readFileSync(new URL('./'+id+'.css',import.meta.url),'utf8')).join('\n').replaceAll('\r\n','\n');
   const encode=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
+  const history={live:reviewHistory(),...examples()};
   const mount=`api=>{
     const args=[api,${encode(official().directory)},${routingModel},${exampleDirectory}];
     const routes=(${routingClient})(...args),time=(${deadlineClient})(...args,${deadlineModel});
+    (${lineageClient})(api,${deskModel},${transferDraft},${encode(priorDesk())},${encode(history)});
     return {refresh(){routes.refresh();time.refresh();},real(){routes.real();time.refresh();}};
   }`;
   const js=(`"use strict";(\n${deskClient}\n)(${encode(snapshot)},${deskModel},${mount});`).replaceAll('\r\n','\n');
@@ -38,7 +43,7 @@ export function deskHtml(snapshot){
 </div></header>
 <noscript>這份離線工作臺需要 JavaScript。請用本機瀏覽器開啟完整檔案。</noscript>
 <main class="wrap" id="app" hidden>
-  <section class="intro"><div><div class="kicker">P5G　/　EDITORIAL REVIEW</div>
+  <section class="intro"><div><div class="kicker">P5H　/　EDITORIAL REVIEW</div>
     <h1>雙語審閱工作臺</h1><div id="totals"></div></div>
     <div class="hold"><strong>暫停發布</strong><span id="hold"></span></div>
   </section>
@@ -94,6 +99,36 @@ export function deskHtml(snapshot){
         <button id="handoffApply" class="primary">記錄交接</button></div>
     </dialog>
   </details>
+  <details id="versions">
+    <summary><strong>版本與重審</strong><span id="versionSummary"></span></summary>
+    <div class="verBar">
+      <div><strong id="versionMode"></strong><div id="versionTotals" aria-live="polite"></div></div>
+      <select id="versionCase" aria-label="選擇版本比對情境">
+        <option value="live">正式 · P5G 與目前版本</option>
+        <option value="signed">演練 · 完成雙語審查</option>
+        <option value="title">演練 · 繁中標題改寫</option>
+        <option value="english">演練 · 只改英文標題</option>
+        <option value="withdraw">演練 · 繁中撤回</option>
+        <option value="reopen">演練 · 撤回後重開</option>
+        <option value="revert">演練 · 改回原文</option>
+      </select>
+    </div>
+    <div class="verBody">
+      <div id="versionRows" role="group" aria-label="選擇對照稿件"></div>
+      <div class="verDetail">
+        <div id="versionInfo"></div>
+        <details id="versionTrace"></details>
+        <button id="versionJump">前往目前稿件</button>
+      </div>
+    </div>
+    <div id="versionTransfer">
+      <button id="versionLoad">檢查 P5G 草稿</button>
+      <input hidden id="versionFile" type="file" accept=".json,application/json" aria-label="選擇舊版草稿">
+      <button id="versionSave" class="primary" disabled>另存新草稿 ↓</button>
+      <small>只轉換個人草稿。協作檔、時限和簽署均不轉入。</small>
+      <div id="versionMessage" role="status"></div>
+    </div>
+  </details>
   <div class="layout">
     <aside aria-label="審閱清單">
       <div class="row"><h2>稿件清單</h2><span id="count"></span></div>
@@ -140,7 +175,7 @@ export function deskHtml(snapshot){
       </section>
     </section>
   </div>
-  <footer>ASIRight　·　P5G　｜　檔案只在本機處理。匯出為明文 JSON，請妥善保管。工作臺不簽署、不送出、不發布。</footer>
+  <footer>ASIRight　·　P5H　｜　檔案只在本機處理。匯出為明文 JSON，請妥善保管。工作臺不簽署、不送出、不發布。</footer>
 </main>
 <script>${js}</script>
 </body>

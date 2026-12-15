@@ -236,6 +236,8 @@ try {
     await exerciseRouting({cdp,navigate,press});
     const {exerciseDeadlines}=await import("./deadline-browser.mjs");
     await exerciseDeadlines({cdp,navigate,press});
+    const {exerciseLineage}=await import("./lineage-browser.mjs");
+    await exerciseLineage({cdp,navigate,press});
   }
   assert.equal(keyboardChecks,checked);
   assert.equal(noScriptChecks,variants().length);

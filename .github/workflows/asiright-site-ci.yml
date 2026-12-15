@@ -64,6 +64,8 @@ jobs:
         run: npm run review:check
       - name: Check P5D decisions against the prior Git history
         run: npm run governance:check
+      - name: Build the standalone P5E review console before dependency installation
+        run: npm run desk:build
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run reader:check
@@ -142,6 +144,21 @@ jobs:
             site/governance-receipts/queue.json
             site/governance-receipts/receipt.json
           if-no-files-found: error
+      - name: Recheck the P5E console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run desk:check
+          status=0
+          node scripts/desk.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5e-desk-${{ matrix.os }}
+          path: |
+            site/desk-output/Review.html
+            site/desk-output/receipt.json
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -153,6 +170,15 @@ jobs:
         env:
           ASIRIGHT_CHECK_CJK: '1'
         run: npm run test:browser -- --with-candidate
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5e-browser
+          path: |
+            site/desk-browser/browser.json
+            site/desk-browser/review-390.png
+            site/desk-browser/review-1280.png
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:
@@ -204,10 +230,19 @@ jobs:
         with:
           pattern: asiright-p5d-governance-*
           path: receipts
-      - name: Compare P5D governance, P5C review, P5B isolation, P5A preview and reports across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5e-desk-*
+          path: receipts
+      - name: Compare P5E console and P5A through P5D receipts across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
+          for name in Review.html receipt.json
+          do
+            cmp "receipts/asiright-p5e-desk-ubuntu-latest/$name" "receipts/asiright-p5e-desk-windows-latest/$name"
+            sha256sum "receipts/asiright-p5e-desk-ubuntu-latest/$name"
+          done
           for name in queue receipt
           do
             cmp "receipts/asiright-p5d-governance-ubuntu-latest/$name.json" "receipts/asiright-p5d-governance-windows-latest/$name.json"

@@ -230,6 +230,8 @@ try {
   if(process.argv.includes('--with-candidate')){
     const {exerciseCandidate}=await import('./candidate-browser.mjs');
     await exerciseCandidate({cdp,evaluate,press,navigate});
+    const {exerciseDesk}=await import('./desk-browser.mjs');
+    await exerciseDesk({cdp,evaluate,press,navigate});
   }
   assert.equal(keyboardChecks,checked);
   assert.equal(noScriptChecks,variants().length);

@@ -20,3 +20,5 @@ review/*.json text eol=lf
 # Byte-stable offline review scripts and stylesheet.
 src/lib/desk-*.mjs text eol=lf
 src/lib/desk.css text eol=lf
+src/lib/routing-*.mjs text eol=lf
+src/lib/routing.css text eol=lf

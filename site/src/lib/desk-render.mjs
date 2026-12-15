@@ -2,11 +2,15 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {deskModel} from './desk-model.mjs';
 import {deskClient} from './desk-client.mjs';
+import {routingModel,exampleDirectory} from './routing-model.mjs';
+import {routingClient} from './routing-client.mjs';
+import {official} from './routing-source.mjs';
 
 export function deskHtml(snapshot){
-  const css=readFileSync(new URL('./desk.css',import.meta.url),'utf8').replaceAll('\r\n','\n');
-  const encoded=JSON.stringify(snapshot).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
-  const js=(`"use strict";(\n${deskClient}\n)(${encoded},${deskModel});`).replaceAll('\r\n','\n');
+  const css=['desk','routing'].map(id=>readFileSync(new URL('./'+id+'.css',import.meta.url),'utf8')).join('\n').replaceAll('\r\n','\n');
+  const encode=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
+  const mount=`api=>(${routingClient})(api,${encode(official().directory)},${routingModel},${exampleDirectory})`;
+  const js=(`"use strict";(\n${deskClient}\n)(${encode(snapshot)},${deskModel},${mount});`).replaceAll('\r\n','\n');
   const hash=text=>createHash('sha256').update(text).digest('base64');
   return `<!doctype html>
 <html lang="zh-Hant-TW">
@@ -28,11 +32,18 @@ export function deskHtml(snapshot){
 </div></header>
 <noscript>這份離線工作臺需要 JavaScript。請用本機瀏覽器開啟完整檔案。</noscript>
 <main class="wrap" id="app" hidden>
-  <section class="intro"><div><div class="kicker">P5E　/　EDITORIAL REVIEW</div>
+  <section class="intro"><div><div class="kicker">P5F　/　EDITORIAL REVIEW</div>
     <h1>雙語審閱工作臺</h1><div id="totals"></div></div>
     <div class="hold"><strong>暫停發布</strong><span id="hold"></span></div>
   </section>
   <div id="notice" role="status" aria-live="polite"></div>
+  <details id="flow">
+    <summary><strong>分派與裁決</strong><span id="routingTotal"></span></summary>
+    <div class="flowTop"><span id="scope"></span><button id="sample" aria-pressed="false">試算模擬名冊</button></div>
+    <div id="issues" aria-label="例外統計"></div>
+    <div id="tasks"></div>
+    <p>點稿件代號可處理例外。標成「待補件」或「提請裁決」會暫停該稿的分派。待處理按工作項計算，人工處置期間合併為一件。</p>
+  </details>
   <div class="layout">
     <aside aria-label="審閱清單">
       <div class="row"><h2>稿件清單</h2><span id="count"></span></div>
@@ -63,11 +74,23 @@ export function deskHtml(snapshot){
         <textarea id="note" rows="3" maxlength="2000" spellcheck="false" autocomplete="off" placeholder="記下需要核對的句子、依據或希望裁決的問題。請勿填入金鑰或敏感資料。"></textarea>
         <div class="row"><small>未自動儲存。離開前請匯出草稿。</small><small id="length"></small></div>
         <div id="advice" role="status"></div>
+        <button class="primary" id="decide" hidden>記錄裁決並更新分派</button>
+        <dialog id="decision" aria-labelledby="caseName">
+          <h2 id="caseName"></h2><p id="caseNote"></p>
+          <label>本機處置<select id="outcome">
+            <option value="">請選擇處置</option><option value="supplement">退回補件</option>
+            <option value="resume">恢復審閱</option><option value="revise">擬請退修</option>
+          </select></label>
+          <label>處置理由<textarea id="rationale" rows="3" maxlength="500" spellcheck="false" autocomplete="off"></textarea></label>
+          <small>理由會附在原有筆記。處置會更新本機標記與擬辦意見，正式決定仍需簽署。</small>
+          <p role="alert" id="decisionError"></p>
+          <div class="controls"><button id="cancelDecision">取消</button><button class="primary" id="confirmDecision">記錄處置</button></div>
+        </dialog>
         <details><summary>正式審閱與發布限制</summary><div id="reasons"></div></details>
       </section>
     </section>
   </div>
-  <footer>ASIRight　·　P5E　｜　檔案只在本機處理。匯出為明文 JSON，請妥善保管。工作臺不簽署、不送出、不發布。</footer>
+  <footer>ASIRight　·　P5F　｜　檔案只在本機處理。匯出為明文 JSON，請妥善保管。工作臺不簽署、不送出、不發布。</footer>
 </main>
 <script>${js}</script>
 </body>

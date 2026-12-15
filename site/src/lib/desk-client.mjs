@@ -1,5 +1,5 @@
 // Embedded, dependency-free client. All manuscript and draft strings go through textContent or value.
-export function deskClient(data,deskModel){
+export function deskClient(data,deskModel,mountRouting){
   const model=deskModel(data),$=id=>document.getElementById(id);
   const node=(tag,text,cls)=>{
     const n=document.createElement(tag);
@@ -22,7 +22,7 @@ export function deskClient(data,deskModel){
     $('notice').textContent=text;$('notice').className=error?'error':'';
   };
   function changed(){
-    serial++;dirty=true;$('saved').textContent='尚未匯出';announce('');
+    serial++;dirty=true;$('saved').textContent='尚未匯出';announce('');routing.real();
   }
   function visible(){
     const q=$('find').value.trim().toLowerCase(),language=$('language').value,filter=$('filter').value;
@@ -112,7 +112,7 @@ export function deskClient(data,deskModel){
     $('action').replaceChildren();
     entries('action',Object.fromEntries(Object.entries(model.actions).filter(([key])=>key!=='fidelity'||r.language==='en')));
     $('action').value=item.action;$('note').value=item.note;
-    advice();
+    advice();routing.refresh();
     if(focus){$('review').focus({preventScroll:true});$('review').scrollIntoView({block:'start'});}
   }
   function reset(){$('find').value='';$('language').value='';$('filter').value='';selected.clear();queue();}
@@ -165,11 +165,22 @@ export function deskClient(data,deskModel){
       if(start!==serial)throw Error();
       if(dirty&&!confirm('匯入將取代尚未匯出的編輯，確定繼續？'))return;
       draft=next;undo=null;dirty=false;reset();$('review').hidden=false;go(0);
-      $('saved').textContent='已匯入';announce('已匯入 '+rows.length+' 份草稿。正式決定維持原狀。');
+      routing.real();$('saved').textContent='已匯入';announce('已匯入 '+rows.length+' 份草稿。正式決定維持原狀。');
     }catch{announce('未匯入，原草稿保留。請核對版本、格式、檔案大小或讀取期間的編輯。',true);}
   };
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
   $('hold').textContent='正式審閱人 '+data.reviewers+' 位　·　草稿無核准效力';
   for(const id of ['mark','batch','filter'])entries(id,model.marks);
+  const routing=mountRouting({data,model,node,$,name,read:()=>({draft,index:at}),
+    jump:i=>{
+      reset();go(i);
+      const target=$('decide').hidden?$('mark'):$('decide');
+      target.focus({preventScroll:true});$('target').scrollIntoView({block:'start'});
+    },
+    commit:next=>{
+      draft=next;undo=null;changed();selected.clear();$('filter').value='';go(at);
+      $('advice').textContent='已記錄處置並更新分派。'+$('advice').textContent;
+      $('mark').focus({preventScroll:true});
+    }});
   $('batch').value='follow';go(0);$('app').hidden=false;
 }

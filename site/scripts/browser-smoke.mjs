@@ -232,6 +232,8 @@ try {
     await exerciseCandidate({cdp,evaluate,press,navigate});
     const {exerciseDesk}=await import('./desk-browser.mjs');
     await exerciseDesk({cdp,evaluate,press,navigate});
+    const {exerciseRouting}=await import('./routing-browser.mjs');
+    await exerciseRouting({cdp,navigate,press});
   }
   assert.equal(keyboardChecks,checked);
   assert.equal(noScriptChecks,variants().length);

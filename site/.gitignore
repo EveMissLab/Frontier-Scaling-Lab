@@ -15,3 +15,6 @@ beta-receipts/
 dist-beta/
 isolation-receipts/
 candidate-browser/
+
+review-receipts/
+review-browser/

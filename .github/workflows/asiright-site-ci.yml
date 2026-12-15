@@ -51,10 +51,15 @@ jobs:
           node-version-file: site/.nvmrc
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Rebuild and compare fixed-source research inventory
         run: npm run inventory:check
       - name: Build isolated P5B candidate before installing the preview dependencies
         run: npm run candidate:build
+      - name: Replay the pinned studies and check both editions before dependency installation
+        run: npm run review:check
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run reader:check
@@ -104,6 +109,21 @@ jobs:
             site/isolation-receipts/manifest.json
             site/isolation-receipts/receipt.json
           if-no-files-found: error
+      - name: Recheck P5C after the preview build and require the editorial hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          node scripts/editorial.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5c-review-${{ matrix.os }}
+          path: |
+            site/review-receipts/dossier.json
+            site/review-receipts/manifest.json
+            site/review-receipts/receipt.json
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -120,6 +140,12 @@ jobs:
         with:
           name: asiright-p5b-browser
           path: site/candidate-browser/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5c-browser
+          path: site/review-browser/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
@@ -152,10 +178,19 @@ jobs:
         with:
           pattern: asiright-p5b-isolation-*
           path: receipts
-      - name: Compare P5B isolation, P5A preview and five reports across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5c-review-*
+          path: receipts
+      - name: Compare P5C review, P5B isolation, P5A preview and five reports across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
+          for name in dossier manifest receipt
+          do
+            cmp "receipts/asiright-p5c-review-ubuntu-latest/$name.json" "receipts/asiright-p5c-review-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5c-review-ubuntu-latest/$name.json"
+          done
           for name in manifest receipt
           do
             cmp "receipts/asiright-p5b-isolation-ubuntu-latest/$name.json" "receipts/asiright-p5b-isolation-windows-latest/$name.json"

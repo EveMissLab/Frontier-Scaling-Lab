@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rai-gse-00",
+    "kind": "research",
+    "language": "zh-Hant",
+    "title": "分數突然跳升，能力也變了嗎？",
+    "summary": "把 0 到 1 等分成八段，同一串觀測值每次增加 1/8。若將達到 1/2 的值都記為 1，其餘記為 0，最大跳幅就變成 1。改變評分規則，足以讓平滑的變化看起來像突然突破。另一組對照讓目標與兩個輸入位元彼此獨立。即使同時觀察兩個位元，用互斥或（XOR）預測也只答對一半。這些有限案例用來檢查測量方法，無法據此推論模型能力提升、遞迴自我改進或超級智能已經出現。",
+    "attribution": "EveMissLab · RAI-GSE-00 · v0.1.0 · 第 3 節 · 繁中原稿",
+    "source_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb"
+  },
+  {
+    "id": "rai-gse-00-en-r2",
+    "kind": "translation",
+    "language": "en",
+    "title": "Does a sudden jump in score mean a change in ability?",
+    "summary": "Take nine readings from 0 to 1 in steps of 1/8. Score each reading at or above 1/2 as 1 and all others as 0. The largest step is now 1. The scoring rule alone can make gradual change look like a breakthrough. In a separate control, the target is independent of the two input bits. Even with both bits available, their exclusive OR (XOR) predicts the target correctly only half the time. These finite examples test measurement choices. They establish no gain in model ability, recursive self-improvement or emergence of superintelligence.",
+    "attribution": "EveMissLab · RAI-GSE-00 · v0.1.0 · Section 3 · English draft r2",
+    "source_sha256": "fc60d9f2dfef07969deebf71c0fbb969d99b48f8ba642ed194eca4d84fbfdb53"
+  },
+  {
+    "id": "rai-gse-06",
+    "kind": "research",
+    "language": "zh-Hant",
+    "title": "只知道兩個比例，能推算兩者相異的機率嗎？",
+    "summary": "假設兩個位元各有 1/2 的機率為 1。兩者可以永遠相同，也可以永遠相異，兩種情況下各自的比例完全一樣。若改成第一個位元為 1 的機率至多 1/4，第二個至少 3/4，兩者相異的機率就落在 1/2 到 1 之間，且兩端都能達到。若兩個位元都恆為 0，卻又要求至少一半的時候相異，這組條件就無解。這些範圍描述給定假設下所有可能的結果，沒有統計信賴水準的含義。",
+    "attribution": "EveMissLab · RAI-GSE-06 · v0.7.0 · 第 3 節 · 繁中原稿",
+    "source_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f"
+  },
+  {
+    "id": "rai-gse-06-en-r2",
+    "kind": "translation",
+    "language": "en",
+    "title": "How often can two bits differ if we know only their individual rates?",
+    "summary": "Suppose each bit has a 1/2 chance of being 1. The bits could always agree or always differ while retaining exactly those rates. Now suppose the first bit is 1 with probability at most 1/4 and the second with probability at least 3/4. The probability that they differ ranges from 1/2 to 1, and both endpoints are attainable. If both bits are always 0, requiring them to differ at least half the time makes the conditions inconsistent. These bounds describe what the assumptions allow. They carry no statistical confidence level.",
+    "attribution": "EveMissLab · RAI-GSE-06 · v0.7.0 · Section 3 · English draft r2",
+    "source_sha256": "5b0c0964d38ea0e5f68f457f481d3b39655983cc64f9e4afec85f1fb39ebd7fc"
+  }
+]

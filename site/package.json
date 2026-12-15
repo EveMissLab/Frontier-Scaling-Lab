@@ -34,6 +34,9 @@
     "candidate:build": "node scripts/candidate.mjs --build",
     "candidate:verify": "node scripts/candidate.mjs --verify",
     "candidate:release-check": "node scripts/candidate.mjs --require-release",
+    "review:check": "node scripts/editorial.mjs --check",
+    "review:preview": "node scripts/editorial.mjs --serve",
+    "review:release-check": "node scripts/editorial.mjs --require-release",
     "beta:preflight": "node scripts/beta-preflight.mjs",
     "beta:release-check": "node scripts/beta-preflight.mjs --require-release"
   },

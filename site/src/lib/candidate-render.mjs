@@ -19,7 +19,12 @@ export function renderPage(page,pages,records){
   const local=pages.filter(p=>p.language===lang);
   const home=local.find(p=>p.id==='home');
   const other=pages.find(p=>p.language!==lang && p.id===page.id)??pages.find(p=>p.language!==lang && p.id==='home');
-  const nav=local.filter(p=>p.id!=='home').map(p=>anchor(p,p.id===page.id)).join('');
+  const review=page.edition==='review',en=lang==='en';
+  const status=review?(en?'Editorial draft · Unpublished':'編輯送審稿・尚未發布'):l.status;
+  const shelf=review && page.id==='research'?'<div class="wrap content"><span class="spec">'+
+    (en?'RESEARCH NOTES · FOR REVIEW':'研究摘要・待審閱')+'</span><ul>'+local.filter(p=>p.draft).map(p=>
+      `<li><span class="number">${esc(p.code)}</span><div><h2><a href="${esc(p.href)}">${esc(p.title)}</a></h2><p>${esc(p.lead)}</p></div></li>`).join('')+'</ul></div>':'';
+  const nav=local.filter(p=>p.id!=='home' && !p.draft).map(p=>anchor(p,p.id===page.id)).join('');
   const sections=page.sections.map(([title,body],i)=>
     `<article><span class="number">${number(i)} /</span><div><h2>${esc(title)}</h2><p>${esc(body)}</p></div></article>`).join('');
   const cover=page.id==='home';
@@ -35,10 +40,10 @@ ${search?'<script defer src="/search.js"></script>':''}</head><body>
 <a href="#main-content" class="skip">${l.skip}</a>
 <header><div class="wrap"><a class="brand" href="${home.href}"><img src="/favicon.svg" width="32" height="32" alt="">ASIRight.org</a>
 <nav aria-label="${l.nav}">${nav}</nav><a class="lang" href="${other.href}" lang="${other.language}">${l.other}</a></div></header>
-<main id="main-content" tabindex="-1">
-<div class="hero"><div class="wrap${cover?' cover':''}"><div><span class="spec">EVEMISSLAB　/　${l.status}</span>
+<main id="main-content" tabindex="-1"${review?' data-edition="review"':''}>
+<div class="hero"><div class="wrap${cover?' cover':''}"><div><span class="spec">EVEMISSLAB　/　${status}</span>
 <h1>${esc(page.title)}</h1><p class="lead">${esc(page.lead)}</p>${actions}</div>${cover?orbitalMark():''}</div></div>
-<div class="wrap content">${sections}${search?`<div hidden id="filter"><label for="query">${l.find}</label>
+${shelf}<div class="wrap content">${sections}${search?`<div hidden id="filter"><label for="query">${l.find}</label>
 <input type="search" autocomplete="off" id="query" aria-controls="results"><p role="status">${l.matches} <span id="matches"></span></p></div>
 <p id="empty" hidden>${l.none}</p><ul id="results">${list}</ul>`:''}</div>
 </main><footer><div class="wrap"><span>EveMissLab · ASIRight.org</span><a href="/ai/manifest.json">${l.index}</a>

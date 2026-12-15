@@ -114,3 +114,7 @@ For the combined browser checks, build the P5A preview as above and run `npm run
 ## P5C · Editorial review
 
 Run `npm run candidate:build`, then `npm run review:check` and `npm run review:preview` with Node 24, Python 3.12 and full Git history. The loopback server adds four bilingual research summaries to the reading and search experience. Only the review edition serves those pages. [Review notes, evidence and remaining decisions](../docs/asiright/ASIRIGHT_P5C_EDITORIAL_REVIEW_2026-12-15.md)
+
+## P5D · Review decisions and version history
+
+Run `npm run governance:ops -- status` for the four current submissions. After `npm run candidate:build`, run `npm run governance:check` to verify source bindings, prior history, reviewer decisions and the isolation of both editions. [Roles, signed responses, version changes and limits](../docs/asiright/ASIRIGHT_P5D_REVIEW_GOVERNANCE_2026-12-15.md)

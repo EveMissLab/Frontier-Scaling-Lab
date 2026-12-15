@@ -28,6 +28,10 @@ h1{font-size:clamp(2.1rem,4vw,3.75rem);letter-spacing:-.035em;margin:1.2rem 0}
 h2{font-size:clamp(1.35rem,2.5vw,1.8rem);margin:0}
 p{max-width:66ch;margin:.65rem 0 0}
 .lead{font-size:clamp(1.05rem,1.7vw,1.32rem);color:var(--muted);max-width:51ch}
+.cover .lead{text-wrap:balance}
+@media(min-width:801px){
+  .cover h1:lang(zh-Hant){max-width:6.25em;text-wrap:wrap}
+}
 .spec,.number{font:600 .8rem/1.6 ui-monospace,monospace;letter-spacing:.065em;color:var(--teal)}
 .links{margin-top:1.9rem}
 .links a:first-child{background:var(--indigo);color:white;padding:.66rem 1.05rem;border-radius:4px}
@@ -48,4 +52,5 @@ footer .wrap{padding:1.6rem 0;justify-content:space-between}
   .wrap{width:calc(100% - 2rem)}
   article,li{grid-template-columns:1fr}
   :lang(en) h1{font-size:clamp(1.6rem,7.8vw,3.5rem)}
+  .cover h1:lang(zh-Hant){font-size:clamp(1.5rem,8.45vw,3rem)}
 }

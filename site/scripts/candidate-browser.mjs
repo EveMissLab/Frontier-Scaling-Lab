@@ -38,6 +38,19 @@ export async function exerciseCandidate({cdp,evaluate,press,navigate}){
         assert.equal(state.language,p.language);assert.equal(state.title,1);
         assert.equal(state.robots,'noindex, nofollow');assert.equal(state.outgoing,0);
         assert.equal(state.other,built.model.routes.find(r=>r.id===p.id && r.language!==p.language).href);
+        if(p.id==='home' && p.language==='zh-Hant'){
+          const groups=await evaluate(`(()=>{
+            const title=document.querySelector('h1').firstChild;
+            return ['人工超級智能','前沿研究'].map(phrase=>{
+              const start=title.data.indexOf(phrase);
+              if(start===-1)return false;
+              const range=document.createRange();
+              range.setStart(title,start);range.setEnd(title,start+phrase.length);
+              return range.getClientRects().length===1;
+            });
+          })()`);
+          assert.deepEqual(groups,[true,true],'broken title phrase at '+width);
+        }
         checked++;
         if(width!==320 && ['home','search'].includes(p.id)){
           const shot=await cdp('Page.captureScreenshot',{format:'png'});

@@ -70,6 +70,8 @@ jobs:
         run: npm run routing:check
       - name: Verify P5G deadlines and offline collaboration before dependency installation
         run: npm run deadlines:check
+      - name: Verify P5H version continuity and re-review before dependency installation
+        run: npm run lineage:check
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run reader:check
@@ -195,6 +197,22 @@ jobs:
             site/deadline-receipts/rehearsal.json
             site/deadline-receipts/receipt.json
           if-no-files-found: error
+      - name: Recheck the P5H console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run lineage:check
+          status=0
+          node scripts/lineage.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5h-lineage-${{ matrix.os }}
+          path: |
+            site/lineage-receipts/comparison.json
+            site/lineage-receipts/scenarios.json
+            site/lineage-receipts/receipt.json
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -223,6 +241,15 @@ jobs:
             site/deadline-browser/browser.json
             site/deadline-browser/deadline-390.png
             site/deadline-browser/deadline-1280.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5h-browser
+          path: |
+            site/lineage-browser/browser.json
+            site/lineage-browser/lineage-390.png
+            site/lineage-browser/lineage-1280.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
@@ -296,7 +323,11 @@ jobs:
         with:
           pattern: asiright-p5g-deadlines-*
           path: receipts
-      - name: Compare P5G deadlines, P5F routing, P5E console and earlier receipts across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5h-lineage-*
+          path: receipts
+      - name: Compare P5H lineage, P5G deadlines, P5F routing and earlier receipts across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
@@ -309,6 +340,11 @@ jobs:
           do
             cmp "receipts/asiright-p5g-deadlines-ubuntu-latest/$name.json" "receipts/asiright-p5g-deadlines-windows-latest/$name.json"
             sha256sum "receipts/asiright-p5g-deadlines-ubuntu-latest/$name.json"
+          done
+          for name in comparison scenarios receipt
+          do
+            cmp "receipts/asiright-p5h-lineage-ubuntu-latest/$name.json" "receipts/asiright-p5h-lineage-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5h-lineage-ubuntu-latest/$name.json"
           done
           for name in Review.html receipt.json
           do

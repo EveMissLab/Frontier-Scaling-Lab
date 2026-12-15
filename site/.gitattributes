@@ -24,3 +24,6 @@ src/lib/routing-*.mjs text eol=lf
 src/lib/routing.css text eol=lf
 src/lib/deadline-*.mjs text eol=lf
 src/lib/deadline.css text eol=lf
+src/lib/lineage-*.mjs text eol=lf
+src/lib/lineage.css text eol=lf
+fixtures/lineage-*.json text eol=lf

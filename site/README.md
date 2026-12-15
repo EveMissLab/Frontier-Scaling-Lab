@@ -130,3 +130,7 @@ Build the P5E-compatible console with `npm run candidate:build` and `npm run des
 ## P5G · Offline collaboration and review deadlines
 
 Run `npm run deadlines:check` after the P5F check. Open the schedule panel in `desk-output/Review.html` to rehearse the 42, 48 and 72 hour transitions. Share one common work file privately, keep personal drafts separate and resolve divergent handoffs before exchanging further updates. [Clock rules, privacy, verification and CLI](../docs/asiright/ASIRIGHT_P5G_REVIEW_DEADLINES_2026-12-15.md)
+
+## P5H · Version comparison and decision history
+
+Run `npm run lineage:check` after the deadline check. The offline version panel compares the pinned P5G checkpoint to the verified current queue. Inspect linked decision histories, rehearse six changes and save a separate copy of a compatible private draft. [Migration rules, proposal preview and CLI](../docs/asiright/ASIRIGHT_P5H_REVIEW_LINEAGE_2026-12-15.md)

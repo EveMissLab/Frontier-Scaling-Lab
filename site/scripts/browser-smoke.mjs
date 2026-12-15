@@ -223,6 +223,10 @@ try {
     }
     assert.ok(loaded,'no-script fallback '+url);noScriptChecks++;
   }
+  if(process.argv.includes('--with-candidate')){
+    const {exerciseCandidate}=await import('./candidate-browser.mjs');
+    await exerciseCandidate({cdp,evaluate,press});
+  }
   assert.equal(keyboardChecks,checked);
   assert.equal(noScriptChecks,variants().length);
   console.log(JSON.stringify({status:'PASS',page_viewport_checks:checked,keyboard_checks:keyboardChecks,no_script_320px_checks:noScriptChecks,reader_viewport_checks:readerChecked,search_interaction_checks:searchChecked,archive_viewport_checks:archiveChecked,observation_viewport_checks:observationChecked,evidence_viewport_checks:evidenceChecked,indicator_interaction_checks:indicatorChecked,history_interaction_checks:historyChecked,news_viewport_checks:newsChecked,report_viewport_checks:reportChecked,report_archive_interactions:reportArchiveChecked,cjk_viewport_checks:cjkChecks,cjk_platform_fonts:[...cjkFamilies].sort(),widths,reduced_motion:true,screenshots}));

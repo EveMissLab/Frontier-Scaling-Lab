@@ -11,3 +11,7 @@ package-lock.json text eol=lf
 public/_headers text eol=lf
 public/favicon.svg text eol=lf
 public/robots.txt text eol=lf
+
+# Candidate assets are copied without postprocessing.
+release/candidate/* text eol=lf
+release/beta-scope.json text eol=lf

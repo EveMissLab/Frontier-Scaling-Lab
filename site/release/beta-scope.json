@@ -1,0 +1,33 @@
+{
+  "stage": "P5B",
+  "release_authorized": false,
+  "labels_sha256": "d309572f04a873b9f16f2c4a334178f57cd5fd77b6abe977dd835b81ef01c6b8",
+  "pages": [
+    {
+      "id": "home",
+      "sha256": "371821ee347fdc0703e267d0bb9c047a3f27f0d53e18378df0a3631275aeccc1"
+    },
+    {
+      "id": "research",
+      "sha256": "0c3c237217163e5a8d7c8039167381ae51e11bb1c94ea843b534a7448619ba75"
+    },
+    {
+      "id": "methodology",
+      "sha256": "8c22b9f90d355e0879882dd9be6ccbfb5fef4263afd8f605df1248070404989f"
+    },
+    {
+      "id": "about",
+      "sha256": "3c11ba008f2b7358d07925841c8d5e948c3589e215593d948f8e0232184ec343"
+    },
+    {
+      "id": "search",
+      "sha256": "f76b5a5d654c575ddec47937e20f722819342c0cdc1a736f2b5f84984462a51d"
+    }
+  ],
+  "assets": {
+    "candidate.css": "9e1fb6f62702803804a9403fcff90aad4d8caecd0a52c678e7a88ee543f7d827",
+    "search.js": "482dcbc874e28ff44ac864dca0e86405508a5fc86e5c384e245fa7bacef4a8b9",
+    "favicon.svg": "7b36b02020c132e0a57e69bb0c7fcc82983ceb0fd237bfa2e4263100fda737d8"
+  },
+  "items": []
+}

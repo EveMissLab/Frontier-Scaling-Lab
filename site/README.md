@@ -110,3 +110,7 @@ The independent output is `dist-beta/`. `release/beta-scope.json` pins the bilin
 For the combined browser checks, build the P5A preview as above and run `npm run test:browser -- --with-candidate`. CI compares both candidate receipts byte for byte on Linux and Windows. The candidate artifact includes the hidden `.well-known/` directory. Neither build command changes the Worker or publishes a site.
 
 [Selection, exclusions and acceptance procedure](../docs/asiright/ASIRIGHT_P5B_CONTENT_ISOLATION_2026-12-15.md)
+
+## P5C · Editorial review
+
+Run `npm run candidate:build`, then `npm run review:check` and `npm run review:preview` with Node 24, Python 3.12 and full Git history. The loopback server adds four bilingual research summaries to the reading and search experience. Only the review edition serves those pages. [Review notes, evidence and remaining decisions](../docs/asiright/ASIRIGHT_P5C_EDITORIAL_REVIEW_2026-12-15.md)

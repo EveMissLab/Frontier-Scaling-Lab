@@ -1,34 +1,14 @@
-import { readFileSync, lstatSync, realpathSync } from 'node:fs';
-import { resolve, relative, isAbsolute } from 'node:path';
-import { createHash } from 'node:crypto';
+import { readTranslationRevision } from './translation-bytes.mjs';
+export { readTranslationRevision, verifyTranslationBytes } from './translation-bytes.mjs';
 import MarkdownIt from 'markdown-it';
 import { paperFor, papers } from './reader-catalog.mjs';
 import { readPaper } from './reader-source.mjs';
 import { registry, translationFor } from './translation-catalog.mjs';
-import { assessTranslation, validateRevision } from './translation-policy.mjs';
+import { assessTranslation } from './translation-policy.mjs';
 import { renderPaper } from './paper-renderer.mjs';
 
 const assert=(ok,message)=>{if(!ok)throw Error(message);};
-const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-function inside(root,path){
-  const r=relative(root,path);
-  return r!==''&&!isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+(process.platform==='win32'?'\\':'/'));
-}
-export function verifyTranslationBytes(record,bytes){
-  assert(Buffer.isBuffer(bytes)&&bytes.length===record.translation.bytes&&sha(bytes)===record.translation.sha256,'translation byte identity mismatch: '+record.id);
-  const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
-  assert(!text.startsWith('\uFEFF')&&!text.includes('\r')&&Buffer.from(text,'utf8').equals(bytes),'translation requires canonical UTF-8 LF bytes');
-  assert(text.startsWith('# '+record.title+'\n'),'translation title mismatch');
-  return text;
-}
-export function readTranslationRevision(record,siteDir=process.cwd()){
-  validateRevision(record,registry.policy);
-  const root=realpathSync(siteDir),folder=realpathSync(resolve(root,'translations')),path=resolve(root,record.path);
-  assert(inside(root,folder)&&inside(folder,path)&&lstatSync(path).isFile()&&inside(folder,realpathSync(path)),'invalid translation file path');
-  const bytes=readFileSync(path);
-  return {record,bytes,text:verifyTranslationBytes(record,bytes)};
-}
 export function readTranslation(id,revision,siteDir=process.cwd()){
   const p=paperFor(id),x=translationFor(p);
   assert(x?.preview_eligible===true&&x.record.revision===revision,'translation unavailable, stale or unselected: '+id);

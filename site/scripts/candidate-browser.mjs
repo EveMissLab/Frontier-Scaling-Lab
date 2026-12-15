@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
 import {buildCandidate,assertExact,candidateServer} from '../src/lib/candidate-site.mjs';
+import {inspectDocument} from './browser-navigation.mjs';
 import {readBundle} from './preview-http.mjs';
 
-export async function exerciseCandidate({cdp,evaluate,press}){
+export async function exerciseCandidate({cdp,evaluate,press,navigate}){
   const built=buildCandidate(),files=readBundle('dist-beta');
   assertExact(built.files,files);
   const {server,origin}=await candidateServer(files);
@@ -16,7 +17,7 @@ export async function exerciseCandidate({cdp,evaluate,press}){
       await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
       for(const p of built.model.routes){
         const url=origin+p.href;
-        await cdp('Page.navigate',{url});
+        await navigate(url);
         let ready=false;
         for(let n=0;n<120;n++){
           if(await evaluate('location.href==='+JSON.stringify(url)+' && document.readyState==="complete"')){
@@ -74,27 +75,19 @@ export async function exerciseCandidate({cdp,evaluate,press}){
     await cdp('Emulation.setScriptExecutionDisabled',{value:true});
     for(const route of ['/search/','/zh/search/']){
       const url=origin+route+'?static=1';
-      await cdp('Page.navigate',{url});
-      let ready=false;
-      for(let n=0;n<100;n++){
-        const {root}=await cdp('DOM.getDocument',{depth:0});
-        if(root.documentURL===url){
-          const query=selector=>cdp('DOM.querySelectorAll',{nodeId:root.nodeId,selector});
-          if((await query('footer')).nodeIds.length){
-            assert.equal((await query('#filter[hidden]')).nodeIds.length,1);
-            const items=(await query('#results li a')).nodeIds;
-            assert.equal(items.length,4);
-            for(const nodeId of items){
-              const {model}=await cdp('DOM.getBoxModel',{nodeId});
-              assert.ok(model.height>0 && model.width>0);
-            }
-            assert.ok((await cdp('Page.getLayoutMetrics')).cssContentSize.width<=321);
-            ready=true;break;
-          }
+      await navigate(url);
+      await inspectDocument(cdp,url,async root=>{
+        const query=selector=>cdp('DOM.querySelectorAll',{nodeId:root.nodeId,selector});
+        assert.equal((await query('footer')).nodeIds.length,1);
+        assert.equal((await query('#filter[hidden]')).nodeIds.length,1);
+        const items=(await query('#results li a')).nodeIds;
+        assert.equal(items.length,4);
+        for(const nodeId of items){
+          const {model}=await cdp('DOM.getBoxModel',{nodeId});
+          assert.ok(model.height>0 && model.width>0);
         }
-        await delay(40);
-      }
-      assert.ok(ready,'missing static search '+route);
+        assert.ok((await cdp('Page.getLayoutMetrics')).cssContentSize.width<=321);
+      });
       staticSearch++;
     }
     console.log(JSON.stringify({stage:'P5B',status:'PASS',candidate_viewports:checked,keyboard,search,staticSearch,screenshots}));

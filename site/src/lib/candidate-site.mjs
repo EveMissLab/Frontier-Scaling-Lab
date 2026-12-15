@@ -52,7 +52,8 @@ export function buildCandidate(s=scope,sources=readCandidates()){
     title:e.title,lead:e.summary,sections:[[e.kind,e.attribution]]}));
   const all=[...shell,...selected];
   const records=all.filter(p=>p.id!=='search').map(p=>({
-    language:p.language,href:p.href,title:p.title,text:[p.lead,...p.sections.flat()].join(' ')
+    language:p.language,href:p.href,title:p.title,
+    passages:[p.lead,...p.sections.map(([heading,body])=>heading+' — '+body)]
   }));
   for(const page of all)add(keyFor(page.href),renderPage(page,shell,records));
   const routes=shell.map(({id,language,href})=>({id,language,href}));

@@ -8,7 +8,7 @@ export async function exerciseCandidate({cdp,evaluate,press}){
   const built=buildCandidate(),files=readBundle('dist-beta');
   assertExact(built.files,files);
   const {server,origin}=await candidateServer(files);
-  let checked=0,keyboard=0,search=0,screenshots=0;
+  let checked=0,keyboard=0,search=0,screenshots=0,staticSearch=0;
   try{
     await cdp('Emulation.setScriptExecutionDisabled',{value:false});
     await cdp('Page.bringToFront');
@@ -61,13 +61,42 @@ export async function exerciseCandidate({cdp,evaluate,press}){
             if(field.getBoundingClientRect().width===0)return [];
             return ['',document.documentElement.lang==='en'?'recursive':'遞迴','rai-gse-00',''].map(value=>{
               field.value=value;field.dispatchEvent(new Event('input'));
-              return document.querySelectorAll('#results li:not([hidden])').length;
+              const results=document.querySelectorAll('#results li:not([hidden])');
+              if(results.length===1 && !results[0].querySelector('p').textContent.toLowerCase().includes(value))return -1;
+              return results.length;
             });
           })()`);
           assert.deepEqual(counts,[4,1,0,4]);search++;
         }
       }
     }
-    console.log(JSON.stringify({stage:'P5B',status:'PASS',candidate_viewports:checked,keyboard,search,screenshots}));
+    await cdp('Emulation.setDeviceMetricsOverride',{width:320,height:800,deviceScaleFactor:1,mobile:false});
+    await cdp('Emulation.setScriptExecutionDisabled',{value:true});
+    for(const route of ['/search/','/zh/search/']){
+      const url=origin+route+'?static=1';
+      await cdp('Page.navigate',{url});
+      let ready=false;
+      for(let n=0;n<100;n++){
+        const {root}=await cdp('DOM.getDocument',{depth:0});
+        if(root.documentURL===url){
+          const query=selector=>cdp('DOM.querySelectorAll',{nodeId:root.nodeId,selector});
+          if((await query('footer')).nodeIds.length){
+            assert.equal((await query('#filter[hidden]')).nodeIds.length,1);
+            const items=(await query('#results li a')).nodeIds;
+            assert.equal(items.length,4);
+            for(const nodeId of items){
+              const {model}=await cdp('DOM.getBoxModel',{nodeId});
+              assert.ok(model.height>0 && model.width>0);
+            }
+            assert.ok((await cdp('Page.getLayoutMetrics')).cssContentSize.width<=321);
+            ready=true;break;
+          }
+        }
+        await delay(40);
+      }
+      assert.ok(ready,'missing static search '+route);
+      staticSearch++;
+    }
+    console.log(JSON.stringify({stage:'P5B',status:'PASS',candidate_viewports:checked,keyboard,search,staticSearch,screenshots}));
   }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 }

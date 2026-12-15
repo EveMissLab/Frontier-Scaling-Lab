@@ -26,7 +26,7 @@ export function renderPage(page,pages,records){
   const actions=cover?`<div class="links">${anchor(local.find(p=>p.id==='research'))}${anchor(local.find(p=>p.id==='methodology'))}</div>`:'';
   const search=page.id==='search';
   const list=search?records.filter(x=>x.language===lang).map((r,i)=>
-    `<li><span class="number">${number(i)} /</span><div><h2><a href="${esc(r.href)}">${esc(r.title)}</a></h2><p>${esc(r.text)}</p></div></li>`).join(''):'';
+    `<li data-passages="${esc(JSON.stringify(r.passages))}"><span class="number">${number(i)} /</span><div><h2><a href="${esc(r.href)}">${esc(r.title)}</a></h2><p>${esc(r.passages[0])}</p></div></li>`).join(''):'';
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>${esc(page.title)} · ASIRight.org</title>

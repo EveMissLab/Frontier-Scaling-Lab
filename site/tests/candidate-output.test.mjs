@@ -72,3 +72,11 @@ test('HTTP probes exercise every withheld preview route and both historical tran
   assert.ok(check.absent>check.excluded_preview);
   assert.equal(check.requests,2*(check.present+check.absent));
 });
+test('search displays short descriptions but can also match individual sections',()=>{
+  const {files}=buildCandidate(),html=files.get('search/index.html').toString();
+  const {records}=get(files,'search/index.json');
+  const research=records.find(r=>r.href==='/research/');
+  assert.ok(research.passages.some(s=>s.includes('Recursive improvement')));
+  assert.match(html,/<p>Each question points to a different way of observing change\.<\/p>/);
+  assert.doesNotMatch(html,/<p>Each question[^<]+Recursive/);
+});

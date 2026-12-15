@@ -136,7 +136,10 @@ export function deskClient(data,deskModel){
   $('undo').onclick=()=>{
     if(!undo)return;
     draft.items.forEach((v,i)=>v.mark=undo[i]);undo=null;changed();
-    reset();go(at);announce('已復原上一批標記，保留審閱意見。');
+    $('filter').value='';selected.clear();
+    const ids=visible();
+    if(ids.length)go(ids.includes(at)?at:ids[0]);else queue();
+    announce('已復原上一批標記，保留審閱意見。');
   };
   $('mark').onchange=()=>{
     draft.items[at].mark=$('mark').value;undo=null;changed();$('filter').value='';queue();advice();

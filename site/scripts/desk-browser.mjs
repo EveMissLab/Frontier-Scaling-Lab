@@ -54,6 +54,7 @@ export async function exerciseDesk({cdp,evaluate,press,navigate}){
     const batch=document.querySelectorAll('.entry .follow').length;
     get('undo').click();
     const undone=document.querySelectorAll('.entry .follow').length;
+    const retained=get('language').value;
     get('all').click();change('find','06','input');
     const clear=get('apply').disabled;
     get('all').click();change('batch','escalate');get('apply').click();
@@ -68,10 +69,10 @@ export async function exerciseDesk({cdp,evaluate,press,navigate}){
     URL.createObjectURL=blob=>{window.savedBlob=blob;return make(blob);};
     document.addEventListener('click',e=>{if(e.target.download)e.preventDefault();},true);
     get('save').click();
-    return {batch,undone,clear,result,empty,text:await window.savedBlob.text()};
+    return {batch,undone,retained,clear,result,empty,text:await window.savedBlob.text()};
   `);
   const {text,...observed}=output;
-  assert.deepEqual(observed,{batch:2,undone:0,clear:true,result:['RAI-GSE-06 · 英文'],empty:true});
+  assert.deepEqual(observed,{batch:2,undone:0,retained:'en',clear:true,result:['RAI-GSE-06 · 英文'],empty:true});
   const draft=model.parse(text);
   assert.deepEqual(draft.items.map(i=>i.mark),['open','open','open','escalate']);
   assert.equal(draft.items[1].action,'fidelity');

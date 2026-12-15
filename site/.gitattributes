@@ -22,3 +22,5 @@ src/lib/desk-*.mjs text eol=lf
 src/lib/desk.css text eol=lf
 src/lib/routing-*.mjs text eol=lf
 src/lib/routing.css text eol=lf
+src/lib/deadline-*.mjs text eol=lf
+src/lib/deadline.css text eol=lf

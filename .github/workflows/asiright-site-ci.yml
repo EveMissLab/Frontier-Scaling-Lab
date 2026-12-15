@@ -68,6 +68,8 @@ jobs:
         run: npm run desk:build
       - name: Verify P5F assignments and rehearse signed returns before dependency installation
         run: npm run routing:check
+      - name: Verify P5G deadlines and offline collaboration before dependency installation
+        run: npm run deadlines:check
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run reader:check
@@ -177,6 +179,22 @@ jobs:
             site/routing-receipts/rehearsal.json
             site/routing-receipts/receipt.json
           if-no-files-found: error
+      - name: Recheck the P5G console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run deadlines:check
+          status=0
+          node scripts/deadlines.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5g-deadlines-${{ matrix.os }}
+          path: |
+            site/deadline-receipts/agenda.json
+            site/deadline-receipts/rehearsal.json
+            site/deadline-receipts/receipt.json
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -196,6 +214,15 @@ jobs:
             site/routing-browser/browser.json
             site/routing-browser/routing-390.png
             site/routing-browser/routing-1280.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5g-browser
+          path: |
+            site/deadline-browser/browser.json
+            site/deadline-browser/deadline-390.png
+            site/deadline-browser/deadline-1280.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
@@ -265,7 +292,11 @@ jobs:
         with:
           pattern: asiright-p5f-routing-*
           path: receipts
-      - name: Compare P5F routing, P5E console and earlier receipts across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5g-deadlines-*
+          path: receipts
+      - name: Compare P5G deadlines, P5F routing, P5E console and earlier receipts across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
@@ -273,6 +304,11 @@ jobs:
           do
             cmp "receipts/asiright-p5f-routing-ubuntu-latest/$name.json" "receipts/asiright-p5f-routing-windows-latest/$name.json"
             sha256sum "receipts/asiright-p5f-routing-ubuntu-latest/$name.json"
+          done
+          for name in agenda rehearsal receipt
+          do
+            cmp "receipts/asiright-p5g-deadlines-ubuntu-latest/$name.json" "receipts/asiright-p5g-deadlines-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5g-deadlines-ubuntu-latest/$name.json"
           done
           for name in Review.html receipt.json
           do

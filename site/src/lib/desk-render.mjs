@@ -4,12 +4,18 @@ import {deskModel} from './desk-model.mjs';
 import {deskClient} from './desk-client.mjs';
 import {routingModel,exampleDirectory} from './routing-model.mjs';
 import {routingClient} from './routing-client.mjs';
+import {deadlineModel} from './deadline-model.mjs';
+import {deadlineClient} from './deadline-client.mjs';
 import {official} from './routing-source.mjs';
 
 export function deskHtml(snapshot){
-  const css=['desk','routing'].map(id=>readFileSync(new URL('./'+id+'.css',import.meta.url),'utf8')).join('\n').replaceAll('\r\n','\n');
+  const css=['desk','routing','deadline'].map(id=>readFileSync(new URL('./'+id+'.css',import.meta.url),'utf8')).join('\n').replaceAll('\r\n','\n');
   const encode=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
-  const mount=`api=>(${routingClient})(api,${encode(official().directory)},${routingModel},${exampleDirectory})`;
+  const mount=`api=>{
+    const args=[api,${encode(official().directory)},${routingModel},${exampleDirectory}];
+    const routes=(${routingClient})(...args),time=(${deadlineClient})(...args,${deadlineModel});
+    return {refresh(){routes.refresh();time.refresh();},real(){routes.real();time.refresh();}};
+  }`;
   const js=(`"use strict";(\n${deskClient}\n)(${encode(snapshot)},${deskModel},${mount});`).replaceAll('\r\n','\n');
   const hash=text=>createHash('sha256').update(text).digest('base64');
   return `<!doctype html>
@@ -32,7 +38,7 @@ export function deskHtml(snapshot){
 </div></header>
 <noscript>這份離線工作臺需要 JavaScript。請用本機瀏覽器開啟完整檔案。</noscript>
 <main class="wrap" id="app" hidden>
-  <section class="intro"><div><div class="kicker">P5F　/　EDITORIAL REVIEW</div>
+  <section class="intro"><div><div class="kicker">P5G　/　EDITORIAL REVIEW</div>
     <h1>雙語審閱工作臺</h1><div id="totals"></div></div>
     <div class="hold"><strong>暫停發布</strong><span id="hold"></span></div>
   </section>
@@ -43,6 +49,50 @@ export function deskHtml(snapshot){
     <div id="issues" aria-label="例外統計"></div>
     <div id="tasks"></div>
     <p>點稿件代號可處理例外。標成「待補件」或「提請裁決」會暫停該稿的分派。待處理按工作項計算，人工處置期間合併為一件。</p>
+  </details>
+  <details id="timing">
+    <summary><strong>協作時程</strong><span id="timeSummary"></span></summary>
+    <div class="timeBar"><span id="timeScope"></span><button id="timeMode">試跑 72 小時</button></div>
+    <div id="timeSetup">
+      <label>審閱時數<input id="workHours" type="number" min="1" max="720" value="48"></label>
+      <label>提前提醒時數<input id="warnHours" type="number" min="0" max="719" value="6"></label>
+      <label>轉最終裁決前時數<input id="graceHours" type="number" min="1" max="168" value="24"></label>
+      <button class="primary" id="timeStart">啟動本批計時</button>
+    </div>
+    <div hidden id="timeDemo">
+      <span>跳至演練時點</span>
+      <button data-hour="42">42 h · 提醒</button><button data-hour="48">48 h · 交編輯</button>
+      <button data-hour="72">72 h · 最終裁決</button><button id="timeReset">重設演練</button>
+    </div>
+    <p id="timeHint"></p>
+    <div id="timeOpen" hidden>
+      <div id="timeStats"></div>
+      <div id="clockTools">
+        <select id="timeRole" aria-label="工作角色"><option value="">全部角色</option>
+          <option value="text">文案</option><option value="rights">使用權</option>
+          <option value="fidelity">獨立譯審</option><option value="editor">編輯</option>
+        </select>
+        <select id="timeWho" aria-label="目前負責人"></select>
+        <label><input type="checkbox" id="timeLate"> 只看逾期</label><small id="timeCount"></small>
+      </div>
+      <div id="timeList" role="region" aria-label="協作工作清單" tabindex="0"></div>
+    </div>
+    <div class="timeFiles"><button id="timeLoad">載入或合併協作檔</button>
+      <input type="file" hidden id="timeFile" accept=".json,application/json" aria-label="載入協作進度">
+      <button id="timeSave" disabled>匯出協作檔</button><small id="timePending"></small>
+    </div>
+    <p id="timePrivacy">協作檔含共用交接理由，不含私人審閱筆記。角色僅供協調，正式決定需另行簽署。頁面開啟時更新，關閉後不發送通知。</p>
+    <div id="timeMessage" role="status"></div>
+    <dialog id="handoff" aria-labelledby="handoffTitle">
+      <h2 id="handoffTitle"></h2><p id="handoffInfo"></p><div id="handoffHistory"></div>
+      <div id="handoffActions">
+        <label>交接動作<select id="handoffVerb"></select></label>
+        <label>共用理由<textarea id="handoffReason" rows="3" maxlength="500" autocomplete="off" spellcheck="false" placeholder="接手時留空。其他動作請填寫理由，不要輸入敏感資料。"></textarea></label>
+      </div>
+      <p role="alert" id="handoffError"></p>
+      <div class="controls"><button id="handoffJump">查看稿件</button><button id="handoffCancel">取消</button>
+        <button id="handoffApply" class="primary">記錄交接</button></div>
+    </dialog>
   </details>
   <div class="layout">
     <aside aria-label="審閱清單">
@@ -90,7 +140,7 @@ export function deskHtml(snapshot){
       </section>
     </section>
   </div>
-  <footer>ASIRight　·　P5F　｜　檔案只在本機處理。匯出為明文 JSON，請妥善保管。工作臺不簽署、不送出、不發布。</footer>
+  <footer>ASIRight　·　P5G　｜　檔案只在本機處理。匯出為明文 JSON，請妥善保管。工作臺不簽署、不送出、不發布。</footer>
 </main>
 <script>${js}</script>
 </body>

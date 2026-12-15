@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "action": "register",
+      "slot": "rai-gse-00/zh-Hant",
+      "revision": 1,
+      "previous_sha256": null,
+      "parent_binding_sha256": null,
+      "subject": {
+        "paper": "rai-gse-00",
+        "id": "rai-gse-00",
+        "language": "zh-Hant",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "version": "v0.1.0",
+        "original_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb",
+        "source_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb",
+        "excerpt_sha256": "139ab3750029750bf27d2811b8bc94e9f3a6ae4b4066f80f8edf76540ab02571",
+        "creators": [
+          "chatgpt"
+        ]
+      }
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "action": "register",
+      "slot": "rai-gse-06/zh-Hant",
+      "revision": 1,
+      "previous_sha256": null,
+      "parent_binding_sha256": null,
+      "subject": {
+        "paper": "rai-gse-06",
+        "id": "rai-gse-06",
+        "language": "zh-Hant",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "version": "v0.7.0",
+        "original_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f",
+        "source_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f",
+        "excerpt_sha256": "7a00da045db4f0fbfe1ec3bc1a97823bfc5d309a565e6b1bf8f17bf1364c7e8a",
+        "creators": [
+          "chatgpt"
+        ]
+      }
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "action": "register",
+      "slot": "rai-gse-00/en",
+      "revision": 1,
+      "previous_sha256": null,
+      "parent_binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "subject": {
+        "paper": "rai-gse-00",
+        "id": "rai-gse-00-en-r2",
+        "language": "en",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "version": "v0.1.0",
+        "original_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb",
+        "source_sha256": "fc60d9f2dfef07969deebf71c0fbb969d99b48f8ba642ed194eca4d84fbfdb53",
+        "excerpt_sha256": "0b5b825dd653b5f723e0a29b2187da26c8f53a59cf408aa773362d725a7597d5",
+        "creators": [
+          "chatgpt",
+          "gpt-6.2"
+        ]
+      }
+    },
+    {
+      "scope": "ASIRight.org/beta/abstract/v1",
+      "action": "register",
+      "slot": "rai-gse-06/en",
+      "revision": 1,
+      "previous_sha256": null,
+      "parent_binding_sha256": "9e92b96565d55a614b770d9b69cc038474e36e982410cb30b194b95ac7eb6ea4",
+      "subject": {
+        "paper": "rai-gse-06",
+        "id": "rai-gse-06-en-r2",
+        "language": "en",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "version": "v0.7.0",
+        "original_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f",
+        "source_sha256": "5b0c0964d38ea0e5f68f457f481d3b39655983cc64f9e4afec85f1fb39ebd7fc",
+        "excerpt_sha256": "67ca1fddcbc2954713786b108f2382287c389d4470a5d3e8b79f1469ce723d74",
+        "creators": [
+          "chatgpt",
+          "gpt-6.2"
+        ]
+      }
+    }
+  ]
+}

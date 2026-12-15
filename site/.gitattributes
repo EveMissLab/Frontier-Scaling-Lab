@@ -16,3 +16,7 @@ public/robots.txt text eol=lf
 release/candidate/* text eol=lf
 release/beta-scope.json text eol=lf
 review/*.json text eol=lf
+
+# Byte-stable offline review scripts and stylesheet.
+src/lib/desk-*.mjs text eol=lf
+src/lib/desk.css text eol=lf

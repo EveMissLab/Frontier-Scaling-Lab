@@ -118,3 +118,7 @@ Run `npm run candidate:build`, then `npm run review:check` and `npm run review:p
 ## P5D · Review decisions and version history
 
 Run `npm run governance:ops -- status` for the four current submissions. After `npm run candidate:build`, run `npm run governance:check` to verify source bindings, prior history, reviewer decisions and the isolation of both editions. [Roles, signed responses, version changes and limits](../docs/asiright/ASIRIGHT_P5D_REVIEW_GOVERNANCE_2026-12-15.md)
+
+## P5E · Offline bilingual review console
+
+Run `npm run candidate:build` and `npm run desk:build` before the combined browser checks. Open `desk-output/Review.html` locally to compare the four summaries, flag exceptions and save a private working draft. `npm run desk:check` verifies the console and its isolation. Keep draft files outside the repository or in the ignored `governance-work/` directory. [Review workflow, limits and unsigned P5D handoff](../docs/asiright/ASIRIGHT_P5E_REVIEW_CONSOLE_2026-12-15.md)

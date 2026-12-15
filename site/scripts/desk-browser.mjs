@@ -23,6 +23,16 @@ export async function exerciseDesk({cdp,evaluate,press,navigate}){
   const widths=[320,390,768,1024,1280];
   const checkWidth=async width=>{
     const size=await run('await document.fonts.ready;return [innerWidth,document.documentElement.scrollWidth]');
+    // Full-page width alone misses a list that extends underneath the comparing pane.
+    const inside=await run(`
+      const region=get("list").getBoundingClientRect();
+      const nodes=[...document.querySelectorAll(".entry, .entry button, .entry .short, .entry .badge")];
+      return nodes.length===16&&nodes.every(n=>{
+        const r=n.getBoundingClientRect();
+        return r.width>0&&r.left>=region.left-1&&r.right<=region.right+1;
+      });
+    `);
+    assert.ok(inside,'queue content exceeds its column at '+width);
     assert.equal(size[0],width);
     assert.ok(size[1]<=width+1,'desk overflow '+size);
   };

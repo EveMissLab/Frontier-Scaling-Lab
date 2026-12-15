@@ -39,10 +39,11 @@ aside>input{margin:14px 0 10px}
 .filters select{flex:1}
 aside label,.text{font-size:14px}
 .text{background:none;border:none;padding:6px 0}
-#list{margin:8px 0 15px;display:grid;gap:7px}
-.entry{gap:5px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+#list{margin:8px 0 15px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.entry{min-width:0;gap:5px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
 .entry button{display:block;text-align:left;flex:1 1 0;background:none;border:none;padding:4px}
 .entry.active{border-color:var(--teal);background:var(--wash);box-shadow:inset 3px 0 var(--teal)}
+.entry .row{gap:4px;flex-wrap:wrap}
 .entry strong{font-size:13px;letter-spacing:.01em}
 .short{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;font-size:14px}
 .badge,.tag{font-size:12px;line-height:1.75;padding:1px 7px;border-radius:5px;white-space:nowrap;background:#eef1f4;color:#475c6c}
@@ -89,7 +90,6 @@ footer{padding:18px 0 28px}
   .layout{grid-template-columns:minmax(0,1fr)}
   .intro,.bar{flex-wrap:wrap;gap:12px}
   #list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .entry{min-width:0}
   .intro{margin:18px 0}
   .bar{padding:12px 0}
   .hold{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-left:10px}

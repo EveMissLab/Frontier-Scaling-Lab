@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import {readBundle,startPreview} from './preview-http.mjs';
 import {checkPolicyFiles} from '../src/lib/beta-preflight.mjs';
-import { mkdtempSync, readFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
+import {makeNavigator,inspectDocument,waitForPage} from './browser-navigation.mjs';
 import { variants } from '../src/lib/site.mjs';
 import { paperFor } from '../src/lib/reader-catalog.mjs';
 const files=readBundle('dist');
@@ -18,14 +19,22 @@ try {
   chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless=new','--hide-scrollbars','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
   let launchError; chrome.on('error',e=>{launchError=e;});
   const portFile=join(profile,'DevToolsActivePort');
-  for(let i=0;i<100&&!existsSync(portFile);i++){if(launchError) throw launchError;if(chrome.exitCode!==null)throw Error('Chrome exited');await delay(100);}
-  const port=readFileSync(portFile,'utf8').split('\n')[0];
-  const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
-  ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+  const endpoint=await waitForPage(()=>{
+    if(launchError)throw launchError;
+    if(chrome.exitCode!==null || chrome.signalCode)throw Error('Chrome exited during startup: '+(chrome.signalCode??chrome.exitCode));
+    try{return readFileSync(portFile,'utf8');}
+    catch(e){if(e.code!=='ENOENT')throw e;return null;}
+  },async port=>{
+    const response=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(2000)});
+    assert.ok(response.ok,'browser target list failed');
+    return response.json();
+  });
+  ws=new WebSocket(endpoint);
   await new Promise((res,rej)=>{ws.addEventListener('open',res,{once:true});ws.addEventListener('error',rej,{once:true});});
   let id=0;const pending=new Map();
-  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}});
+  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);observe(m);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}});
   const cdp=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},10000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});
+  const {navigate,observe}=makeNavigator(cdp);
   const evaluate=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const press=async(key,virtual)=>{
     const params={key,code:key,windowsVirtualKeyCode:virtual,nativeVirtualKeyCode:virtual};
@@ -34,6 +43,7 @@ try {
   };
   let keyboardChecks=0,noScriptChecks=0;
   await cdp('Page.enable');
+  await cdp('Page.setLifecycleEventsEnabled',{enabled:true});
   await cdp('Page.bringToFront');
   const verifyCjk=process.env.ASIRIGHT_CHECK_CJK==='1';
   if(verifyCjk){await cdp('DOM.enable');await cdp('CSS.enable');}
@@ -45,7 +55,7 @@ try {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     for(const item of variants()){
       const url=origin+item.href;
-      await cdp('Page.navigate',{url});
+      await navigate(url);
       let ready=false;
       for(let i=0;i<100;i++){
         if(await evaluate('location.href === '+JSON.stringify(url)+' && document.readyState === "complete"')){ready=true;break;}
@@ -166,14 +176,15 @@ try {
           })()`);
           assert.ok(glyphs,'Chinese glyphs missing or indistinguishable: '+item.href);
           if(verifyCjk){
-            const {root}=await cdp('DOM.getDocument',{depth:0});
-            for(const selector of ['#report-archive-summary h2','#report-archive-summary summary']){
-              const {nodeId}=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector});
-              const {fonts}=await cdp('CSS.getPlatformFontsForNode',{nodeId});
-              const actual=fonts.filter(f=>f.glyphCount>0&&/Noto.*CJK/i.test(f.familyName));
-              assert.ok(actual.length,'Chinese font missing: '+item.href+' '+selector+' '+JSON.stringify(fonts));
-              for(const font of actual)cjkFamilies.add(font.familyName);
-            }
+            await inspectDocument(cdp,await evaluate('location.href'),async root=>{
+              for(const selector of ['#report-archive-summary h2','#report-archive-summary summary']){
+                const {nodeId}=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector});
+                const {fonts}=await cdp('CSS.getPlatformFontsForNode',{nodeId});
+                const actual=fonts.filter(f=>f.glyphCount>0&&/Noto.*CJK/i.test(f.familyName));
+                assert.ok(actual.length,'Chinese font missing: '+item.href+' '+selector+' '+JSON.stringify(fonts));
+                for(const font of actual)cjkFamilies.add(font.familyName);
+              }
+            });
           }
           cjkChecks++;
         }
@@ -203,25 +214,22 @@ try {
   await cdp('Emulation.setScriptExecutionDisabled',{value:true});
   for(const item of variants()){
     const url=origin+item.href;
-    await cdp('Page.navigate',{url});
-    let loaded=false;
-    for(let i=0;i<100;i++){
-      const {root}=await cdp('DOM.getDocument',{depth:0});
-      if(root.documentURL===url){
-        const {nodeId}=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'footer'});
-        if(nodeId){
-          const main=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'main#main-content h1'});
-          assert.ok(main.nodeId,'missing static heading '+url);
-          const {model}=await cdp('DOM.getBoxModel',{nodeId:main.nodeId});
-          assert.ok(model.height>0&&model.width>0,'hidden fallback '+url);
-          const metrics=await cdp('Page.getLayoutMetrics');
-          assert.ok(metrics.cssContentSize.width<=321,'320px overflow '+url+' '+metrics.cssContentSize.width);
-          loaded=true;break;
-        }
-      }
-      await delay(40);
-    }
-    assert.ok(loaded,'no-script fallback '+url);noScriptChecks++;
+    await navigate(url);
+    await inspectDocument(cdp,url,async root=>{
+      const footer=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'footer'});
+      assert.ok(footer.nodeId,'missing static footer '+url);
+      const main=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'main#main-content h1'});
+      assert.ok(main.nodeId,'missing static heading '+url);
+      const {model}=await cdp('DOM.getBoxModel',{nodeId:main.nodeId});
+      assert.ok(model.height>0&&model.width>0,'hidden fallback '+url);
+      const metrics=await cdp('Page.getLayoutMetrics');
+      assert.ok(metrics.cssContentSize.width<=321,'320px overflow '+url+' '+metrics.cssContentSize.width);
+    });
+    noScriptChecks++;
+  }
+  if(process.argv.includes('--with-candidate')){
+    const {exerciseCandidate}=await import('./candidate-browser.mjs');
+    await exerciseCandidate({cdp,evaluate,press,navigate});
   }
   assert.equal(keyboardChecks,checked);
   assert.equal(noScriptChecks,variants().length);

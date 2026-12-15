@@ -12,3 +12,6 @@ observation-receipts/
 .dev.vars*
 .wrangler/
 beta-receipts/
+dist-beta/
+isolation-receipts/
+candidate-browser/

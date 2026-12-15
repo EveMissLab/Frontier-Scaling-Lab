@@ -93,3 +93,20 @@ The offline Python workflow reconstructs the exact historical regression inputs 
 [Beta checks, approval boundaries and rollback procedure](../docs/asiright/ASIRIGHT_P5A_BETA_PREFLIGHT_2026-12-15.md)
 
 The parity job compares the complete build manifest and release decision plus five P4C report receipts byte for byte. The three plain-text files copied from `public/` use LF on both platforms. The comparison uses the original output digests without post-build line-ending conversions.
+
+## P5B isolated beta candidate
+
+The Astro development preview above remains P5A. Its full-text search, research readers, drafts and raw downloads stay in `dist/`. For content-isolation tests, use a full Git checkout and Node 24 in this directory. The following commands work before dependency installation.
+
+```sh
+npm run candidate:build
+npm run candidate:verify
+# Expected exit code 2 for a valid, unpublished candidate
+npm run candidate:release-check
+```
+
+The independent output is `dist-beta/`. `release/beta-scope.json` pins the bilingual interface and explicitly selects zero publication excerpts. A digest selects bytes and conveys no editorial approval. Verification reconstructs the complete expected tree, rejects extra or changed files and checks loopback responses. The internal receipts are in `isolation-receipts/`. A previous output with unexpected contents is preserved for inspection and blocks replacement.
+
+For the combined browser checks, build the P5A preview as above and run `npm run test:browser -- --with-candidate`. CI compares both candidate receipts byte for byte on Linux and Windows. The candidate artifact includes the hidden `.well-known/` directory. Neither build command changes the Worker or publishes a site.
+
+[Selection, exclusions and acceptance procedure](../docs/asiright/ASIRIGHT_P5B_CONTENT_ISOLATION_2026-12-15.md)

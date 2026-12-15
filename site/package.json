@@ -31,6 +31,9 @@
     "reports:inspect": "node scripts/report-inspect.mjs",
     "reports:prepare": "node scripts/report-prepare.mjs",
     "reports:archive": "node scripts/report-archive.mjs",
+    "candidate:build": "node scripts/candidate.mjs --build",
+    "candidate:verify": "node scripts/candidate.mjs --verify",
+    "candidate:release-check": "node scripts/candidate.mjs --require-release",
     "beta:preflight": "node scripts/beta-preflight.mjs",
     "beta:release-check": "node scripts/beta-preflight.mjs --require-release"
   },

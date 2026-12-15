@@ -53,6 +53,8 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - name: Rebuild and compare fixed-source research inventory
         run: npm run inventory:check
+      - name: Build isolated P5B candidate before installing the preview dependencies
+        run: npm run candidate:build
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run reader:check
@@ -87,6 +89,21 @@ jobs:
           name: asiright-p5a-beta-${{ matrix.os }}
           path: site/beta-receipts/
           if-no-files-found: error
+      - name: Recheck candidate after preview build and enforce release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run candidate:verify
+          status=0
+          node scripts/candidate.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5b-isolation-${{ matrix.os }}
+          path: |
+            site/isolation-receipts/manifest.json
+            site/isolation-receipts/receipt.json
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -97,7 +114,20 @@ jobs:
         if: runner.os == 'Linux'
         env:
           ASIRIGHT_CHECK_CJK: '1'
-        run: npm run test:browser
+        run: npm run test:browser -- --with-candidate
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5b-browser
+          path: site/candidate-browser/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5b-candidate
+          path: site/dist-beta/
+          include-hidden-files: true
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && always()
         with:
@@ -118,10 +148,19 @@ jobs:
         with:
           pattern: asiright-p5a-beta-*
           path: receipts
-      - name: Compare the complete build manifest, preview decision and five reports across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5b-isolation-*
+          path: receipts
+      - name: Compare P5B isolation, P5A preview and five reports across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
+          for name in manifest receipt
+          do
+            cmp "receipts/asiright-p5b-isolation-ubuntu-latest/$name.json" "receipts/asiright-p5b-isolation-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5b-isolation-ubuntu-latest/$name.json"
+          done
           for name in contract manifest
           do
             cmp "receipts/asiright-p5a-beta-ubuntu-latest/$name.json" "receipts/asiright-p5a-beta-windows-latest/$name.json"

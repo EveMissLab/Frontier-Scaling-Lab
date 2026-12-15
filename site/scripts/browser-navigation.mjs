@@ -33,3 +33,31 @@ export async function inspectDocument(cdp,url,check){
     }
   }
 }
+
+// A running process can precede both the port file and its first usable page.
+export async function waitForPage(readPort,listTargets,timeout=30000){
+  const deadline=Date.now()+timeout;
+  let stage='port file';
+  do{
+    const match=/^(\d+)\r?\n\/devtools\/browser\/[^\s]+/.exec(readPort()??'');
+    if(match){
+      const port=Number(match[1]);
+      assert.ok(port>0 && port<=65535,'invalid browser port');
+      stage='page target';
+      try{
+        const targets=await listTargets(port);
+        const page=targets.find(t=>t.type==='page' && t.webSocketDebuggerUrl);
+        if(page){
+          const url=new URL(page.webSocketDebuggerUrl);
+          assert.ok(url.origin==='ws://127.0.0.1:'+port,'unexpected browser endpoint');
+          return url.href;
+        }
+      }catch(e){
+        if(!(e instanceof TypeError || e.name==='TimeoutError'))throw e;
+        stage='browser listener';
+      }
+    }
+    await delay(50);
+  }while(Date.now()<deadline);
+  throw Error('browser startup timeout waiting for '+stage);
+}

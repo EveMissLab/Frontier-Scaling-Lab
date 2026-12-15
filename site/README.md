@@ -122,3 +122,7 @@ Run `npm run governance:ops -- status` for the four current submissions. After `
 ## P5E · Offline bilingual review console
 
 Run `npm run candidate:build` and `npm run desk:build` before the combined browser checks. Open `desk-output/Review.html` locally to compare the four summaries, flag exceptions and save a private working draft. `npm run desk:check` verifies the console and its isolation. Keep draft files outside the repository or in the ignored `governance-work/` directory. [Review workflow, limits and unsigned P5D handoff](../docs/asiright/ASIRIGHT_P5E_REVIEW_CONSOLE_2026-12-15.md)
+
+## P5F · Review assignments, exceptions and signed returns
+
+Build the P5E-compatible console with `npm run candidate:build` and `npm run desk:build`. Run `npm run routing:check` for the current plan, signed rehearsal and isolation checks. Use the local console to inspect assignments and record dispositions. A separate CLI stages verified P5D returns in a new private directory. [Workflow, simulation and scope](../docs/asiright/ASIRIGHT_P5F_REVIEW_ROUTING_2026-12-15.md)

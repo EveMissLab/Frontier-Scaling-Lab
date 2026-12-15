@@ -66,6 +66,8 @@ jobs:
         run: npm run governance:check
       - name: Build the standalone P5E review console before dependency installation
         run: npm run desk:build
+      - name: Verify P5F assignments and rehearse signed returns before dependency installation
+        run: npm run routing:check
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run reader:check
@@ -159,6 +161,22 @@ jobs:
             site/desk-output/Review.html
             site/desk-output/receipt.json
           if-no-files-found: error
+      - name: Recheck the P5F console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run routing:check
+          status=0
+          node scripts/routing.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5f-routing-${{ matrix.os }}
+          path: |
+            site/routing-receipts/schedule.json
+            site/routing-receipts/rehearsal.json
+            site/routing-receipts/receipt.json
+          if-no-files-found: error
       - name: Provide Traditional Chinese glyphs for preview screenshots
         if: runner.os == 'Linux'
         run: |
@@ -170,6 +188,15 @@ jobs:
         env:
           ASIRIGHT_CHECK_CJK: '1'
         run: npm run test:browser -- --with-candidate
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5f-browser
+          path: |
+            site/routing-browser/browser.json
+            site/routing-browser/routing-390.png
+            site/routing-browser/routing-1280.png
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:
@@ -234,10 +261,19 @@ jobs:
         with:
           pattern: asiright-p5e-desk-*
           path: receipts
-      - name: Compare P5E console and P5A through P5D receipts across Linux and Windows
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5f-routing-*
+          path: receipts
+      - name: Compare P5F routing, P5E console and earlier receipts across Linux and Windows
         shell: bash
         run: |
           set -euo pipefail
+          for name in schedule rehearsal receipt
+          do
+            cmp "receipts/asiright-p5f-routing-ubuntu-latest/$name.json" "receipts/asiright-p5f-routing-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5f-routing-ubuntu-latest/$name.json"
+          done
           for name in Review.html receipt.json
           do
             cmp "receipts/asiright-p5e-desk-ubuntu-latest/$name" "receipts/asiright-p5e-desk-windows-latest/$name"

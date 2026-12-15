@@ -27,8 +27,8 @@ export function translationChange(current){
     old_sha256:old.translation.sha256,new_sha256:current.translation.sha256};
 }
 
-export function snapshot(){
-  const q=governanceReport(ledger,policy);
+export function snapshot(log=ledger){
+  const q=governanceReport(log,policy);
   assert.equal(q.decision,'HOLD');assert.equal(q.release_authorized,false);
   const rows=proposals.map(excerpt=>{
     const row=q.subjects.find(s=>s.id===excerpt.id);

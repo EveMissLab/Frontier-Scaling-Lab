@@ -1892,6 +1892,339 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "sdieb-01-en-r1",
+      "paper_id": "sdieb-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-01 | Capability Sufficiency, Marginal Value and Effective Intelligence Demand",
+      "path": "translations/en/sdieb-01/r1.md",
+      "download_url": "/papers/sdieb-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-01.md",
+        "version": "v0.1",
+        "sha256": "379a4dbef831d96583dc69c17bd036dc310136e2dd6fa5f464163fab077b2e13"
+      },
+      "translation": {
+        "sha256": "0a0e6ea19e6c81346eeb0eaab83d6f49135a88a6f6f8933a565b6831628845dd",
+        "bytes": 25127,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "379a4dbef831d96583dc69c17bd036dc310136e2dd6fa5f464163fab077b2e13",
+          "translation_sha256": "0a0e6ea19e6c81346eeb0eaab83d6f49135a88a6f6f8933a565b6831628845dd"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-02-en-r1",
+      "paper_id": "sdieb-02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-02 | Intelligence Self-Substitution: Capability Sedimentation, Distillation and Deterministic Computation",
+      "path": "translations/en/sdieb-02/r1.md",
+      "download_url": "/papers/sdieb-02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-02.md",
+        "version": "v0.1",
+        "sha256": "09a5b145c5fc1e91afd66545920da48bcb175b3c964b98c77cdfc0c9c652c643"
+      },
+      "translation": {
+        "sha256": "2d8309a9ea9664a8725ac3837d681316106c33c96db05c8116d4af1df68e3d9e",
+        "bytes": 24532,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "09a5b145c5fc1e91afd66545920da48bcb175b3c964b98c77cdfc0c9c652c643",
+          "translation_sha256": "2d8309a9ea9664a8725ac3837d681316106c33c96db05c8116d4af1df68e3d9e"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-03-en-r1",
+      "paper_id": "sdieb-03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-03 | Demand Rebound, Agent-Generated Demand and Falsification of Intelligence Saturation",
+      "path": "translations/en/sdieb-03/r1.md",
+      "download_url": "/papers/sdieb-03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-03.md",
+        "version": "v0.1",
+        "sha256": "c8da0e67c2e03720332237bb6afb3b82b292314ae1187d867f17e201c46f3878"
+      },
+      "translation": {
+        "sha256": "fbb2059d2d1b75b610eb994ab2639061ee938273f5229ce37e79390527c6b7fd",
+        "bytes": 27421,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "c8da0e67c2e03720332237bb6afb3b82b292314ae1187d867f17e201c46f3878",
+          "translation_sha256": "fbb2059d2d1b75b610eb994ab2639061ee938273f5229ce37e79390527c6b7fd"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-04-en-r1",
+      "paper_id": "sdieb-04",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-04 | Compute Capital Stock, Depreciation, Delivery Lags and Capacity Mismatch",
+      "path": "translations/en/sdieb-04/r1.md",
+      "download_url": "/papers/sdieb-04/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-04.md",
+        "version": "v0.1",
+        "sha256": "d640a1f9a7d78f0f01b98d4b205ac49b6d6191e31a85a249a94d36077936c0fc"
+      },
+      "translation": {
+        "sha256": "f92eadadf2b0edfe2747c59b61d0aba66c43be38f3b88f66819e0d89a6985171",
+        "bytes": 28538,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-04-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "d640a1f9a7d78f0f01b98d4b205ac49b6d6191e31a85a249a94d36077936c0fc",
+          "translation_sha256": "f92eadadf2b0edfe2747c59b61d0aba66c43be38f3b88f66819e0d89a6985171"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-05-en-r1",
+      "paper_id": "sdieb-05",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-05 | Valuation, Capturable Returns and Transmission of Capital-Commitment Stress",
+      "path": "translations/en/sdieb-05/r1.md",
+      "download_url": "/papers/sdieb-05/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-05.md",
+        "version": "v0.1",
+        "sha256": "11871148cd419e2c3a222b5c18f63ed2dd1ca396ad1e8def2ffbfbdcec4585c5"
+      },
+      "translation": {
+        "sha256": "eff83255b9e4a9c5d93fedb23a9fbb162cdf034c4b75c0918d2e9f72311e2f2f",
+        "bytes": 28555,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-05-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "11871148cd419e2c3a222b5c18f63ed2dd1ca396ad1e8def2ffbfbdcec4585c5",
+          "translation_sha256": "eff83255b9e4a9c5d93fedb23a9fbb162cdf034c4b75c0918d2e9f72311e2f2f"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-06-en-r1",
+      "paper_id": "sdieb-06",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-06 | On-Demand Intelligence Intensity Principle: Sufficient Capability Routing, Escalation Reservations and Elastic Supply",
+      "path": "translations/en/sdieb-06/r1.md",
+      "download_url": "/papers/sdieb-06/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-06.md",
+        "version": "v0.1",
+        "sha256": "aa6465f9ff06e6487f39277049f82227ce6cfac88d2912355665e3b03e1b3574"
+      },
+      "translation": {
+        "sha256": "4e6af9c88d6f0f944bce91120e14e5fbe6fa713a13d4622737e759a56d0b9d76",
+        "bytes": 31688,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-06-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "aa6465f9ff06e6487f39277049f82227ce6cfac88d2912355665e3b03e1b3574",
+          "translation_sha256": "4e6af9c88d6f0f944bce91120e14e5fbe6fa713a13d4622737e759a56d0b9d76"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-07-en-r1",
+      "paper_id": "sdieb-07",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-07 | Compute Asset Reincarnation: From AI Providers to Intelligence-Mediated General and High-Performance Computing Providers",
+      "path": "translations/en/sdieb-07/r1.md",
+      "download_url": "/papers/sdieb-07/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-07.md",
+        "version": "v0.1",
+        "sha256": "28c3293f45cc4c9be2db549c993d0c0a8f2566f14b5b326ea1e90df4b2338e97"
+      },
+      "translation": {
+        "sha256": "e23995118f961a5a126de8b53dba81768b87ce8394feb681a17c31581172d5ea",
+        "bytes": 35695,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-07-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "28c3293f45cc4c9be2db549c993d0c0a8f2566f14b5b326ea1e90df4b2338e97",
+          "translation_sha256": "e23995118f961a5a126de8b53dba81768b87ce8394feb681a17c31581172d5ea"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-08-en-r1",
+      "paper_id": "sdieb-08",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-08 | Multi-Scenario Transformation, Stress Testing and Observation Indicators: Bounded Integration from Demand to Capital",
+      "path": "translations/en/sdieb-08/r1.md",
+      "download_url": "/papers/sdieb-08/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-08.md",
+        "version": "v0.1",
+        "sha256": "4b71468641f237748824947a47735ea13ce0f5c5f92ee2f17a71b6bbae6ed777"
+      },
+      "translation": {
+        "sha256": "1b9e04454c9d0cd1be1428e9b22f8441ff5e711e9350b9ec2568852bc44c1944",
+        "bytes": 41502,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-08-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "4b71468641f237748824947a47735ea13ce0f5c5f92ee2f17a71b6bbae6ed777",
+          "translation_sha256": "1b9e04454c9d0cd1be1428e9b22f8441ff5e711e9350b9ec2568852bc44c1944"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-09-en-r1",
+      "paper_id": "sdieb-09",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-09 | Global Audit, Falsification Ledger and Policy–Engineering Boundaries",
+      "path": "translations/en/sdieb-09/r1.md",
+      "download_url": "/papers/sdieb-09/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-09.md",
+        "version": "v0.1",
+        "sha256": "a70cfc06ec9840c1c1e4b97888089ca4ce6e324a291e82017bbb98f1347b69bb"
+      },
+      "translation": {
+        "sha256": "2b9afe5921647525d4e202a984849ea6bf79aca3b79452c74654b76bb9d34f10",
+        "bytes": 25945,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-09-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "a70cfc06ec9840c1c1e4b97888089ca4ce6e324a291e82017bbb98f1347b69bb",
+          "translation_sha256": "2b9afe5921647525d4e202a984849ea6bf79aca3b79452c74654b76bb9d34f10"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

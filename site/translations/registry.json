@@ -2225,6 +2225,228 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "das-arl-02-en-r1",
+      "paper_id": "das-arl-02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Formal Structure and Dynamic Control of the Deep Attention Spectrum: Representation States, Verification Contracts, Value of Exploration, and Stopping Rules",
+      "path": "translations/en/das-arl-02/r1.md",
+      "download_url": "/papers/das-arl-02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_02_Formal_Structure_Dynamic_Control_2026-11-09.md",
+        "version": "v1.0",
+        "sha256": "762206a1f2a08bf46468722b9e04919842c0f78a8f204a7515c3b1dade88d757"
+      },
+      "translation": {
+        "sha256": "8e5a2513354cb761ea2db752a74ae55c99f0f1e5b71007e8e3917cf1877e9722",
+        "bytes": 51670,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "762206a1f2a08bf46468722b9e04919842c0f78a8f204a7515c3b1dade88d757",
+          "translation_sha256": "8e5a2513354cb761ea2db752a74ae55c99f0f1e5b71007e8e3917cf1877e9722"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "das-arl-03-en-r1",
+      "paper_id": "das-arl-03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Intra-Domain Deepening, Cross-Domain Coupling, and Hybrid Expert Routing: Dual-Level Control and Verifiable Mappings for the Deep Attention Spectrum",
+      "path": "translations/en/das-arl-03/r1.md",
+      "download_url": "/papers/das-arl-03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_03_Intra_Domain_Cross_Domain_Hybrid_Expert_Routing_2026-11-09.md",
+        "version": "v1.0",
+        "sha256": "49f2208f9b11db1d4a0f8743a4478951d5b9549820fda04847ce12f50392bf25"
+      },
+      "translation": {
+        "sha256": "b2b287ffcf0f5ff6229abe75f3f290af3979808699fc572a5b42ffffcd053ef2",
+        "bytes": 50847,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "49f2208f9b11db1d4a0f8743a4478951d5b9549820fda04847ce12f50392bf25",
+          "translation_sha256": "b2b287ffcf0f5ff6229abe75f3f290af3979808699fc572a5b42ffffcd053ef2"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "das-arl-04-en-r1",
+      "paper_id": "das-arl-04",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Deep Attention Spectrum Learning and Gradient Adaptation: From Representation Reconstruction to Trainable Autonomous Learning Control",
+      "path": "translations/en/das-arl-04/r1.md",
+      "download_url": "/papers/das-arl-04/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_04_Learning_Methodology_Gradient_Adaptation_2026-11-09.md",
+        "version": "v1.0",
+        "sha256": "c477733c4fb3578e73bbb728a9979d31b303cf7ed821d2f42c5cd4ab4c735115"
+      },
+      "translation": {
+        "sha256": "669e900c088342242e794de216845aeec8fa94d10cfcc915c0769886c07b522f",
+        "bytes": 51939,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-04-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "c477733c4fb3578e73bbb728a9979d31b303cf7ed821d2f42c5cd4ab4c735115",
+          "translation_sha256": "669e900c088342242e794de216845aeec8fa94d10cfcc915c0769886c07b522f"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "das-arl-05-en-r1",
+      "paper_id": "das-arl-05",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Learning Spectrum Ledger, Representation Trajectories and Neural Network Coupling: Observability, Provenance and Causal Identification in Deep Attention Spectrum Learning",
+      "path": "translations/en/das-arl-05/r1.md",
+      "download_url": "/papers/das-arl-05/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_05_Learning_Spectrum_Ledger_Representation_Trajectories_Neural_Coupling_2026-11-09.md",
+        "version": "v1.0",
+        "sha256": "ed97f663f849bc148fa4e5de6fcfe3eac1240bf8b64e50889ebd82bb898de1b1"
+      },
+      "translation": {
+        "sha256": "a909a92b5a8c1105c29079598401c5e072df49fed6495e2afdd5e3f49cf4f880",
+        "bytes": 51152,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-05-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "ed97f663f849bc148fa4e5de6fcfe3eac1240bf8b64e50889ebd82bb898de1b1",
+          "translation_sha256": "a909a92b5a8c1105c29079598401c5e072df49fed6495e2afdd5e3f49cf4f880"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "das-arl-06-en-r1",
+      "paper_id": "das-arl-06",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Validating Deep Attention Spectrum: Budget-Matched Experiments, Failure Attribution, Cost Boundaries, and Falsifiable Indicators",
+      "path": "translations/en/das-arl-06/r1.md",
+      "download_url": "/papers/das-arl-06/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_06_Validation_Benefits_Cost_Boundaries_2026-11-09.md",
+        "version": "v1.0",
+        "sha256": "37ba5f12cee0cb263450de9f99ca4f47b2bb891daeeaab8b71d9be6ce9df8e2d"
+      },
+      "translation": {
+        "sha256": "8f530164bfbd2b711670c4e0946962234a9222b028d800004330150c883ca8fe",
+        "bytes": 54097,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-06-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "37ba5f12cee0cb263450de9f99ca4f47b2bb891daeeaab8b71d9be6ce9df8e2d",
+          "translation_sha256": "8f530164bfbd2b711670c4e0946962234a9222b028d800004330150c883ca8fe"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "das-arl-sup-01-en-r1",
+      "paper_id": "das-arl-sup-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DAS-ARL Supplement 01: Representational Re-mining of Real and Synthetic Training Data",
+      "path": "translations/en/das-arl-sup-01/r1.md",
+      "download_url": "/papers/das-arl-sup-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_SUP_01_Synthetic_Data_Representational_Remining_2026-11-09.md",
+        "version": "v0.2.0",
+        "sha256": "301546bec7d1738bd9ecfcc064b374c9ef1f5be78635345c741724783742d699"
+      },
+      "translation": {
+        "sha256": "69f48c9cc7dbe2d08918b2588dd168db8a2d033eb42d67b35abf79812b447bbb",
+        "bytes": 34975,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-sup-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "301546bec7d1738bd9ecfcc064b374c9ef1f5be78635345c741724783742d699",
+          "translation_sha256": "69f48c9cc7dbe2d08918b2588dd168db8a2d033eb42d67b35abf79812b447bbb"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

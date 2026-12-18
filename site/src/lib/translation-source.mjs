@@ -19,7 +19,8 @@ export function readTranslation(id,revision,siteDir=process.cwd()){
   return {...draft,paper:p,state:x.state,original,fidelity};
 }
 function structure(text){
-  const md=new MarkdownIt({html:false,linkify:false}),tokens=md.parse(text,{});
+  const body=(text.startsWith('---\n')||text.startsWith('---\r\n'))?text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,''):text;
+  const md=new MarkdownIt({html:false,linkify:false}),tokens=md.parse(body,{});
   const code=[],tables=[],headings=[];let table=null,row=null,cell=null;
   function scan(t){
     if(t.type==='code_inline'||t.type==='code_block'||t.type==='fence')code.push({type:t.type,info:t.info??'',content:t.content});

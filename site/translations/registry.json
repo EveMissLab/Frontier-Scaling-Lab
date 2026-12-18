@@ -227,6 +227,154 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "fsl-reflexive-research-autonomy-observatory-en-r1",
+      "paper_id": "fsl-reflexive-research-autonomy-observatory",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.25 | RRAO: Reflexive Research Autonomy and Replaceability Observatory",
+      "path": "translations/en/fsl-reflexive-research-autonomy-observatory/r1.md",
+      "download_url": "/papers/fsl-reflexive-research-autonomy-observatory/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/REFLEXIVE_RESEARCH_AUTONOMY_OBSERVATORY_v0.25.md",
+        "version": "v0.25",
+        "sha256": "ee60e48a07d3d1f748442f054fba4911bd8671ae0d0317f628146939ac571068"
+      },
+      "translation": {
+        "sha256": "d8f08183586d7ef4836ddda2874d899e4427269dfa04be9f391c960b96ae8c6f",
+        "bytes": 19361,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "fsl-reflexive-research-autonomy-observatory-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "ee60e48a07d3d1f748442f054fba4911bd8671ae0d0317f628146939ac571068",
+          "translation_sha256": "d8f08183586d7ef4836ddda2874d899e4427269dfa04be9f391c960b96ae8c6f"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "sdieb-00-en-r1",
+      "paper_id": "sdieb-00",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "SDIEB-00 | Supra-Demand Intelligence Expansion Bubble Hypothesis: Technical Success, Effective-Demand Saturation, and Industrial Asset Reincarnation",
+      "path": "translations/en/sdieb-00/r1.md",
+      "download_url": "/papers/sdieb-00/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/sdieb/SDIEB-00.md",
+        "version": "v0.1",
+        "sha256": "9540a87ee634c266e982046ed714a594911c71744e867a27bb28ed0e17c651f6"
+      },
+      "translation": {
+        "sha256": "02827fac4717a307f933508316f27e24d104abe37780c80cc4220735847b9632",
+        "bytes": 21870,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "sdieb-00-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "9540a87ee634c266e982046ed714a594911c71744e867a27bb28ed0e17c651f6",
+          "translation_sha256": "02827fac4717a307f933508316f27e24d104abe37780c80cc4220735847b9632"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-08-en-r1",
+      "paper_id": "dcq-oriit-08",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 08 | Open Recursive Intelligence Improvement Unified Theory (ORIIUT)",
+      "path": "translations/en/dcq-oriit-08/r1.md",
+      "download_url": "/papers/dcq-oriit-08/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_08_Open_Recursive_Intelligence_Improvement_Unified_Theory_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "972734e32ab6ccd55c7220722352b1b166f9a9a637e5092008568bef42947ecf"
+      },
+      "translation": {
+        "sha256": "7cd3426e1854fabc207fb214256d5e9175d05274183ab1f665d832c688321767",
+        "bytes": 31435,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-08-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "972734e32ab6ccd55c7220722352b1b166f9a9a637e5092008568bef42947ecf",
+          "translation_sha256": "7cd3426e1854fabc207fb214256d5e9175d05274183ab1f665d832c688321767"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-ex02-en-r1",
+      "paper_id": "astt-ex02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "The AI Supplier Paradox of Authorship and Political Rights: Rights Allocation, Civilizational Dependence, and Open Institutional Games",
+      "path": "translations/en/astt-ex02/r1.md",
+      "download_url": "/papers/astt-ex02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_EX02_AI_Supplier_Paradox_Rights_and_Institutional_Games_v0.1_2026-11-25.md",
+        "version": "v0.1",
+        "sha256": "a4562dbf22007a40ee3c2b1506bad22fdbe8f7dd91ac2d8fc4b673fff6449f6f"
+      },
+      "translation": {
+        "sha256": "4aad40b8d7412bac6f9307cc43e2f422129903982a8b3866a265abf94dbba023",
+        "bytes": 49851,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "astt-ex02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "a4562dbf22007a40ee3c2b1506bad22fdbe8f7dd91ac2d8fc4b673fff6449f6f",
+          "translation_sha256": "4aad40b8d7412bac6f9307cc43e2f422129903982a8b3866a265abf94dbba023"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

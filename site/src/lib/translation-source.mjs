@@ -37,7 +37,7 @@ function structure(text){
     if(t.type==='table_close')table=null;
     scan(t);
   }
-  const references=[...text.matchAll(/https?:\/\/[^\s<>()[\]`"'，。；、！？：（）【】《》「」『』]+/g)].map(x=>x[0].replace(/[.,;:]+$/,''));
+  const references=[...body.matchAll(/https?:\/\/[^\s<>()[\]`"'，。；、！？：（）【】《》「」『』]+/g)].map(x=>x[0].replace(/[.,;:]+$/,''));
   return {code,tables,headings,references};
 }
 export function compareTranslation(original,draft,sourceTitle,draftTitle){

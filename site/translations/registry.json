@@ -375,6 +375,191 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "drc-01-en-r1",
+      "paper_id": "drc-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Deep Representation Conjecture I: Multiscale Representational Fields, Observer-Relative Units, and Dynamic Geometry",
+      "path": "translations/en/drc-01/r1.md",
+      "download_url": "/papers/drc-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DRC_01_Multiscale_Representation_Field_and_Observer_2026-11-10.md",
+        "version": "v0.1.0",
+        "sha256": "1e1dab85fe2cbbe3844521f990f4138a041958da0f0076765e65da63c91d5353"
+      },
+      "translation": {
+        "sha256": "24bd8b4319a78aad8f4fd014b48e02e0aaecb5b55cfaf6e3a403d6cca5d805af",
+        "bytes": 15526,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "drc-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "1e1dab85fe2cbbe3844521f990f4138a041958da0f0076765e65da63c91d5353",
+          "translation_sha256": "24bd8b4319a78aad8f4fd014b48e02e0aaecb5b55cfaf6e3a403d6cca5d805af"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "drc-02-en-r1",
+      "paper_id": "drc-02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Deep Representation Conjecture II: A Time-Budget and Repeated-Reasoning Answer Protocol",
+      "path": "translations/en/drc-02/r1.md",
+      "download_url": "/papers/drc-02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DRC_02_Temporal_Reasoning_Repeated_Answer_Protocol_2026-11-10.md",
+        "version": "v0.1.0",
+        "sha256": "f9d8244b5a3759b8a39c7219bec4d2446a19da909a5df3a817ab88b6a90d86af"
+      },
+      "translation": {
+        "sha256": "170f4b2c6ecedf849b8b8fd046bc7a802a91882bba4f47481514798832dc7c38",
+        "bytes": 19366,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "drc-02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "f9d8244b5a3759b8a39c7219bec4d2446a19da909a5df3a817ab88b6a90d86af",
+          "translation_sha256": "170f4b2c6ecedf849b8b8fd046bc7a802a91882bba4f47481514798832dc7c38"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "drc-03-en-r1",
+      "paper_id": "drc-03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Deep Representation Conjecture III: Geometric Identification, Causal Tests, and Evidence Boundaries of Representational Field Dynamics",
+      "path": "translations/en/drc-03/r1.md",
+      "download_url": "/papers/drc-03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DRC_03_Geometric_Identification_and_Evidence_Boundaries_2026-11-10.md",
+        "version": "v0.1.0",
+        "sha256": "ff9140ed10bd1e5b780eff4393f8c9c1e48dc9ec0dba9141661cf477bf6c1e89"
+      },
+      "translation": {
+        "sha256": "dd05bdb4bf74045834682fcc4a086e48fe0d86f3271d02350e2dcc0e8c3e26f3",
+        "bytes": 18009,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "drc-03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "ff9140ed10bd1e5b780eff4393f8c9c1e48dc9ec0dba9141661cf477bf6c1e89",
+          "translation_sha256": "dd05bdb4bf74045834682fcc4a086e48fe0d86f3271d02350e2dcc0e8c3e26f3"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "drc-sup-01-en-r1",
+      "paper_id": "drc-sup-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DRC Supplement 01: Global Phase Space, Representational Field States, Observer Projections and Reasoning Trajectories",
+      "path": "translations/en/drc-sup-01/r1.md",
+      "download_url": "/papers/drc-sup-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DRC_SUP_01_Global_Phase_Space_2026-11-10.md",
+        "version": "v0.1.0",
+        "sha256": "6613c83bae86d2b019c33ae57c312de450b7c52de79aafe4dc0e283220e6677d"
+      },
+      "translation": {
+        "sha256": "d3441384ad404e25bfc37d62b1c44d283191e17ca5d28a7d6e9e4eb0dc79b4ff",
+        "bytes": 20232,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "drc-sup-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "6613c83bae86d2b019c33ae57c312de450b7c52de79aafe4dc0e283220e6677d",
+          "translation_sha256": "d3441384ad404e25bfc37d62b1c44d283191e17ca5d28a7d6e9e4eb0dc79b4ff"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "das-arl-01-en-r1",
+      "paper_id": "das-arl-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Deep Attention Spectrum: Repeated Information, Representational Reconstruction, and Autonomous Understanding Control",
+      "path": "translations/en/das-arl-01/r1.md",
+      "download_url": "/papers/das-arl-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/das_arl/DAS_ARL_01_Deep_Attention_Spectrum_Foundations_2026-11-09.md",
+        "version": "v1.0",
+        "sha256": "40812f25423730e48bb8befde8b46417fb5142fbb4de3ddeac4d9610fc1d7078"
+      },
+      "translation": {
+        "sha256": "620f9748511ad56ae8aaea25b22a2b37b7ff7df76b7e1ecb548be62e08d89ced",
+        "bytes": 33498,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "das-arl-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "40812f25423730e48bb8befde8b46417fb5142fbb4de3ddeac4d9610fc1d7078",
+          "translation_sha256": "620f9748511ad56ae8aaea25b22a2b37b7ff7df76b7e1ecb548be62e08d89ced"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

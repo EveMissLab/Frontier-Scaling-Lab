@@ -856,6 +856,376 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "rai-gse-10-en-r1",
+      "paper_id": "rai-gse-10",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-10 | Multi-Step Semantic Mappings, Path Consistency, and Irreversible Information Loss",
+      "path": "translations/en/rai-gse-10/r1.md",
+      "download_url": "/papers/rai-gse-10/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_10_Multistep_Semantic_Path_Consistency_v1.1_2026-12-13.md",
+        "version": "v1.1",
+        "sha256": "9f9f4df433bf5c115de3d5238cae1e5ee47684379f3c5d26ab1ad5d0a0b76e6c"
+      },
+      "translation": {
+        "sha256": "85ae5b7c25ff86f8fe8ddc97ba52e75a10ccc19dbdb9ea9992fa3cfc0aa605ad",
+        "bytes": 8494,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-10-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "9f9f4df433bf5c115de3d5238cae1e5ee47684379f3c5d26ab1ad5d0a0b76e6c",
+          "translation_sha256": "85ae5b7c25ff86f8fe8ddc97ba52e75a10ccc19dbdb9ea9992fa3cfc0aa605ad"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-11-en-r1",
+      "paper_id": "rai-gse-11",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-11 | Multi-Target Preservation, Cognitive Compression Blind Spots, and Information-Retention Certificates",
+      "path": "translations/en/rai-gse-11/r1.md",
+      "download_url": "/papers/rai-gse-11/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_11_Multi_Target_Compression_Blind_Spots_v1.2_2026-12-13.md",
+        "version": "v1.2",
+        "sha256": "efc2bfc2db66d4e6f7bd2a61a1f2d7194c4462de923be06d3c0ff961dafd4ac3"
+      },
+      "translation": {
+        "sha256": "e01e57b4ba2e471ff34639c6fb8c2b0e8868e3e48e1c0e2538e86f7ac5cbd0e4",
+        "bytes": 8935,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-11-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "efc2bfc2db66d4e6f7bd2a61a1f2d7194c4462de923be06d3c0ff961dafd4ac3",
+          "translation_sha256": "e01e57b4ba2e471ff34639c6fb8c2b0e8868e3e48e1c0e2538e86f7ac5cbd0e4"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-12-en-r1",
+      "paper_id": "rai-gse-12",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-12 | Finite Precision, Observational Perturbations, and Robust Information Reconstruction",
+      "path": "translations/en/rai-gse-12/r1.md",
+      "download_url": "/papers/rai-gse-12/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_12_Finite_Precision_and_Robust_Reconstruction_v1.3_2026-12-13.md",
+        "version": "v1.3",
+        "sha256": "15b5ad0f5e2b6cb0082deb1fa69b81a208f01c3763de9cac42f9b6f596866bdc"
+      },
+      "translation": {
+        "sha256": "92e26d6161e78b2b3678f689ab647ad780e8d50f525f63d51f768d0a8906dc39",
+        "bytes": 7456,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-12-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "15b5ad0f5e2b6cb0082deb1fa69b81a208f01c3763de9cac42f9b6f596866bdc",
+          "translation_sha256": "92e26d6161e78b2b3678f689ab647ad780e8d50f525f63d51f768d0a8906dc39"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-13-en-r1",
+      "paper_id": "rai-gse-13",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-13 | Joint Observation Error, Common Shifts, and Coupled Uncertainty",
+      "path": "translations/en/rai-gse-13/r1.md",
+      "download_url": "/papers/rai-gse-13/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_13_Joint_Observation_Error_v1.4_2026-12-13.md",
+        "version": "v1.4",
+        "sha256": "aa61354fed94e6557f88efa6d2c0cf9fc2e4c12f0fb76326d8d465d747da44d2"
+      },
+      "translation": {
+        "sha256": "ef8bd993c9c7f8d60cbcf62ccfcefe542283dec217e518077e5f4b09b08aebd4",
+        "bytes": 8185,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-13-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "aa61354fed94e6557f88efa6d2c0cf9fc2e4c12f0fb76326d8d465d747da44d2",
+          "translation_sha256": "ef8bd993c9c7f8d60cbcf62ccfcefe542283dec217e518077e5f4b09b08aebd4"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-14-en-r1",
+      "paper_id": "rai-gse-14",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-14 | Uncertain Error Contracts, Compatible Model Families, and Outer Evidence Envelopes",
+      "path": "translations/en/rai-gse-14/r1.md",
+      "download_url": "/papers/rai-gse-14/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_14_Uncertain_Error_Model_Families_v1.5_2026-12-13.md",
+        "version": "v1.5",
+        "sha256": "0dafc3ac998987dc5cd9e921ca9eff5bb125da3f931301d50aa9ee6502101b8b"
+      },
+      "translation": {
+        "sha256": "2426e27a24b8502e9f7eb9de1fdfcf1b51eb6dd47155f18454868886c1c5947b",
+        "bytes": 7345,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-14-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "0dafc3ac998987dc5cd9e921ca9eff5bb125da3f931301d50aa9ee6502101b8b",
+          "translation_sha256": "2426e27a24b8502e9f7eb9de1fdfcf1b51eb6dd47155f18454868886c1c5947b"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-15-en-r1",
+      "paper_id": "rai-gse-15",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-15 | Model-Family Evidence Conditioning and Historical Counterexample Revalidation",
+      "path": "translations/en/rai-gse-15/r1.md",
+      "download_url": "/papers/rai-gse-15/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_15_Model_Family_Conditioning_v1.6_2026-12-13.md",
+        "version": "v1.6",
+        "sha256": "86dc86e64d25a8e59918da08916665469425b2a3c8f155bf22f9b4f52e6b3a2d"
+      },
+      "translation": {
+        "sha256": "4c6d745449a1067b1397c9c0d52e49f0393e18ccfef9453df920af8f66cbf33c",
+        "bytes": 8345,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-15-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "86dc86e64d25a8e59918da08916665469425b2a3c8f155bf22f9b4f52e6b3a2d",
+          "translation_sha256": "4c6d745449a1067b1397c9c0d52e49f0393e18ccfef9453df920af8f66cbf33c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-16-en-r1",
+      "paper_id": "rai-gse-16",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-16 | Non-Monotonic Evidence Revision and Verifiable Restoration of Historical Models",
+      "path": "translations/en/rai-gse-16/r1.md",
+      "download_url": "/papers/rai-gse-16/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_16_Nonmonotonic_Evidence_Revision_v1.7_2026-12-13.md",
+        "version": "v1.7",
+        "sha256": "0bc3157b2094def4f99042a6badc06757ced2d470f482660e19e75aeac3ca79f"
+      },
+      "translation": {
+        "sha256": "f36341953c4bce94a1ad653748b5d847b9a0697b431092e7bd81382edfadf275",
+        "bytes": 7946,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-16-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "0bc3157b2094def4f99042a6badc06757ced2d470f482660e19e75aeac3ca79f",
+          "translation_sha256": "f36341953c4bce94a1ad653748b5d847b9a0697b431092e7bd81382edfadf275"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-17-en-r1",
+      "paper_id": "rai-gse-17",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-17 | Explainable Model Exclusion and Restoration Dependency Certificates",
+      "path": "translations/en/rai-gse-17/r1.md",
+      "download_url": "/papers/rai-gse-17/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_17_Relative_Exclusion_and_Restoration_v1.8_2026-12-13.md",
+        "version": "v1.8",
+        "sha256": "acad48ee73899e26ff384aecf377743e76618f9b2487a0d1a5aae6e53e26f810"
+      },
+      "translation": {
+        "sha256": "9d75ce5d7e96b417d83b7eb621efa38e174558679f1946f681f2912816e1092f",
+        "bytes": 7828,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-17-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "acad48ee73899e26ff384aecf377743e76618f9b2487a0d1a5aae6e53e26f810",
+          "translation_sha256": "9d75ce5d7e96b417d83b7eb621efa38e174558679f1946f681f2912816e1092f"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-18-en-r1",
+      "paper_id": "rai-gse-18",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-18 | Layered Background Assumptions, Source Dependence, and Compatibility Explanations",
+      "path": "translations/en/rai-gse-18/r1.md",
+      "download_url": "/papers/rai-gse-18/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_18_Layered_Assumptions_and_Source_Dependence_v1.9_2026-12-13.md",
+        "version": "v1.9",
+        "sha256": "8d6bfcb896a4e9c7bfd43391da7e699e5c2d4f83d9b8f64cd38078b8622041ed"
+      },
+      "translation": {
+        "sha256": "d4b5113ce1334e6c8d4025230fe93461545b7ee76e0f6a291afed43ac7eeac45",
+        "bytes": 7274,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-18-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "8d6bfcb896a4e9c7bfd43391da7e699e5c2d4f83d9b8f64cd38078b8622041ed",
+          "translation_sha256": "d4b5113ce1334e6c8d4025230fe93461545b7ee76e0f6a291afed43ac7eeac45"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-19-en-r1",
+      "paper_id": "rai-gse-19",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-19 | Overlapping Knowledge Provenance and Derived-Evidence Dependency Auditing",
+      "path": "translations/en/rai-gse-19/r1.md",
+      "download_url": "/papers/rai-gse-19/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_19_Overlapping_Source_Provenance_v2.0_2026-12-13.md",
+        "version": "v2.0",
+        "sha256": "b26141e26637d974b21af84fd59047ad1147bf924028b3b64abc2b699d1a20e2"
+      },
+      "translation": {
+        "sha256": "e49e711799478c63f49897d62a9d570fffe8732a3df80e1941df9783432569aa",
+        "bytes": 7801,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-19-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "b26141e26637d974b21af84fd59047ad1147bf924028b3b64abc2b699d1a20e2",
+          "translation_sha256": "e49e711799478c63f49897d62a9d570fffe8732a3df80e1941df9783432569aa"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

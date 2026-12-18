@@ -1226,6 +1226,672 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "rai-gse-20-en-r1",
+      "paper_id": "rai-gse-20",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-20 | Uncertain Source Identity and Possible Co-Source Worlds",
+      "path": "translations/en/rai-gse-20/r1.md",
+      "download_url": "/papers/rai-gse-20/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_20_Uncertain_Source_Identity_v2.1_2026-12-13.md",
+        "version": "v2.1",
+        "sha256": "931e19e97080ba4dbb0d18ab4bb33a8c3e95e323b23bfbb9a22dca7503e9d691"
+      },
+      "translation": {
+        "sha256": "fa06a70ec931962c90e551e9c4298f32f73256c058382924c49abc6bf98a2f59",
+        "bytes": 8475,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-20-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "931e19e97080ba4dbb0d18ab4bb33a8c3e95e323b23bfbb9a22dca7503e9d691",
+          "translation_sha256": "fa06a70ec931962c90e551e9c4298f32f73256c058382924c49abc6bf98a2f59"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-21-en-r1",
+      "paper_id": "rai-gse-21",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-21 | Source-Identity Contract Revisions and Possible-World Re-Verification",
+      "path": "translations/en/rai-gse-21/r1.md",
+      "download_url": "/papers/rai-gse-21/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_21_Source_Identity_Revision_History_v2.2_2026-12-13.md",
+        "version": "v2.2",
+        "sha256": "ff3cc7ca55d595f033abf17fa345d4dbdd5369b3249288175908d8326c798bc4"
+      },
+      "translation": {
+        "sha256": "83204d50f704554a1acafae113839f8a303358f1b5a5f68eaf3aafa1a9ebb444",
+        "bytes": 8990,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-21-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "ff3cc7ca55d595f033abf17fa345d4dbdd5369b3249288175908d8326c798bc4",
+          "translation_sha256": "83204d50f704554a1acafae113839f8a303358f1b5a5f68eaf3aafa1a9ebb444"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-22-en-r1",
+      "paper_id": "rai-gse-22",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-22 | Cross-Identity Scenario Claim Auditing and Uncertainty Certificates",
+      "path": "translations/en/rai-gse-22/r1.md",
+      "download_url": "/papers/rai-gse-22/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_22_Cross_Identity_Claim_Audit_v2.3_2026-12-14.md",
+        "version": "v2.3",
+        "sha256": "87d689391aab98e38918e5f33e5ea8d1e6db11340ddb2aa5036e626c16f1500c"
+      },
+      "translation": {
+        "sha256": "669aea2ff9ea122ab89fae2fb280c9d1a0a6d2327b4f9958afe385c717994bdf",
+        "bytes": 6188,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-22-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "87d689391aab98e38918e5f33e5ea8d1e6db11340ddb2aa5036e626c16f1500c",
+          "translation_sha256": "669aea2ff9ea122ab89fae2fb280c9d1a0a6d2327b4f9958afe385c717994bdf"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-23-en-r1",
+      "paper_id": "rai-gse-23",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-23 | Historical Claim Validity Domains and Counterexample Re-Verification",
+      "path": "translations/en/rai-gse-23/r1.md",
+      "download_url": "/papers/rai-gse-23/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_23_Historical_Claim_Domains_v2.4_2026-12-14.md",
+        "version": "v2.4",
+        "sha256": "e5fa017bc2b1dc54fe1d71764cbd26d5bf02de1083ed132d7efc9487f246cb88"
+      },
+      "translation": {
+        "sha256": "29bfc0d6f3e82bbd26a96842d840f8a2ce16d40475907ca9a920b8ef5b1c8278",
+        "bytes": 6866,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-23-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "e5fa017bc2b1dc54fe1d71764cbd26d5bf02de1083ed132d7efc9487f246cb88",
+          "translation_sha256": "29bfc0d6f3e82bbd26a96842d840f8a2ce16d40475907ca9a920b8ef5b1c8278"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-24-en-r1",
+      "paper_id": "rai-gse-24",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-24 | Joint Validity Domains of Multiple Claims and Quantifier Separation",
+      "path": "translations/en/rai-gse-24/r1.md",
+      "download_url": "/papers/rai-gse-24/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_24_Joint_Claim_Domains_v2.5_2026-12-14.md",
+        "version": "v2.5",
+        "sha256": "a2f2c532985a13e5d006b9864600442a57ae5721c154a50ead754d8dfd8baed9"
+      },
+      "translation": {
+        "sha256": "4b0b968116c330f08fbfb56f46b65d2ad7487fa4eedce1960a068ae25d09ddf9",
+        "bytes": 7283,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-24-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "a2f2c532985a13e5d006b9864600442a57ae5721c154a50ead754d8dfd8baed9",
+          "translation_sha256": "4b0b968116c330f08fbfb56f46b65d2ad7487fa4eedce1960a068ae25d09ddf9"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-25-en-r1",
+      "paper_id": "rai-gse-25",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-25 | Logical Implication, Equivalence, and Counterexample Certificates for Knowledge Claims",
+      "path": "translations/en/rai-gse-25/r1.md",
+      "download_url": "/papers/rai-gse-25/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_25_Claim_Implication_and_Equivalence_v2.6_2026-12-14.md",
+        "version": "v2.6",
+        "sha256": "99d8dcc6c8778dd20567fdb00b862dfa1ccad01b6f6fa5a7ab51b8c14aab6e3a"
+      },
+      "translation": {
+        "sha256": "5a1832f0b6fabaf6c9a4dfeaa665969e432a43c76767fa93e9f693f24fefe284",
+        "bytes": 6655,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-25-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "99d8dcc6c8778dd20567fdb00b862dfa1ccad01b6f6fa5a7ab51b8c14aab6e3a",
+          "translation_sha256": "5a1832f0b6fabaf6c9a4dfeaa665969e432a43c76767fa93e9f693f24fefe284"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-26-en-r1",
+      "paper_id": "rai-gse-26",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-26 | Dynamic Logical Implication, Historical Counterexamples, and Knowledge-Relation Failure",
+      "path": "translations/en/rai-gse-26/r1.md",
+      "download_url": "/papers/rai-gse-26/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_26_Dynamic_Claim_Relations_v2.7_2026-12-14.md",
+        "version": "v2.7",
+        "sha256": "7f4363a23d64791959a77c0ffb03bfc1763c09fd50ccd444e2b9803ea959a282"
+      },
+      "translation": {
+        "sha256": "6dda04a02c6bbebcf9c7d6a82219ba2bfbb3e53bbda0beb126a42127f268cf4c",
+        "bytes": 8054,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-26-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "7f4363a23d64791959a77c0ffb03bfc1763c09fd50ccd444e2b9803ea959a282",
+          "translation_sha256": "6dda04a02c6bbebcf9c7d6a82219ba2bfbb3e53bbda0beb126a42127f268cf4c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-27-en-r1",
+      "paper_id": "rai-gse-27",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-27 | Multi-Premise Conjunctive Implication and Quantifier Counterexamples",
+      "path": "translations/en/rai-gse-27/r1.md",
+      "download_url": "/papers/rai-gse-27/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_27_Conjunctive_Implication_v2.8_2026-12-14.md",
+        "version": "v2.8",
+        "sha256": "1207d229c09b4f086aa69abea268190dacddfc152abee804a349c6e3d5fe745a"
+      },
+      "translation": {
+        "sha256": "40d74f5400e311411e5be9d52ee72f00358f50ac1b656cb3ae2e97799d857491",
+        "bytes": 7738,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-27-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "1207d229c09b4f086aa69abea268190dacddfc152abee804a349c6e3d5fe745a",
+          "translation_sha256": "40d74f5400e311411e5be9d52ee72f00358f50ac1b656cb3ae2e97799d857491"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-28-en-r1",
+      "paper_id": "rai-gse-28",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-28 | Premise Necessity and Redundant-Dependency Certificates for Conjunctive Implication",
+      "path": "translations/en/rai-gse-28/r1.md",
+      "download_url": "/papers/rai-gse-28/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_28_Premise_Necessity_and_Redundancy_v2.9_2026-12-14.md",
+        "version": "v2.9",
+        "sha256": "4f1d302f152db7df668c5407f8986816c7821f69f532d9e76bf4ef7fc0821d92"
+      },
+      "translation": {
+        "sha256": "d277d0766439f92ab15a758b028e6cc5b2c891a735f00f37cce36b3e1f4b3749",
+        "bytes": 9335,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-28-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "4f1d302f152db7df668c5407f8986816c7821f69f532d9e76bf4ef7fc0821d92",
+          "translation_sha256": "d277d0766439f92ab15a758b028e6cc5b2c891a735f00f37cce36b3e1f4b3749"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-29-en-r1",
+      "paper_id": "rai-gse-29",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-29 | Historical Validity Domains of Premise Necessity and Redundancy Transitions",
+      "path": "translations/en/rai-gse-29/r1.md",
+      "download_url": "/papers/rai-gse-29/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_29_Historical_Premise_Necessity_v3.0_2026-12-14.md",
+        "version": "v3.0",
+        "sha256": "d0b93407d112728ba5f9c7a78bd28e97fbba94baaf149de0dc0cb1fd8b87ec7a"
+      },
+      "translation": {
+        "sha256": "0452d52654c4e18f69cb9a6f0598426b70ff25a06851833231aeed63dd94921c",
+        "bytes": 7491,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-29-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "d0b93407d112728ba5f9c7a78bd28e97fbba94baaf149de0dc0cb1fd8b87ec7a",
+          "translation_sha256": "0452d52654c4e18f69cb9a6f0598426b70ff25a06851833231aeed63dd94921c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-30-en-r1",
+      "paper_id": "rai-gse-30",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-30 | Stage-Level Evidence Audit and Cross-Module Consistency",
+      "path": "translations/en/rai-gse-30/r1.md",
+      "download_url": "/papers/rai-gse-30/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_30_Stage_Audit_v3.1_2026-12-14.md",
+        "version": "v3.1",
+        "sha256": "c43b4754b24b33b84fecb2d73e530b5bbd6622a2e7a12079449cc7a3aed090cf"
+      },
+      "translation": {
+        "sha256": "3e189e9bb4c90fa29e638ed963a5e2aac90e82618a63010340efcd7aa8a05cbf",
+        "bytes": 6200,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-30-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "c43b4754b24b33b84fecb2d73e530b5bbd6622a2e7a12079449cc7a3aed090cf",
+          "translation_sha256": "3e189e9bb4c90fa29e638ed963a5e2aac90e82618a63010340efcd7aa8a05cbf"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-31-en-r1",
+      "paper_id": "rai-gse-31",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-31 | Independent Mathematical Theorem Catalog, Evidence Levels, and Reproducibility Boundaries",
+      "path": "translations/en/rai-gse-31/r1.md",
+      "download_url": "/papers/rai-gse-31/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_31_Theorem_Catalog_and_Evidence_Boundaries_v3.2_2026-12-14.md",
+        "version": "v3.2",
+        "sha256": "7b3495e126c566ffc48aa1757378061cd29c51a804c0859aab7ef443fcebd561"
+      },
+      "translation": {
+        "sha256": "00f2e96312a60c2f795fedca54648a4840375523d2c48d191f928a1afd7c6fcd",
+        "bytes": 12536,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-31-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "7b3495e126c566ffc48aa1757378061cd29c51a804c0859aab7ef443fcebd561",
+          "translation_sha256": "00f2e96312a60c2f795fedca54648a4840375523d2c48d191f928a1afd7c6fcd"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-32-en-r1",
+      "paper_id": "rai-gse-32",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-32 | Finite Phase Proxies and Definition Boundaries for Global Potential",
+      "path": "translations/en/rai-gse-32/r1.md",
+      "download_url": "/papers/rai-gse-32/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_32_Finite_Phase_Spectra_and_Definition_Boundaries_v3.3_2026-12-14.md",
+        "version": "v3.3",
+        "sha256": "a0f0682ead21271535d5a1a3a5fbf92fc1aa6945bde12276cf06816370e6418c"
+      },
+      "translation": {
+        "sha256": "01afcd0f2bce28a32337491bcb40e7947d681a7bac83ef23e5058569515b5f9e",
+        "bytes": 9713,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-32-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "a0f0682ead21271535d5a1a3a5fbf92fc1aa6945bde12276cf06816370e6418c",
+          "translation_sha256": "01afcd0f2bce28a32337491bcb40e7947d681a7bac83ef23e5058569515b5f9e"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-33-en-r1",
+      "paper_id": "rai-gse-33",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-33 | Finite Phase Observations, Spectral Blind Spots, and Difference Identifiability",
+      "path": "translations/en/rai-gse-33/r1.md",
+      "download_url": "/papers/rai-gse-33/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_33_Spectral_Observation_and_Identifiability_v3.4_2026-12-14.md",
+        "version": "v3.4",
+        "sha256": "722be042704f5365329a040ec3f59b81aa0f79c10d1bc38c94a0f58a3531eede"
+      },
+      "translation": {
+        "sha256": "15f50a6fe8e46bcdab3057cdd1cae3905b166db67d6e85094286b7d2f798d722",
+        "bytes": 7714,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-33-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "722be042704f5365329a040ec3f59b81aa0f79c10d1bc38c94a0f58a3531eede",
+          "translation_sha256": "15f50a6fe8e46bcdab3057cdd1cae3905b166db67d6e85094286b7d2f798d722"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-34-en-r1",
+      "paper_id": "rai-gse-34",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-34 | Cross-Topology Phase Correspondence and Definition Conditions for Global Potential",
+      "path": "translations/en/rai-gse-34/r1.md",
+      "download_url": "/papers/rai-gse-34/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_34_Cross_Topology_Phase_Comparison_v3.5_2026-12-14.md",
+        "version": "v3.5",
+        "sha256": "36e9c685d7e17cd2b2f5716acb604b6f2abd507ab59956deed285c49c5634cde"
+      },
+      "translation": {
+        "sha256": "694152278106aaea89006f2094a577643c5e05fbe21662521ca1b6d066b9943d",
+        "bytes": 8718,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-34-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "36e9c685d7e17cd2b2f5716acb604b6f2abd507ab59956deed285c49c5634cde",
+          "translation_sha256": "694152278106aaea89006f2094a577643c5e05fbe21662521ca1b6d066b9943d"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-35-en-r1",
+      "paper_id": "rai-gse-35",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-35 | Sharp Difference Intervals and Phase Unidentifiability from Fixed Projection Data",
+      "path": "translations/en/rai-gse-35/r1.md",
+      "download_url": "/papers/rai-gse-35/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_35_Sharp_Projection_Difference_Bounds_v3.6_2026-12-14.md",
+        "version": "v3.6",
+        "sha256": "31a5538f6f303ab4a67729e60452dd40e5cf723da249b1cb5f4c313a564b672a"
+      },
+      "translation": {
+        "sha256": "c4b2270d0d7f2bb1e24906d375c6958c81afee74edf7f7f47e4aec5414e3646c",
+        "bytes": 6536,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-35-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "31a5538f6f303ab4a67729e60452dd40e5cf723da249b1cb5f4c313a564b672a",
+          "translation_sha256": "c4b2270d0d7f2bb1e24906d375c6958c81afee74edf7f7f47e4aec5414e3646c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-36-en-r1",
+      "paper_id": "rai-gse-36",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-36 | Exact Bounds for Multiple Phase Projections and Joint Differences",
+      "path": "translations/en/rai-gse-36/r1.md",
+      "download_url": "/papers/rai-gse-36/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_36_Joint_Binary_Projection_Bounds_v3.7_2026-12-14.md",
+        "version": "v3.7",
+        "sha256": "922a0fc005f195be5ff0da542173e141851f8548cc443fedc066d63cdbc2d812"
+      },
+      "translation": {
+        "sha256": "0ee256a4850ffc3f66c4c291d72a7b39a96992d3bb3d74d22b34a288aed3662a",
+        "bytes": 5199,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-36-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "922a0fc005f195be5ff0da542173e141851f8548cc443fedc066d63cdbc2d812",
+          "translation_sha256": "0ee256a4850ffc3f66c4c291d72a7b39a96992d3bb3d74d22b34a288aed3662a"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "rai-gse-37-en-r1",
+      "paper_id": "rai-gse-37",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "RAI-GSE-37 | Exact Bounds on Full Phase Difference from Finite Linear Observations",
+      "path": "translations/en/rai-gse-37/r1.md",
+      "download_url": "/papers/rai-gse-37/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/RAI_GSE_37_Finite_Linear_Observation_TV_Bounds_v3.8_2026-12-14.md",
+        "version": "v3.8",
+        "sha256": "b8cc58a4f0fa0dabb3972c3bec20ad0932a84f648251f3ebed1392e1a5df0966"
+      },
+      "translation": {
+        "sha256": "31c7b8fc675fe23c27a4d67ce060d3df48e0d86aabb071b56e5f600d292a2af7",
+        "bytes": 8053,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "rai-gse-37-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "b8cc58a4f0fa0dabb3972c3bec20ad0932a84f648251f3ebed1392e1a5df0966",
+          "translation_sha256": "31c7b8fc675fe23c27a4d67ce060d3df48e0d86aabb071b56e5f600d292a2af7"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

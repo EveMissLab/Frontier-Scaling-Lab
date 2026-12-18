@@ -57,9 +57,9 @@ export function validateDiscoveryIndex(index) {
   return index;
 }
 
-export function searchRecords(records, { query = '', series = '', kind = '', language = '', status = '', limit = 200 } = {}) {
+export function searchRecords(records, { query = '', series = '', kind = '', language = '', status = '', limit = 500 } = {}) {
   const terms = queryTerms(query), phrase = terms.join(' ');
-  const n = Number.isSafeInteger(limit) ? Math.max(0, Math.min(250, limit)) : 200;
+  const n = Number.isSafeInteger(limit) ? Math.max(0, Math.min(500, limit)) : 500;
   const matched = [];
   for (const r of records) {
     if ((series && series !== r.series) || (kind && kind !== r.kind) || (language && language !== r.language) || (status && status !== r.status)) continue;

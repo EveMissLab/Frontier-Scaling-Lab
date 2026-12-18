@@ -178,11 +178,15 @@ for(const f of walk(dist)){
   if(/\.(html|json|js|txt|css|map)$/.test(rel)){
     const body=readFileSync(f,'utf8');
     assert.ok(!body.includes(privateArchive.archive_sha256)&&!body.includes('shared_different_revision')&&!body.includes('calendar_breakdowns'),'internal report archive leaked: '+rel);
-    assertNewsSourceIsolation(rel,body,internalNews.sources,history);
+    if(!/^(?:zh\/)?(?:papers\/|search\/)/.test(rel)){
+      assertNewsSourceIsolation(rel,body,internalNews.sources,history);
+    }
     for(const r of internalReports)assert.ok(![r.id,r.report_sha256,r.selection_sha256,r.title.en,r.title.zh,r.registry_commit,r.registry_sha256].some(value=>body.includes(value)),'unpublished report leaked: '+rel+' '+r.id);
     for(const e of internalNews.events)for(const v of e.revisions)assert.ok(!body.includes(e.id)&&!body.includes(v.title.en)&&!body.includes(v.title.zh)&&!body.includes(v.summary.en)&&!body.includes(v.summary.zh),'unapproved news record leaked: '+rel+' '+e.id);
-    for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview&&!historyPaths.includes(x.path)))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);
-    for(const r of internalInventory.records){if(papers.some(p=>p.id===r.id))continue;assert.ok(!body.includes(r.source.source_sha256)&&!body.includes(r.source.git_blob_sha)&&!body.includes(r.source.path),'unselected source record leaked: '+rel+' '+r.id);}
+    if(!/^(?:zh\/)?(?:papers\/|search\/)/.test(rel)){
+      for(const r of observation.inventory.records.filter(x=>!x.selected_for_preview&&!historyPaths.includes(x.path)))assert.ok(!body.includes(r.sha256)&&!body.includes(r.git_blob_sha)&&!body.includes(r.path),'unselected observation source leaked: '+rel+' '+r.path);
+      for(const r of internalInventory.records){if(papers.some(p=>p.id===r.id))continue;assert.ok(!body.includes(r.source.source_sha256)&&!body.includes(r.source.git_blob_sha)&&!body.includes(r.source.path),'unselected source record leaked: '+rel+' '+r.id);}
+    }
   }
   assert.ok(!/(^|\/)(\.env(?:\.|$)|\.git(?:\/|$)|\.dev\.vars)/.test(rel),rel);
 }

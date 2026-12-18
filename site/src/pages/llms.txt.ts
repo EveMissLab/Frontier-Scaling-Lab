@@ -1,8 +1,55 @@
-import { catalog, variants } from '../lib/site.mjs';
+import { catalog } from '../lib/site.mjs';
+import { INSTITUTION } from '../data/institution.mjs';
+import { featuredPapers, libraryManifest, papers, seriesList } from '../lib/reader-catalog.mjs';
+
 export const prerender = true;
+
 export function GET() {
-  const lines = ['# ASIRight.org', '', '> P5A development preview only; not a live publication or certification.', '', 'Source repository: ' + catalog.repository, 'Sister site: ' + catalog.sister, '', 'Intended site routes (relative to this preview):'];
-  for (const { lang, route, href } of variants()) lines.push('- [' + route.title[lang] + '](' + href + ')');
-  lines.push('', 'Manifest: /ai/manifest.json', 'Research inventory summary: /research/index.json (aggregate candidates only).', 'Original and English draft reader previews: /papers/index.json (two selected sources; no production approval).', 'Translation registry: /translations/index.json (source-bound draft revisions; no independent semantic review).', 'Local discovery index: /search/index.json (selected full texts and series/revision metadata only).', 'Historical archive: /archive/index.json (no obsolete translation downloads).', 'Observation index: /observatory/index.json (pinned source records, null definitions, scenarios and validation boundaries; no independent measurements).', 'Indicator explorer: /observatory/indicators/index.json (definition coverage and missingness, contextual numeric assertions only).', 'Historical observations: /observatory/history/index.json (retrospective source assertions and capture-aware cutoffs, not independent verification).', 'News registry: /news/index.json (aggregate candidate and approval state only).', 'Report index: /news/reports/index.json (aggregate edition engine and draft states only).', 'Periodic report archive: /news/reports/archive/index.json (aggregate periods and window overlaps only).', 'No empirical evaluations, scores or news editions are published in P5A.', '');
-  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const live = process.env.ASIRIGHT_LIVE_DEPLOY === '1';
+  const lines = [
+    '# ASIRight.org — Frontier Intelligence Research & Theory Library',
+    '',
+    live
+      ? '> Official open research publication surface of EveMissLab, grounded in Frontier Scaling Lab (Apache-2.0).'
+      : '> Full Research Library build (P6 preview; not a live publication or certification until domain activation).',
+    '',
+    `- Primary author: ${INSTITUTION.primary_author} (${INSTITUTION.author_legal_name_zh})`,
+    `- Research brand: ${INSTITUTION.research_brand} · Legal entity: ${INSTITUTION.legal_entity_en} / ${INSTITUTION.legal_entity_zh} (${INSTITUTION.location})`,
+    `- Research program: ${INSTITUTION.research_program} · Publication platform: ${INSTITUTION.platform}`,
+    `- Contact: ${INSTITUTION.contact.email} · Organization: ${INSTITUTION.contact.primary_url}`,
+    `- Canonical repository: ${catalog.repository}`,
+    `- Pinned source commit: ${libraryManifest.source_commit}`,
+    `- Public ecosystem: Unbounded Axiom (https://unboundedaxiom.org/) · Sister platform: ${catalog.sister}`,
+    `- Copyright & license: ${INSTITUTION.rights.notice_copyright} · ${INSTITUTION.rights.license}`,
+    `- Corpus totals: ${libraryManifest.counts.papers} manuscripts, ${libraryManifest.counts.series} formal series, ${libraryManifest.counts.total_math} native MathML formulas`,
+    '',
+    '## Machine-Readable Endpoints',
+    '- Manifest: /ai/manifest.json',
+    '- Agent map: /.well-known/agent-map.json',
+    '- Full paper catalog (117 manuscripts + raw .md URLs): /papers/index.json',
+    '- Research inventory summary: /research/index.json',
+    '- Translation registry: /translations/index.json',
+    '- Local bilingual search index: /search/index.json',
+    '- Historical archive: /archive/index.json',
+    '- Observatory index: /observatory/index.json',
+    '- Indicator explorer (92 definitions): /observatory/indicators/index.json',
+    '- Historical observations (49 events): /observatory/history/index.json',
+    '- News registry: /news/index.json',
+    '- Report index: /news/reports/index.json',
+    '- Periodic report archive: /news/reports/archive/index.json',
+    '- XML Sitemap: /sitemap.xml',
+    '',
+    '## Seven Formal Theory Series',
+    ...seriesList.map(s => `- **${s.series}** (${s.count} papers, ${s.total_math} formulas): ${s.description.en} — [/research/#${s.id}](/research/#${s.id})`),
+    '',
+    '## Flagship Entry Manuscripts',
+    ...featuredPapers.map(p => `- [${p.navigation_title_en}](/papers/${p.id}/) | [繁中原稿](/zh/papers/${p.id}/) | [Raw Markdown](${p.download_url})`),
+    '',
+    '## Complete Manuscript Index (117 Papers)',
+    ...papers.map(p => `- ${p.series} | [${p.navigation_title_en}](/papers/${p.id}/) | [中文](/zh/papers/${p.id}/) | [raw](${p.download_url})`),
+    '',
+  ];
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
 }

@@ -11,6 +11,7 @@ import EvidencePreview from './EvidencePreview.astro';
 import IndicatorExplorer from './IndicatorExplorer.astro';
 import HistoryExplorer from './HistoryExplorer.astro';
 import NewsRegistryPreview from './NewsRegistryPreview.astro';
+import AboutSection from './AboutSection.astro';
 const { lang, route } = Astro.props;
 const t = ui[lang];
 ---
@@ -19,14 +20,13 @@ const t = ui[lang];
     <p class="kicker">{pick(route.kicker,lang)}</p>
     <h1>{pick(route.title,lang)}</h1>
     <p class="lead">{pick(route.description,lang)}</p>
-    <div><span class="status">{t.preview}</span></div>
   </div>
 </section>
 <div class="container-site">
   <section class="section prose"><p>{pick(route.body,lang)}</p></section>
   {route.kind === 'research' && <section class="section"><h2 class="section-title">{t.domains}</h2><DomainCards lang={lang} /></section>}
   {(route.kind === 'research' || route.slug === 'archive') && <ResearchInventory lang={lang} />}
-  {(route.kind === 'research' || route.slug === 'archive') && <ReaderPreviewList lang={lang} />}
+  {route.kind === 'research' && <ReaderPreviewList lang={lang} />}
   {route.kind === 'search' && <DiscoverySearch lang={lang} />}
   {route.slug === 'archive' && <ResearchArchive lang={lang} />}
   {(route.kind === 'research'||route.slug==='archive')&&<div class="section actions"><a class="btn primary" href={hrefFor('search',lang)}>{lang==='zh'?'搜尋研究與歷史版本':'Search research and version history'}</a></div>}
@@ -39,10 +39,7 @@ const t = ui[lang];
   {route.kind === 'period' && <NewsRegistryPreview lang={lang} period={route.slug.split('/')[1]} />}
   {route.kind === 'period' && <section class="section prose"><a href={hrefFor('news',lang)}>{t.allNews}</a></section>}
   {(route.kind === 'methodology' || route.kind === 'observatory') && <section class="section"><h2 class="section-title">{t.limits}</h2><div class="card-grid">{catalog.evidence.map(item => <article class="research-card"><h3>{pick(item.title,lang)}</h3><p>{pick(item.description,lang)}</p></article>)}</div></section>}
-  {route.kind === 'about' && <section class="section split">
-    <a class="research-card" href={catalog.repository}><h2>Frontier Scaling Lab</h2><p>{t.source}</p></a>
-    <a class="research-card" href={catalog.sister}><h2>AGIRight.org</h2><p>{t.sister}</p></a>
-  </section>}
+  {route.kind === 'about' && <AboutSection lang={lang} />}
   <section class="section actions">
     <a class="btn" href={hrefFor('',lang)}>{t.back}</a>
     {route.slug !== 'methodology' && <a class="btn" href={hrefFor('methodology',lang)}>{t.method}</a>}

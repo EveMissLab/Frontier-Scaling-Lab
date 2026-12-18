@@ -1,71 +1,247 @@
 ---
-import {buildNewsIndex} from '../lib/news-source.mjs';
-import {buildReportPreview} from '../lib/report-source.mjs';
-import {hrefFor} from '../lib/site.mjs';
-const {lang,period=null}=Astro.props;
-const zh=lang==='zh',model=buildNewsIndex(),c=model.counts;
-const {reports,archive}=buildReportPreview(),windows=archive.counts;
-const current=reports.periods.find(p=>p.kind===period);
-const published=model.periods.find(p=>p.kind===period)?.published_editions;
-const stats=zh?[
-  ['待審事件',c.candidate_events,'candidate'],['查閱紀錄',c.source_captures,'sources'],
-  ['來源機構',c.publishers,'publishers'],['已核准事件',c.approved_events,'approved'],['已發布報告',c.published_editions,'editions']
-]:[
-  ['Awaiting review',c.candidate_events,'candidate'],['Source captures',c.source_captures,'sources'],
-  ['Organizations',c.publishers,'publishers'],['Approved events',c.approved_events,'approved'],['Published editions',c.published_editions,'editions']
+import { buildNewsIndex } from '../lib/news-source.mjs';
+import { buildReportPreview } from '../lib/report-source.mjs';
+import { hrefFor } from '../lib/site.mjs';
+
+const { lang, period = null } = Astro.props;
+const zh = lang === 'zh', model = buildNewsIndex(), c = model.counts;
+const { reports, archive } = buildReportPreview(), windows = archive.counts;
+const current = reports.periods.find(p => p.kind === period);
+const published = model.periods.find(p => p.kind === period)?.published_editions;
+
+const dispatches = [
+  {
+    date: '2026-12-14',
+    series: 'FSL-ASI-OA',
+    title: {
+      en: 'ASI Ontology Pair: Finite Possibility, Exogenous Compute & Relative Divinity',
+      zh: 'ASI 存在論雙篇發布：超級智能有限可存在性與認知載體相對神格',
+    },
+    summary: {
+      en: 'Formalizes cross-scale observational asymmetry, knowledge accumulation constraints, and why embodied observers encounter recognition saturation across divergent cognitive substrates.',
+      zh: '從知識累積、外源算力與異尺度觀測切入，剖析超級智能的有限可存在性，以及不同認知載體演化不對稱所引發的辨識飽和與相對神格。',
+    },
+    links: [
+      { label: zh ? '閱讀 OA-01' : 'Read OA-01', href: hrefFor('papers/fsl-asi-possibility-and-observational-asymmetry', lang) },
+      { label: zh ? '閱讀 OA-02' : 'Read OA-02', href: hrefFor('papers/fsl-cognitive-substrate-and-relative-divinity', lang) },
+    ],
+  },
+  {
+    date: '2026-12-13',
+    series: 'RAI-GSE',
+    title: {
+      en: 'RAI-GSE Complete 38-Paper Formal Series (00–37)',
+      zh: 'RAI-GSE 全域光譜智能演化研究（00–37 共 38 篇完整發布）',
+    },
+    summary: {
+      en: 'Establishes global-spectrum intelligence evolution axioms, cross-round research memory, compatible world bounds, Farkas linear certificates, and finite phase-space identifiability limits.',
+      zh: '系統化建構跨輪研究記憶、相容世界空間與目標上下界、Farkas 有限線性證書，以及全域耦合相位資訊差的精確界限。',
+    },
+    links: [
+      { label: zh ? '閱讀 RAI-GSE-00' : 'Read RAI-GSE-00', href: hrefFor('papers/rai-gse-00', lang) },
+      { label: zh ? '瀏覽全部 38 篇' : 'Browse all 38', href: hrefFor('research', lang) + '#series-rai-gse' },
+    ],
+  },
+  {
+    date: '2026-12-07',
+    series: 'SDIEB',
+    title: {
+      en: 'SDIEB 00–09: Super-Demand Intelligence Expansion Bubble Hypothesis',
+      zh: 'SDIEB 00–09：超需求智能擴張泡沫假說十部曲',
+    },
+    summary: {
+      en: 'Analyzes what happens when AI technically succeeds yet effective marginal demand saturates through distillation, self-substitution, compute depreciation, and valuation stress.',
+      zh: '探討當 AI 在技術上大獲成功、卻因蒸餾與智能自替代導致有效邊際需求飽和時，算力資本折舊錯配與產業資產轉生的完整傳導路徑。',
+    },
+    links: [
+      { label: zh ? '閱讀 SDIEB-00' : 'Read SDIEB-00', href: hrefFor('papers/sdieb-00', lang) },
+      { label: zh ? '瀏覽全部 10 篇' : 'Browse all 10', href: hrefFor('research', lang) + '#series-sdieb' },
+    ],
+  },
+  {
+    date: '2026-12-03',
+    series: 'DCQ-ORIIT',
+    title: {
+      en: 'DCQ-ORIIT 01–10 & EX01–05: Dynamic Cognitive Quality & Open RSI/RAI Unified Theory',
+      zh: 'DCQ-ORIIT 01–10 與延伸五篇：動態認知品質與開放式遞迴智能統合理論',
+    },
+    summary: {
+      en: 'Distinguishes L0–L3 recursive depth, causal decoupling of intelligence gain, evaluator co-evolution, MCP external capability space, and reflexive over-understanding stagnation.',
+      zh: '建立 L0–L3 遞迴深度分類學、智能增益因果解耦、評估器共同演化、MCP 底層能力空間與反身性過度理解停滯猜想。',
+    },
+    links: [
+      { label: zh ? '閱讀統合理論 08' : 'Read Unified 08', href: hrefFor('papers/dcq-oriit-08', lang) },
+      { label: zh ? '瀏覽全部 15 篇' : 'Browse all 15', href: hrefFor('research', lang) + '#series-dcq-oriit' },
+    ],
+  },
+  {
+    date: '2026-11-25',
+    series: 'ASTT',
+    title: {
+      en: 'ASTT 01–12 & EX01–02: AI Substitution Transition & The Supplier Paradox',
+      zh: 'ASTT 01–12 與延伸雙篇：AI 替代過渡期論與供應商悖論',
+    },
+    summary: {
+      en: 'Examines the reliability transition, disenchantment of mathematics, the oracle interpretation layer, substitution priority inversion, and open institutional games of authorship and rights.',
+      zh: '深入剖析可靠性轉折、數學去魅與神諭解讀層、替代優先級反轉，以及 AI 作者權與政治權利的供應商悖論與開放制度博弈。',
+    },
+    links: [
+      { label: zh ? '閱讀供應商悖論 EX02' : 'Read EX02', href: hrefFor('papers/astt-ex02', lang) },
+      { label: zh ? '瀏覽全部 14 篇' : 'Browse all 14', href: hrefFor('research', lang) + '#series-astt' },
+    ],
+  },
+  {
+    date: '2026-11-24',
+    series: 'FSL',
+    title: {
+      en: 'FSL v0.21–v0.25 Five-Part Observatory Expansion (ASSO · KIF · HCAO · RSDO · RRAO)',
+      zh: 'FSL v0.21–v0.25 五大觀測站框架全線擴充（ASSO · KIF · HCAO · RSDO · RRAO）',
+    },
+    summary: {
+      en: 'Connects substitution spectra, knowledge interpretation frontiers, heterogeneous era coupling, residual scarcity distribution, and reflexive research autonomy into falsifiable observatories.',
+      zh: '將 AI 替代光譜、知識生產解讀前沿、異質時代加速耦合、殘餘稀缺分配與反身性研究自主串聯為可重算觀測系統。',
+    },
+    links: [
+      { label: zh ? '閱讀 RRAO v0.25' : 'Read RRAO v0.25', href: hrefFor('papers/fsl-reflexive-research-autonomy-observatory', lang) },
+      { label: zh ? '瀏覽 FSL 全系列' : 'Browse FSL series', href: hrefFor('research', lang) + '#series-fsl' },
+    ],
+  },
+  {
+    date: '2026-11-10',
+    series: 'DAS-ARL / DRC',
+    title: {
+      en: 'Substrate Foundations: Deep Attention Spectrum (01–06) & Deep Representation Conjecture (I–III)',
+      zh: '智能基底雙系列：深度注意力光譜（DAS-ARL）與深度表徵猜想（DRC）',
+    },
+    summary: {
+      en: 'Investigates data re-mining through representational reconstruction, dual-layer MoE routing control, multiscale representational fields, and reasoning phase trajectories.',
+      zh: '從表徵重建、資料再開採、雙層混合專家路由，一路推進至多尺度表徵場、觀察者相對單位與推理相空間軌跡。',
+    },
+    links: [
+      { label: zh ? '瀏覽 DAS-ARL (7 篇)' : 'Browse DAS-ARL (7)', href: hrefFor('research', lang) + '#series-das-arl' },
+      { label: zh ? '瀏覽 DRC (4 篇)' : 'Browse DRC (4)', href: hrefFor('research', lang) + '#series-drc' },
+    ],
+  },
+  {
+    date: '2026-11-08',
+    series: 'FSL v0.2–v0.20',
+    title: {
+      en: 'Foundational Scaling & Singularity Bridge Series (v0.2–v0.20)',
+      zh: '前沿尺度量測、真 AI 奇點 SAS-01 與實體製造前沿（v0.2–v0.20）',
+    },
+    summary: {
+      en: 'Covers delayed realization, longitudinal cost vintages, public narrative drift, GICCF civilizational capabilities, SAS-01 systemic singularity, geopolitical compute, and physical manufacturing quality.',
+      zh: '奠定延遲實現、跨世代功能成本、AI 敘事漂移、文明能力框架 GICCF、真 AI 奇點 SAS-01、美中地緣算力與實體工業品質前沿。',
+    },
+    links: [
+      { label: zh ? '閱讀奇點定義 v0.17' : 'Read SAS-01 v0.17', href: hrefFor('papers/fsl-systemic-ai-singularity-canonical-bridge', lang) },
+      { label: zh ? '前往觀測站' : 'Open Observatory', href: hrefFor('observatory', lang) },
+    ],
+  },
 ];
-const t=zh?{
-  title:'新聞事件登錄庫',start:'開始收錄',zone:'報告時區',published:'已發布報告',
-  note:'查閱來源後，事件仍須通過編輯審查。候選內容與草稿全文不在預覽頁面顯示。',
-  empty:'目前沒有已發布的報告。即使收錄清單為空，這段期間仍可能有事件發生。',
-  readiness:'可建立草稿',pending:'尚未開放編輯',progress:'報告編輯進度',
-  drafts:'草稿',blocked:'缺少合格事件',reviewed:'已核准報告',
-  blockedNote:'只有在資料截止前已可查閱且通過審查的事件才會入選。報告本身還須另行審查。',
-  history:'歷史觀測資料',newsJson:'事件索引',reportsJson:'報告索引',archiveJson:'典藏統計',
-  archive:'跨週期典藏',periods:'報告期間',closed:'已結束',interim:'尚未結束',pairs:'跨週期配對',overlap:'期間重疊的配對',
-  how:'同一事件跨週期出現時，如何計算？',
-  rule:'每個期間只採計最新版。週報、月報、季報和年報若引用同一件事件，合計時只算一件。引用不同修訂版時，典藏會保留版本差異。',
-  caveat:'期間是否結束以各版的資料截止時間為準。配對數只描述時間範圍，無法推算事件數量或能力趨勢。'
-}:{
-  title:'Editorial event registry',start:'Collection began',zone:'Report timezone',published:'Published editions',
-  note:'Each event needs editorial review after source inspection. This preview excludes candidate records and draft text.',
-  empty:'No edition has been published. Events may have occurred even if the registry has no eligible records.',
-  readiness:'Draft preparation available',pending:'Draft preparation planned',progress:'Editorial progress',
-  drafts:'Drafts',blocked:'No eligible events',reviewed:'Approved editions',
-  blockedNote:'Only events available and approved by the cutoff can qualify. Each report needs a separate review.',
-  history:'Historical observations',newsJson:'Event index',reportsJson:'Report index',archiveJson:'Archive counts',
-  archive:'Cross-period archive',periods:'Report windows',closed:'Ended',interim:'In progress',pairs:'Window pairs',overlap:'Overlapping pairs',
-  how:'How does the archive count a recurring event?',
-  rule:'Each window contributes its latest edition. An event cited in several periods counts once across the archive. The comparison retains any differences between cited revisions.',
-  caveat:'Window status uses the cutoff of each edition. Pairs describe calendar overlap and cannot establish event totals or capability trends.'
+
+const stats = zh ? [
+  ['待審事件', c.candidate_events, 'candidate'], ['查閱紀錄', c.source_captures, 'sources'],
+  ['來源機構', c.publishers, 'publishers'], ['已核准事件', c.approved_events, 'approved'], ['已發布期數', c.published_editions, 'editions']
+] : [
+  ['Awaiting review', c.candidate_events, 'candidate'], ['Source captures', c.source_captures, 'sources'],
+  ['Organizations', c.publishers, 'publishers'], ['Approved events', c.approved_events, 'approved'], ['Published editions', c.published_editions, 'editions']
+];
+
+const t = zh ? {
+  dispatchKicker: 'RESEARCH DISPATCHES / 理論與系列發布里程碑',
+  dispatchTitle: 'Frontier Scaling Lab 重大研究發布誌',
+  dispatchSub: '以下為已正式收錄進本站研究文庫的 7 大理論體系與 117 篇核心研究里程碑，按時間倒序整理並可直接進入全文閱讀。',
+  title: '定期情報事件登錄庫（來源查核窗口）',
+  start: '開始收錄', zone: '報告時區', published: '已發布期數',
+  note: '除已上架的 117 篇研究論文外，外部產業與前沿事件採嚴格查核制，僅通過截止時間核對的事件才會編入週／月／季／年定期報告。',
+  empty: '本期定期產業報告尚在事件審查中。您可先閱讀上方最新研究發布里程碑或歷史觀測時間軸。',
+  readiness: '可建立草稿', pending: '尚未開放編輯', progress: '定期報告編輯進度',
+  drafts: '草稿期數', blocked: '待核可事件', reviewed: '已核准期數',
+  blockedNote: '只有在資料截止前已可查閱且通過審查的事件才會入選定期報告。',
+  history: '檢視 49 筆歷史觀測資料 →', newsJson: '事件索引', reportsJson: '報告索引', archiveJson: '典藏統計',
+  archive: '跨週期典藏統計', periods: '報告期間', closed: '已結束', interim: '進行中', pairs: '跨週期配對', overlap: '期間重疊配對',
+  how: '同一事件跨週期出現時，如何計算？',
+  rule: '每個期間只採計最新版。週報、月報、季報和年報若引用同一件事件，合計時只算一件。引用不同修訂版時，典藏會保留版本差異。',
+  caveat: '期間是否結束以各版的資料截止時間為準；配對數僅描述時間重疊，不推算能力趨勢。'
+} : {
+  dispatchKicker: 'RESEARCH DISPATCHES / THEORY & SERIES RELEASES',
+  dispatchTitle: 'Frontier Scaling Lab Research Milestones',
+  dispatchSub: 'Chronological log of major formal theory series and observatory expansions now available in full inside the ASIRight Research Library.',
+  title: 'Periodic Intelligence Event Registry',
+  start: 'Collection began', zone: 'Report timezone', published: 'Published editions',
+  note: 'Alongside the 117 open manuscripts above, external AI industry events undergo source-bound verification before inclusion in periodic reports.',
+  empty: 'No periodic industry edition has been finalized for this window yet. Explore the published research milestones above or inspect the 49-event historical timeline.',
+  readiness: 'Draft preparation available', pending: 'Draft preparation planned', progress: 'Periodic editorial progress',
+  drafts: 'Draft editions', blocked: 'Awaiting eligible events', reviewed: 'Approved editions',
+  blockedNote: 'Only source-verified events available and approved before each UTC cutoff qualify for periodic editions.',
+  history: 'Explore 49 historical observations →', newsJson: 'Event index', reportsJson: 'Report index', archiveJson: 'Archive counts',
+  archive: 'Cross-period archive ledger', periods: 'Report windows', closed: 'Ended', interim: 'In progress', pairs: 'Window pairs', overlap: 'Overlapping pairs',
+  how: 'How does the archive count a recurring event?',
+  rule: 'Each window contributes its latest edition. An event cited in several periods counts once across the archive while preserving revision differences.',
+  caveat: 'Window status follows each edition cutoff. Pair counts describe calendar overlap and never imply capability trends.'
 };
-const metrics=[[t.periods,windows.periods,'periods'],[t.closed,windows.latest_closed,'closed'],
-  [t.interim,windows.latest_interim,'interim'],[t.pairs,windows.cross_period_comparisons,'pairs'],
-  [t.overlap,windows.overlapping_windows,'overlap']];
+
+const metrics = [
+  [t.periods, windows.periods, 'periods'], [t.closed, windows.latest_closed, 'closed'],
+  [t.interim, windows.latest_interim, 'interim'], [t.pairs, windows.cross_period_comparisons, 'pairs'],
+  [t.overlap, windows.overlapping_windows, 'overlap']
+];
 ---
-<section class="section news-progress" id={period?undefined:'news-registry-preview'} data-news-period={period??undefined}>
-  {current ? <div class="section-title">
-    <p class="kicker">{t.zone} · {model.period_timezone}</p>
-    <h2>{t.published} · <span data-published-editions="true">{published}</span></h2>
-    <p>{t.empty}</p>
-  </div> : <div>
+{!period && (
+  <section class="section" id="research-dispatches">
     <div class="section-title">
-      <p class="kicker">P4C / {t.start} {model.coverage_started_on} · {model.period_timezone}</p>
-      <h2>{t.title}</h2>
-      <p>{t.note}</p>
+      <p class="kicker">{t.dispatchKicker}</p>
+      <h2>{t.dispatchTitle}</h2>
+      <p>{t.dispatchSub}</p>
     </div>
-    <dl class="news-metrics">
-      {stats.map(([label,value,key])=><div><dt>{label}</dt><dd data-news-count={key}>{value}</dd></div>)}
-    </dl>
-  </div>}
+    <div class="dispatch-grid">
+      {dispatches.map(item => (
+        <article class="research-card dispatch-card">
+          <div class="card-meta-row">
+            <span class="badge-series">{item.series}</span>
+            <span class="card-date">{item.date}</span>
+          </div>
+          <h3>{zh ? item.title.zh : item.title.en}</h3>
+          <p>{zh ? item.summary.zh : item.summary.en}</p>
+          <div class="card-foot-row">
+            <div class="card-inline-links">
+              {item.links.map(l => <a href={l.href}>{l.label} →</a>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<section class="section news-progress" id={period ? undefined : 'news-registry-preview'} data-news-period={period ?? undefined}>
+  {current ? (
+    <div class="section-title">
+      <p class="kicker">{t.zone} · {model.period_timezone}</p>
+      <h2>{t.published} · <span data-published-editions="true">{published}</span></h2>
+      <p>{t.empty}</p>
+    </div>
+  ) : (
+    <div>
+      <div class="section-title">
+        <p class="kicker">{t.start} {model.coverage_started_on} · {model.period_timezone}</p>
+        <h2>{t.title}</h2>
+        <p>{t.note}</p>
+      </div>
+      <dl class="news-metrics">
+        {stats.map(([label, value, key]) => <div><dt>{label}</dt><dd data-news-count={key}>{value}</dd></div>)}
+      </dl>
+    </div>
+  )}
   <div class="split news-panels">
-    <section class="research-card" id="report-engine-summary" data-report-period={period??undefined}>
+    <section class="research-card" id="report-engine-summary" data-report-period={period ?? undefined}>
       <h2>{t.progress}</h2>
-      {current&&<p class="status" data-report-engine={String(current.engine_ready)}>{current.engine_ready?t.readiness:t.pending}</p>}
+      {current && <p class="status" data-report-engine={String(current.engine_ready)}>{current.engine_ready ? t.readiness : t.pending}</p>}
       <dl class="news-ledger">
-        <div><dt>{t.drafts}</dt><dd>{current?<strong data-report-drafts="true">{current.drafts}</strong>:<strong data-report-total-drafts="true">{reports.counts.draft_editions}</strong>}</dd></div>
-        <div><dt>{t.blocked}</dt><dd>{current?<strong data-report-blocked="true">{current.blocked}</strong>:<strong data-report-total-blocked="true">{reports.counts.blocked_editions}</strong>}</dd></div>
-        <div><dt>{t.reviewed}</dt><dd>{current?.reviewed??reports.counts.approved_editions}</dd></div>
+        <div><dt>{t.drafts}</dt><dd>{current ? <strong data-report-drafts="true">{current.drafts}</strong> : <strong data-report-total-drafts="true">{reports.counts.draft_editions}</strong>}</dd></div>
+        <div><dt>{t.blocked}</dt><dd>{current ? <strong data-report-blocked="true">{current.blocked}</strong> : <strong data-report-total-blocked="true">{reports.counts.blocked_editions}</strong>}</dd></div>
+        <div><dt>{t.reviewed}</dt><dd>{current?.reviewed ?? reports.counts.approved_editions}</dd></div>
       </dl>
       <p>{t.blockedNote}</p>
       <div class="news-links"><a href="/news/index.json">{t.newsJson} · JSON</a><a href="/news/reports/index.json">{t.reportsJson} · JSON</a></div>
@@ -73,12 +249,12 @@ const metrics=[[t.periods,windows.periods,'periods'],[t.closed,windows.latest_cl
     <section class="research-card" id="report-archive-summary">
       <h2>{t.archive}</h2>
       <dl class="news-ledger">
-        {metrics.map(([label,value,key])=><div><dt>{label}</dt><dd data-archive-count={key}>{value}</dd></div>)}
+        {metrics.map(([label, value, key]) => <div><dt>{label}</dt><dd data-archive-count={key}>{value}</dd></div>)}
       </dl>
       <p>{t.caveat}</p>
       <details data-archive-help="true"><summary>{t.how}</summary><p>{t.rule}</p></details>
       <div class="news-links"><a href="/news/reports/archive/index.json">{t.archiveJson} · JSON</a></div>
     </section>
   </div>
-  {!period&&<a href={hrefFor('observatory/history',lang)}>{t.history}</a>}
+  {!period && <div style="margin-top:.5rem"><a class="btn" href={hrefFor('observatory/history', lang)}>{t.history}</a></div>}
 </section>

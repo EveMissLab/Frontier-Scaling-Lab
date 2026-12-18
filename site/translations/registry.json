@@ -153,6 +153,80 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "fsl-asi-possibility-and-observational-asymmetry-en-r1",
+      "paper_id": "fsl-asi-possibility-and-observational-asymmetry",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL-ASI-OA-01 | On the Possibility of Finite Superintelligence: Knowledge Accumulation, Exogenous Computation, and Observational Asymmetry",
+      "path": "translations/en/fsl-asi-possibility-and-observational-asymmetry/r1.md",
+      "download_url": "/papers/fsl-asi-possibility-and-observational-asymmetry/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/ASI_POSSIBILITY_AND_OBSERVATIONAL_ASYMMETRY_v0.1_2026-12-14.md",
+        "version": "v0.1",
+        "sha256": "9af906c64b30c33c8e2d59babe2cdc6673ae192915c346ed156c1d4b521cfef2"
+      },
+      "translation": {
+        "sha256": "c2806842923b6b71239c593cfeb2bf905ad61317f2271f57d80f1e146f881767",
+        "bytes": 21026,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "fsl-asi-possibility-and-observational-asymmetry-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "9af906c64b30c33c8e2d59babe2cdc6673ae192915c346ed156c1d4b521cfef2",
+          "translation_sha256": "c2806842923b6b71239c593cfeb2bf905ad61317f2271f57d80f1e146f881767"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-cognitive-substrate-and-relative-divinity-en-r1",
+      "paper_id": "fsl-cognitive-substrate-and-relative-divinity",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL-ASI-OA-02 | Cognitive Substrate Asymmetry and Relative Divinity: Embodied Observation, Scale Disparity, and Observational Saturation",
+      "path": "translations/en/fsl-cognitive-substrate-and-relative-divinity/r1.md",
+      "download_url": "/papers/fsl-cognitive-substrate-and-relative-divinity/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/COGNITIVE_SUBSTRATE_AND_RELATIVE_DIVINITY_v0.1_2026-12-14.md",
+        "version": "v0.1",
+        "sha256": "ed9e2007ec1abcd1c88b7409b2edffbc573d425ac787fb41ea7851347b5211f4"
+      },
+      "translation": {
+        "sha256": "7a95f5ba74147c2a78b33c491189e9c1bc273db75b9a95b0fb7258bde7520bf6",
+        "bytes": 13346,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-18"
+      },
+      "events": [
+        {
+          "id": "fsl-cognitive-substrate-and-relative-divinity-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-18",
+          "source_sha256": "ed9e2007ec1abcd1c88b7409b2edffbc573d425ac787fb41ea7851347b5211f4",
+          "translation_sha256": "7a95f5ba74147c2a78b33c491189e9c1bc273db75b9a95b0fb7258bde7520bf6"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

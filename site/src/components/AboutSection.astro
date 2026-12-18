@@ -1,0 +1,119 @@
+---
+import { INSTITUTION } from '../data/institution.mjs';
+import { catalog } from '../lib/site.mjs';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+
+const profileRows = zh ? [
+  ['主要作者', `${INSTITUTION.primary_author}（${INSTITUTION.author_legal_name_zh}）`],
+  ['研究品牌', INSTITUTION.research_brand],
+  ['中文法人名稱', INSTITUTION.legal_entity_zh],
+  ['英文法人名稱', INSTITUTION.legal_entity_en],
+  ['所在地', INSTITUTION.location],
+  ['研究計畫', INSTITUTION.research_program],
+  ['發布平台', INSTITUTION.platform],
+  ['AI 研究協作原則', INSTITUTION.ai_collaboration.zh],
+  ['聯絡方式', `${INSTITUTION.contact.email} · 公開研究討論與回報亦可透過 GitHub 組織（github.com/EveMissLab）與倉庫 Issues。`],
+  ['著作權與授權', `${INSTITUTION.rights.notice_copyright} · ${INSTITUTION.rights.license}（保留原倉庫 NOTICE 與 LICENSE，不改寫既有權利人）`],
+] : [
+  ['Primary Author', `${INSTITUTION.primary_author} (${INSTITUTION.author_legal_name_zh})`],
+  ['Research Brand', INSTITUTION.research_brand],
+  ['Legal Entity (EN)', INSTITUTION.legal_entity_en],
+  ['Legal Entity (ZH)', INSTITUTION.legal_entity_zh],
+  ['Location', INSTITUTION.location],
+  ['Research Program', INSTITUTION.research_program],
+  ['Publication Platform', INSTITUTION.platform],
+  ['AI Collaboration Policy', INSTITUTION.ai_collaboration.en],
+  ['Contact', `${INSTITUTION.contact.email} · Public research discussion and issue tracking are also available via GitHub (github.com/EveMissLab).`],
+  ['Copyright & License', `${INSTITUTION.rights.notice_copyright} · ${INSTITUTION.rights.license} (preserves canonical repository NOTICE and LICENSE without altering rights holders)`],
+];
+
+const isList = zh ? [
+  '一個獨立的前沿智能理論圖書館：完整收錄 7 大形式化系列、117 篇公開原稿與原生 MathML 公式。',
+  '一個可重算的前沿智能觀測站：嚴格區分理論命題、未測量指標、合成驗證與歷史證據。',
+  '一個同時面向人類研究者與 AI Agent 的機器可讀入口：提供 /papers/index.json、/llms.txt、Raw Markdown 與 BibTeX 引用。',
+] : [
+  'An independent frontier intelligence theory library publishing 117 open manuscripts across 7 formal series with native MathML.',
+  'A falsifiable frontier observatory separating theoretical hypotheses, unmeasured indicators, synthetic fixtures, and dated evidence.',
+  'A dual human-and-AI research surface exposing /papers/index.json, /llms.txt, verbatim Markdown downloads, and structured citations.',
+];
+
+const isNotList = zh ? [
+  '不是官方標準機構，也不宣稱代表所有 AI 研究者或實驗室。',
+  '不以理論推演、合成實驗或未驗證敘事冒充實證 ASI／RSI 認證。',
+  '不提供法律、投資或商業合規建議；第三方引用材料保留其原有權利人與授權。',
+] : [
+  'Not an official standards body and not claiming to speak for all AI researchers or laboratories.',
+  'Not an empirical ASI or RSI capability certification; formal models and synthetic baselines are labeled explicitly.',
+  'Not legal, financial, or regulatory advice; third-party sources retain their original owners and licenses.',
+];
+---
+<section class="section" id="institution-profile">
+  <div class="section-title">
+    <p class="kicker">{zh ? 'INSTITUTION & ATTRIBUTION / 基本資料與署名規範' : 'INSTITUTION & ATTRIBUTION'}</p>
+    <h2>{zh ? '機構、作者與權利基本資料' : 'Author, Organization & Governance Profile'}</h2>
+    <p>{zh ? '研究品牌、研究計畫、發布平台與法人實體分欄記載，確保學術引用與開源授權清晰可查。' : 'Research brand, program, publication platform, and legal entity are recorded in separate fields for unambiguous citation and licensing.'}</p>
+  </div>
+  <div class="research-card">
+    <dl class="institution-dl">
+      {profileRows.map(([label, val]) => (
+        <div class="institution-row">
+          <dt>{label}</dt>
+          <dd>{val}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="actions" style="margin-top:.85rem">
+      <a class="btn primary" href={`mailto:${INSTITUTION.contact.email}`}>{zh ? `寄信聯絡（${INSTITUTION.contact.email}）` : `Email (${INSTITUTION.contact.email})`}</a>
+      <a class="btn" href={INSTITUTION.contact.primary_url}>{zh ? 'EveMissLab GitHub' : 'EveMissLab GitHub'}</a>
+      <a class="btn" href={INSTITUTION.contact.issues_url}>{zh ? '研究倉庫 Issues' : 'Repository Issues'}</a>
+      <a class="btn" href={catalog.repository + '/blob/main/NOTICE'}>NOTICE</a>
+      <a class="btn" href={catalog.repository + '/blob/main/LICENSE'}>Apache-2.0 LICENSE</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="site-positioning">
+  <div class="split">
+    <div class="research-card">
+      <p class="kicker">{zh ? 'SCOPE' : 'SCOPE'}</p>
+      <h3>{zh ? '這個網站是什麼' : 'What ASIRight.org is'}</h3>
+      <ul class="exec-theses">
+        {isList.map(item => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="research-card">
+      <p class="kicker">{zh ? 'BOUNDARIES' : 'BOUNDARIES'}</p>
+      <h3>{zh ? '這個網站不是什麼' : 'What ASIRight.org is not'}</h3>
+      <ul class="exec-theses">
+        {isNotList.map(item => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ecosystem-links">
+  <div class="section-title">
+    <p class="kicker">{zh ? 'PUBLIC ECOSYSTEM / 公開連結' : 'PUBLIC ECOSYSTEM'}</p>
+    <h2>{zh ? '相關研究倉庫與姊妹平台' : 'Canonical Repositories & Sister Platforms'}</h2>
+  </div>
+  <div class="split">
+    {INSTITUTION.public_links.map(link => (
+      <a class="research-card" href={link.url}>
+        <p class="kicker">{new URL(link.url).hostname}</p>
+        <h3>{zh ? link.label.zh : link.label.en}</h3>
+        <p>{zh ? link.description.zh : link.description.en}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+.institution-dl{margin:0;display:grid}
+.institution-row{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:.6rem 1.2rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.institution-row:last-child{border-bottom:0}
+.institution-row dt{font-weight:600;color:var(--navy)}
+.institution-row dd{margin:0;color:var(--ink)}
+@media(max-width:640px){.institution-row{grid-template-columns:minmax(0,1fr);gap:.2rem}}
+</style>

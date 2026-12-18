@@ -4,13 +4,23 @@ import katex from 'katex';
 const MAX_SOURCE=100000,MAX_TEX=4096,MAX_MATH=500;
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function escaped(s,i){let n=0;while(i>0&&s[--i]==='\\')n++;return n%2===1;}
+function stripFrontmatter(source){
+  if(!source.startsWith('---\n')&&!source.startsWith('---\r\n'))return {body:source,frontmatter:null};
+  const m=source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if(!m)return {body:source,frontmatter:null};
+  return {body:source.slice(m[0].length),frontmatter:m[1]};
+}
 function inlineMath(state,silent){
   const start=state.pos,s=state.src;
   if(s[start]!=='$'||s[start+1]==='$'||escaped(s,start))return false;
+  if(start>0&&/[A-Za-z0-9]/.test(s[start-1]))return false;
   for(let end=start+1;end<state.posMax&&s[end]!=='\n';end++){
     if(s[end]!=='$'||escaped(s,end))continue;
-    if(s[end+1]==='$'||end===start+1||!s.slice(start+1,end).trim())return false;
-    if(!silent){const token=state.push('reader_math_inline','math',0);token.content=s.slice(start+1,end);token.markup='$';}
+    if(s[end+1]==='$'||end===start+1)return false;
+    const expr=s.slice(start+1,end);
+    if(!expr.trim())return false;
+    if(/[\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]/.test(expr)&&!/\\text(?:rm|bf|it)?\s*\{/.test(expr))return false;
+    if(!silent){const token=state.push('reader_math_inline','math',0);token.content=expr;token.markup='$';}
     state.pos=end+1;return true;
   }
   return false;
@@ -47,7 +57,7 @@ function parser(){
   const md=new MarkdownIt({html:false,linkify:false,typographer:false,breaks:false,maxNesting:20});
   md.disable(['image','link','autolink','linkify'],true);
   md.inline.ruler.before('escape','reader_math_inline',inlineMath);
-  md.block.ruler.before('paragraph','reader_math_block',blockMath,{alt:['paragraph','reference','blockquote','list']});
+  md.block.ruler.before('lheading','reader_math_block',blockMath,{alt:['paragraph','reference','blockquote','list']});
   md.renderer.rules.reader_math_inline=(tokens,i)=>renderMath(tokens[i].content,false);
   md.renderer.rules.reader_math_block=(tokens,i)=>renderMath(tokens[i].content,true)+'\n';
   md.renderer.rules.link_open=()=>'<span class="reader-disabled-link">';
@@ -57,9 +67,14 @@ function parser(){
 }
 export function renderPaper(source,expectedTitle){
   if(typeof source!=='string'||source.length>MAX_SOURCE)throw Error('Source size limit');
-  const md=parser(),env={},tokens=md.parse(source,env);
-  if(tokens[0]?.type!=='heading_open'||tokens[0].tag!=='h1'||tokens[1]?.content!==expectedTitle||tokens[2]?.type!=='heading_close')throw Error('Source title mismatch');
-  tokens.splice(0,3);
+  const {body,frontmatter}=stripFrontmatter(source);
+  const md=parser(),env={},tokens=md.parse(body,env);
+  if(tokens[0]?.type==='heading_open'&&tokens[0].tag==='h1'&&tokens[2]?.type==='heading_close'){
+    if(expectedTitle&&!frontmatter&&tokens[1]?.content!==expectedTitle)throw Error('Source title mismatch');
+    tokens.splice(0,3);
+  }else if(expectedTitle&&!frontmatter){
+    throw Error('Source title mismatch');
+  }
   const headings=[],math=[];
   function inspect(token){
     if(token.type==='reader_math_inline'||token.type==='reader_math_block'){

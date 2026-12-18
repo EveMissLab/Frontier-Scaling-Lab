@@ -6,7 +6,7 @@ import {papers} from './reader-catalog.mjs';
 import {translationFor} from './translation-catalog.mjs';
 
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const downloads=papers.flatMap(p=>[p.download_url,translationFor(p).record.download_url]);
+const downloads=papers.flatMap(p=>{const t=translationFor(p);return t?.preview_eligible?[p.download_url,t.record.download_url]:[p.download_url];});
 const endpointKeys=['research_inventory','paper_reader','translation_registry','research_search',
   'research_archive','observation_index','indicator_index','history_index','news_index','report_index','report_archive'];
 
@@ -54,12 +54,13 @@ export function checkPolicyFiles(text,robots){
     }
   }
   const expected=new Map([['/*',globalHeaders],['/papers/*/source.md',attachmentHeaders],
-    ...downloads.filter(path=>path.endsWith('/r2.md')).map(path=>[path,attachmentHeaders])]);
+    ['/papers/*/translations/en/*.md',attachmentHeaders]]);
   assert.deepEqual(rules,expected,'preview header policy changed');
   return rules;
 }
 export function responseHeaders(rules,path){
-  const key=/^\/papers\/[^/]+\/source\.md$/.test(path)?'/papers/*/source.md':path;
+  const key=/^\/papers\/[^/]+\/source\.md$/.test(path)?'/papers/*/source.md'
+    :/^\/papers\/[^/]+\/translations\/en\/[^/]+\.md$/.test(path)?'/papers/*/translations/en/*.md':path;
   return {...rules.get('/*'),...rules.get(key)};
 }
 

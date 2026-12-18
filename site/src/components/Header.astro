@@ -2,18 +2,65 @@
 import { catalog, hrefFor, routeFor, ui } from '../lib/site.mjs';
 const { lang, slug } = Astro.props;
 const t = ui[lang];
-const paperRoute=slug.startsWith('papers/')?routeFor(slug):null;
+const zh = lang === 'zh';
+const paperRoute = slug.startsWith('papers/') ? routeFor(slug) : null;
 ---
 <a class="skip" href="#main-content">{t.skip}</a>
 <header class="site-header">
   <div class="container-site header-inner">
-    <a class="brand" href={hrefFor('',lang)}><img src="/favicon.svg" alt="" width="30" height="30" />ASIRight.org</a>
+    <a class="brand" href={hrefFor('', lang)}>
+      <img src="/favicon.svg" alt="" width="30" height="30" />
+      <span>ASIRight<span class="brand-dot">.org</span></span>
+    </a>
     <nav class="nav" aria-label={t.nav}>
-      {catalog.nav.map(id => <a href={hrefFor(id,lang)} aria-current={slug === id || slug.startsWith(id + '/') || (id==='research' && slug.startsWith('papers/')) ? 'page' : undefined}>{t[id]}</a>)}
+      {catalog.nav.map(id => (
+        <a
+          href={hrefFor(id, lang)}
+          aria-current={slug === id || slug.startsWith(id + '/') || (id === 'research' && slug.startsWith('papers/')) ? 'page' : undefined}
+        >
+          {t[id]}
+        </a>
+      ))}
     </nav>
-    <nav class="language" aria-label={t.language}>
-      <a href={hrefFor(slug,'en')} lang="en" hreflang={slug.startsWith('papers/')?undefined:'en'} aria-current={lang === 'en' ? 'page' : undefined}>{paperRoute?(paperRoute.content_languages.en==='en'?'EN · '+paperRoute.translation_statuses.en:'EN UI'):'EN'}</a>
-      <a href={hrefFor(slug,'zh')} lang="zh-Hant" hreflang={slug.startsWith('papers/')?undefined:'zh-Hant'} aria-current={lang === 'zh' ? 'page' : undefined}>{paperRoute?'繁中原稿':'繁中'}</a>
-    </nav>
+    <div class="header-tools">
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggleBtn"
+        aria-label={zh ? '切換明亮／深空暗黑主題' : 'Toggle light / dark observatory theme'}
+        title={zh ? '切換明亮／深空暗黑主題' : 'Toggle light / dark theme'}
+      >
+        <span class="theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <nav class="language" aria-label={t.language}>
+        <a
+          href={hrefFor(slug, 'en')}
+          lang="en"
+          hreflang={slug.startsWith('papers/') ? undefined : 'en'}
+          aria-current={lang === 'en' ? 'page' : undefined}
+        >
+          {paperRoute ? (paperRoute.content_languages.en === 'en' ? 'EN · ' + paperRoute.translation_statuses.en : 'EN UI') : 'EN'}
+        </a>
+        <a
+          href={hrefFor(slug, 'zh')}
+          lang="zh-Hant"
+          hreflang={slug.startsWith('papers/') ? undefined : 'zh-Hant'}
+          aria-current={lang === 'zh' ? 'page' : undefined}
+        >
+          {paperRoute ? '繁中原稿' : '繁中'}
+        </a>
+      </nav>
+    </div>
   </div>
 </header>
+<script>
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('asiright_theme', next); } catch {}
+    });
+  }
+</script>

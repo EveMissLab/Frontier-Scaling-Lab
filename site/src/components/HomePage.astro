@@ -1,50 +1,164 @@
 ---
 import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
+import { featuredPapers, libraryManifest, seriesList } from '../lib/reader-catalog.mjs';
+import { translationFor } from '../lib/translation-catalog.mjs';
 import DomainCards from './DomainCards.astro';
 import NewsCards from './NewsCards.astro';
+
 const { lang, route } = Astro.props;
 const t = ui[lang];
-const sample = { site: 'ASIRight.org', stage: catalog.stage, status: 'preview_not_published', languages: ['en','zh-Hant'], research: 'Frontier Scaling Lab', evaluation: 'deferred' };
+const zh = lang === 'zh';
+const c = libraryManifest.counts;
+
+const telemetry = [
+  { value: String(c.papers), label: zh ? '篇公開研究論文' : 'Open manuscripts' },
+  { value: String(c.series), label: zh ? '大形式化理論系列' : 'Formal theory series' },
+  { value: c.total_math.toLocaleString('en-US'), label: zh ? '條原生 MathML 公式' : 'Native MathML formulas' },
+  { value: '92', label: zh ? '項觀測指標定義' : 'Indicator definitions' },
+  { value: '49', label: zh ? '筆歷史證據事件' : 'Historical evidence events' },
+  { value: (c.total_bytes / 1024 / 1024).toFixed(2) + ' MB', label: zh ? '固定來源原始語料' : 'Pinned source corpus' },
+];
 ---
-<section class="hero">
+<section class="hero asi-hero">
   <div class="container-site hero-grid">
     <div class="hero-copy" data-hero>
-      <p class="kicker">EVEMISSLAB · {pick(route.kicker,lang)}</p>
-      <div><span class="status">{t.preview}</span></div>
-      <h1>{pick(route.title,lang)}</h1>
-      <p class="lead">{pick(route.description,lang)}</p>
-      <p>{pick(route.body,lang)}</p>
-      <div class="actions"><a class="btn primary" href={hrefFor('research',lang)}>{t.readResearch}</a><a class="btn" href={hrefFor('observatory',lang)}>{t.readObservatory}</a></div>
+      <p class="kicker">EVEMISSLAB · {pick(route.kicker, lang)}</p>
+      <div><span class="status status-accent">{t.preview}</span></div>
+      <h1>{pick(route.title, lang)}</h1>
+      <p class="lead">{pick(route.description, lang)}</p>
+      <p>{pick(route.body, lang)}</p>
+      <div class="actions">
+        <a class="btn primary" href={hrefFor('research', lang)}>{t.readResearch}</a>
+        <a class="btn" href={hrefFor('observatory', lang)}>{t.readObservatory}</a>
+        <a class="btn" href={hrefFor('search', lang)}>{zh ? '全文搜尋' : 'Search library'}</a>
+      </div>
     </div>
-    <div class="terminal">
-      <p>{t.meta} · <a href="/ai/manifest.json">/ai/manifest.json</a></p>
-      <pre>{JSON.stringify(sample,null,2)}</pre>
+    <div class="asi-telemetry" aria-label={t.meta}>
+      <div class="asi-telemetry-head">
+        <span>{t.meta}</span>
+        <a href="/papers/index.json">/papers/index.json</a>
+      </div>
+      <div class="asi-telemetry-grid">
+        {telemetry.map(item => (
+          <div class="asi-stat-cell">
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="asi-telemetry-foot">
+        <span>{zh ? '來源倉庫' : 'Pinned source'}: <code>Frontier-Scaling-Lab@{libraryManifest.source_commit.slice(0, 7)}</code></span>
+        <a href="/ai/manifest.json">/ai/manifest.json</a>
+      </div>
     </div>
   </div>
 </section>
+
 <div class="container-site">
-  <section class="section">
-    <div class="section-title"><p class="kicker">01 / Research</p><h2>{t.domains}</h2></div>
-    <DomainCards lang={lang} linked={true} />
-  </section>
-  <section class="section">
-    <div class="section-title"><p class="kicker">02 / Observatory</p><h2>{t.observatory}</h2></div>
-    <div class="split">
-      <a class="research-card" href={hrefFor('observatory',lang)}><h3>{t.readObservatory}</h3><p>{lang === 'zh' ? '唯讀來源盤點、未測量指標與證據分類。' : 'Read-only source inventory, unmeasured indicators and evidence classes.'}</p></a>
-      <a class="research-card" href={hrefFor('experiments',lang)}><h3>{t.experiments}</h3><p>{lang === 'zh' ? '研究證書、實驗方法與證據狀態。' : 'Research receipts, experimental methods and evidence status.'}</p></a>
+  <section class="section" id="featured-theories">
+    <div class="section-title section-head-row">
+      <div>
+        <p class="kicker">01 / {zh ? '精選必讀理論' : 'FLAGSHIP THEORIES'}</p>
+        <h2>{zh ? '核心理論大作與閱讀起點' : 'Featured manuscripts & entry points'}</h2>
+        <p>{zh ? '精選六篇橫跨 ASI 存在論、遞迴智能統一理論、全域光譜公設、AI 供應商悖論與反身性觀測的代表作，點擊即可閱讀完整正文與公式。' : 'Six flagship entry points spanning ASI ontology, unified recursive intelligence, global-spectrum foundations, the AI supplier paradox, and reflexive autonomy.'}</p>
+      </div>
+      <a class="btn" href={hrefFor('research', lang)}>{zh ? '查看全部 117 篇 →' : 'View all 117 papers →'}</a>
+    </div>
+    <div class="card-grid">
+      {featuredPapers.map(p => {
+        const tr = translationFor(p);
+        const hasEn = tr?.preview_eligible === true;
+        return (
+          <a class="research-card flagship-card" href={hrefFor('papers/' + p.id, lang)}>
+            <div class="card-meta-row">
+              <span class="badge-series">{p.series}</span>
+              <span class="card-date">{p.version} · {p.date}</span>
+            </div>
+            <h3>{zh ? p.original_title : (hasEn ? tr.record.title : p.navigation_title_en)}</h3>
+            <p class="card-excerpt">{zh ? (p.excerpt_zh || p.source_status) : (p.executive_summary_en || p.status_en)}</p>
+            <div class="card-foot-row">
+              <span class="status">{zh ? '繁中原稿' : (hasEn ? 'EN Draft + ZH' : 'ZH Original · EN Nav')}</span>
+              <span class="card-math">{p.math_count} {zh ? '公式' : 'eqs'} · {p.headings_count} {zh ? '章節' : 'secs'}</span>
+            </div>
+          </a>
+        );
+      })}
     </div>
   </section>
-  <section class="section">
-    <div class="section-title"><p class="kicker">03 / News</p><h2>{t.periods}</h2><p>{t.newsNote}</p><a href={hrefFor('news',lang)}>{t.allNews}</a></div>
-    <NewsCards lang={lang} />
+
+  <section class="section" id="theory-series">
+    <div class="section-title">
+      <p class="kicker">02 / {zh ? '七大理論體系' : 'SEVEN RESEARCH SERIES'}</p>
+      <h2>{zh ? 'Frontier Scaling Lab 完整理論圖書館' : 'Complete Frontier Scaling Lab theory archive'}</h2>
+      <p>{zh ? '點選任一系列，直接檢視該系列全部公開原稿、章節與原生 MathML 公式。' : 'Select any series below to filter the full open research library.'}</p>
+    </div>
+    <div class="series-grid">
+      {seriesList.map(s => (
+        <a class="research-card series-card" href={hrefFor('research', lang) + '#' + s.id}>
+          <div class="card-meta-row">
+            <span class="badge-series">{s.series}</span>
+            <span class="series-count">{s.count} {zh ? '篇論文' : 'papers'}</span>
+          </div>
+          <h3>{zh ? s.short.zh : s.short.en}</h3>
+          <p>{zh ? s.description.zh : s.description.en}</p>
+          <div class="card-foot-row">
+            <span class="status">{s.total_math.toLocaleString('en-US')} {zh ? '條公式' : 'formulas'}</span>
+            <span class="card-link-hint">{zh ? '瀏覽系列 →' : 'Browse series →'}</span>
+          </div>
+        </a>
+      ))}
+    </div>
   </section>
+
+  <section class="section" id="research-domains">
+    <div class="section-title">
+      <p class="kicker">03 / {zh ? '六大研究領域' : 'SIX RESEARCH DOMAINS'}</p>
+      <h2>{t.domains}</h2>
+      <p>{zh ? '依研究主題維度瀏覽全部 117 篇理論與觀測報告。' : 'Navigate all 117 manuscripts by conceptual research domain.'}</p>
+    </div>
+    <DomainCards lang={lang} linked={true} />
+  </section>
+
   <section class="section">
-    <div class="section-title"><p class="kicker">04 / Sources</p><h2>{t.roadmap}</h2></div>
+    <div class="section-title">
+      <p class="kicker">04 / {zh ? '前沿觀測站與可重現證據' : 'OBSERVATORY & REPRODUCIBLE EVIDENCE'}</p>
+      <h2>{t.observatory}</h2>
+    </div>
+    <div class="card-grid">
+      <a class="research-card" href={hrefFor('observatory', lang)}>
+        <p class="kicker">OBSERVATORY</p>
+        <h3>{t.readObservatory}</h3>
+        <p>{zh ? '唯讀來源盤點、7 種證據分類與 5 組情境參數配置，不混淆推測與實測。' : 'Read-only source inventory, 7 evidence classes, and 5 scenario configs with strict empirical boundaries.'}</p>
+      </a>
+      <a class="research-card" href={hrefFor('observatory/indicators', lang)}>
+        <p class="kicker">92 INDICATORS</p>
+        <h3>{zh ? '智能指標探索器' : 'Indicator explorer'}</h3>
+        <p>{zh ? '檢視 92 項前沿智能指標定義覆蓋率、缺值分布與保留單位的來源數值聲明。' : 'Explore 92 indicator definitions, missingness coverage, and unit-preserving source assertions.'}</p>
+      </a>
+      <a class="research-card" href={hrefFor('observatory/history', lang)}>
+        <p class="kicker">49 EVENTS</p>
+        <h3>{zh ? '歷史證據時間軸' : 'Historical timeline'}</h3>
+        <p>{zh ? '回溯 49 筆已收錄事件，明確區分事件日、發布日與收錄截止日。' : 'Trace 49 dated repository events separating event dates, publication dates, and capture cutoffs.'}</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title section-head-row">
+      <div>
+        <p class="kicker">05 / {zh ? '方法論、實驗、週期動態與開源倉庫' : 'METHODOLOGY, EXPERIMENTS & SOURCES'}</p>
+        <h2>{t.roadmap}</h2>
+      </div>
+      <a href={hrefFor('news', lang)}>{t.allNews} →</a>
+    </div>
     <div class="split">
-      <a class="research-card" href={hrefFor('archive',lang)}><h3>{t.archive}</h3><p>{lang === 'zh' ? '已核對研究候選索引；原稿與雙語發布待審查。' : 'Verified candidate inventory; manuscript publication and translations remain under review.'}</p></a>
-      <a class="research-card" href={hrefFor('methodology',lang)}><h3>{t.method}</h3><p>{lang === 'zh' ? '區分理論、觀測、證據與發布狀態。' : 'Distinguish theory, observation, evidence and publication status.'}</p></a>
-      <a class="research-card" href={catalog.repository}><h3>{t.source}</h3><p>Frontier Scaling Lab</p></a>
-      <a class="research-card" href={catalog.sister}><h3>{t.sister}</h3><p>AGIRight.org</p></a>
+      <a class="research-card" href={hrefFor('experiments', lang)}><h3>{t.experiments}</h3><p>{zh ? '合成與有限數學驗證回執、可重現邊界與實測缺口聲明。' : 'Synthetic and finite-fixture validation receipts and explicit reproducibility boundaries.'}</p></a>
+      <a class="research-card" href={hrefFor('methodology', lang)}><h3>{t.method}</h3><p>{zh ? '嚴格區分理論假說、未測量指標、合成示範與實證觀測。' : 'Distinguish theory, unmeasured indicators, synthetic demos, and empirical observations.'}</p></a>
+      <a class="research-card" href={hrefFor('archive', lang)}><h3>{t.archive}</h3><p>{zh ? '固定 Git 來源快照、原稿雜湊歷史與譯文修訂紀錄。' : 'Pinned Git snapshots, original SHA-256 history, and translation revision records.'}</p></a>
+      <a class="research-card" href={catalog.repository}><h3>{t.source}</h3><p>{zh ? '前往 EveMissLab/Frontier-Scaling-Lab（Apache-2.0）檢視全部原始碼與論文。' : 'Inspect full source code, tests, and manuscripts on GitHub (Apache-2.0).'}</p></a>
+    </div>
+    <div style="margin-top:1.25rem">
+      <NewsCards lang={lang} />
     </div>
   </section>
 </div>

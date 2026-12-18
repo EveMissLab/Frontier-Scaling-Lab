@@ -7,12 +7,7 @@
   Content-Disposition: attachment
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex, nofollow
-/papers/rai-gse-00/translations/en/r2.md
-  Content-Type: text/plain; charset=utf-8
-  Content-Disposition: attachment
-  X-Content-Type-Options: nosniff
-  X-Robots-Tag: noindex, nofollow
-/papers/rai-gse-06/translations/en/r2.md
+/papers/*/translations/en/*.md
   Content-Type: text/plain; charset=utf-8
   Content-Disposition: attachment
   X-Content-Type-Options: nosniff

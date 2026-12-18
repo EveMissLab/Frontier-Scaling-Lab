@@ -1,7 +1,7 @@
 // Original ASIRight preview copy; not research publication records.
 export const catalog = {
-  "version": "0.1.0",
-  "stage": "P5A",
+  "version": "0.2.0",
+  "stage": "P6",
   "productionReady": false,
   "intendedOrigin": "https://asiright.org",
   "repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
@@ -47,16 +47,16 @@ export const catalog = {
         "zh": "智能研究"
       },
       "description": {
-        "en": "Explore the fixed-source research inventory and its candidate domains.",
-        "zh": "探索固定來源的研究候選索引及智能研究領域。"
+        "en": "Browse all 117 open manuscripts across 7 formal theory series and 6 intelligence domains.",
+        "zh": "完整瀏覽 7 大理論體系、6 大智能領域、共 117 篇 Frontier Scaling Lab 公開研究論文。"
       },
       "kicker": {
-        "en": "01 / RESEARCH",
-        "zh": "01 / 研究"
+        "en": "01 / RESEARCH LIBRARY",
+        "zh": "01 / 研究文庫"
       },
       "body": {
-        "en": "Explore the candidate inventory, selected original and draft readers, and the bounded discovery index.",
-        "zh": "探索候選索引、選定正式原稿及英文初稿閱讀器，以及受控研究搜尋。"
+        "en": "Every manuscript below is rendered directly from the pinned Frontier Scaling Lab Git source with native MathML equations, section outlines, and SHA-256 verifiable UTF-8 Markdown downloads.",
+        "zh": "以下 117 篇研究原稿全數直接取自 Frontier Scaling Lab 固定 Git 版本，提供原生 MathML 數學排版、章節目錄、系列串聯與 SHA-256 可驗證原檔下載。"
       }
     },
     {
@@ -75,8 +75,8 @@ export const catalog = {
         "zh": "02 / 觀測"
       },
       "body": {
-        "en": "P3A separates recorded provider assertions, unmeasured indicator definitions, scenario configurations and validation records. No independent capability measurement, current price claim, computed scenario estimate or provider ranking is established by this projection.",
-        "zh": "P3A 區分來源收錄聲明、未測量指標、情境設定與驗證紀錄。本投影不建立獨立能力實測、現行價格、已計算的情境估算或供應商排名。"
+        "en": "Separates recorded provider assertions, unmeasured indicator definitions, scenario configurations and validation records. No independent capability measurement, current price claim, computed scenario estimate or provider ranking is assumed without empirical verification.",
+        "zh": "嚴格區分來源收錄聲明、未測量指標、情境設定與驗證紀錄。本觀測站不以推測替代實測，不建立未經查核的現行價格或供應商排名。"
       }
     },
     {
@@ -103,20 +103,20 @@ export const catalog = {
       "slug": "news",
       "kind": "news",
       "title": {
-        "en": "Frontier news",
-        "zh": "AI 前沿新聞"
+        "en": "Research dispatches & frontier news",
+        "zh": "研究動態與前沿情報"
       },
       "description": {
-        "en": "Weekly, monthly, quarterly and annual reports draw on a shared event registry.",
-        "zh": "週報、月報、季報與年報共用一份事件登錄庫。"
+        "en": "Published Frontier Scaling Lab research milestones alongside weekly, monthly, quarterly and annual intelligence windows.",
+        "zh": "收錄 Frontier Scaling Lab 核心理論發布里程碑，並串接週報、月報、季報與年報事件登錄庫。"
       },
       "kicker": {
-        "en": "04 / NEWS",
-        "zh": "04 / 新聞"
+        "en": "04 / DISPATCHES",
+        "zh": "04 / 動態"
       },
       "body": {
-        "en": "Each draft records which event revisions qualified at its cutoff. This preview shows only editorial progress and aggregate archive counts.",
-        "zh": "每一版草稿都記錄截至當時符合條件的事件版本。此處只顯示編輯進度與典藏統計。"
+        "en": "Follow major theoretical releases from Frontier Scaling Lab and inspect the source-bound periodic editorial registry.",
+        "zh": "追蹤 Frontier Scaling Lab 重大理論與觀測系列發布，並檢視來源可溯源的四週期情報登錄進度。"
       }
     },
     {
@@ -215,8 +215,8 @@ export const catalog = {
         "zh": "05 / 典藏"
       },
       "body": {
-        "en": "Browse the fixed-source series inventory, selected original snapshots, translation revision history and explicitly declared source relationships. This is an engineering preview, not a production publication.",
-        "zh": "瀏覽固定來源研究系列、選定原稿快照、譯文版本歷史與原稿明示的研究關聯。本區為工程預覽，非正式發布。"
+        "en": "Browse all 7 formal research series, 117 SHA-256 verified original snapshots, English translation revision history, and explicitly declared source relationships.",
+        "zh": "完整瀏覽 7 大正式研究系列、117 篇 SHA-256 雜湊鎖定原稿快照、英文譯文修訂歷史與原稿明示的研究關聯。"
       }
     },
     {
@@ -235,8 +235,8 @@ export const catalog = {
         "zh": "06 / 方法"
       },
       "body": {
-        "en": "P3A verifies original source identity and evidence-class preservation. Source assertions, definitions, scenarios, validation records and empirical measurements remain distinct.",
-        "zh": "P3A 驗證原始來源身分與證據分類保留；來源聲明、指標定義、情境設定、驗證紀錄及實證測量各自獨立。"
+        "en": "Original source identity and evidence-class boundaries are preserved across every manuscript and observatory projection: assertions, definitions, scenarios, validation records and empirical measurements remain strictly distinct.",
+        "zh": "全站每一篇研究原稿與觀測投影皆保留來源指紋與證據分類邊界：來源聲明、指標定義、情境設定、驗證紀錄與實證測量各自獨立，絕不混同。"
       }
     },
     {
@@ -255,8 +255,8 @@ export const catalog = {
         "zh": "07 / 機構"
       },
       "body": {
-        "en": "ASIRight is planned as EveMissLab’s intelligence research publication platform, with Frontier Scaling Lab as its canonical research repository. AGIRight is its sister platform for rights, governance and coexistence. The ASIRight domain is not activated by this preview.",
-        "zh": "ASIRight 規劃為 EveMissLab 的智能研究發布平台，以 Frontier Scaling Lab 為正式研究倉庫；AGIRight 為權利、治理與共存的姊妹平台。本預覽不會啟用 ASIRight 正式網域。"
+        "en": "ASIRight.org is EveMissLab’s independent frontier intelligence research platform and formal theory library, grounded in the open-source Frontier Scaling Lab repository (Apache-2.0). AGIRight.org is its sister platform dedicated to AI rights, governance, and institutional coexistence.",
+        "zh": "ASIRight.org 是 EveMissLab 獨立運作的前沿智能研究發布平台與形式化理論圖書館，以開源倉庫 Frontier Scaling Lab（Apache-2.0）為正典研究來源；AGIRight.org 則是聚焦 AI 權利、治理與共存制度的姊妹平台。"
       }
     },
     {
@@ -267,16 +267,16 @@ export const catalog = {
         "zh": "研究搜尋"
       },
       "description": {
-        "en": "Search selected manuscripts, research series and version history locally.",
-        "zh": "在本地搜尋選定論文、研究系列及版本歷史。"
+        "en": "Search all 117 canonical manuscripts, 7 theory series, and translation revisions locally.",
+        "zh": "在本地即時搜尋全部 117 篇正典研究原稿、7 大理論系列與雙語譯文版本。"
       },
       "kicker": {
         "en": "06 / DISCOVERY",
         "zh": "06 / 搜尋"
       },
       "body": {
-        "en": "Full-text search covers the two selected original manuscripts and their eligible English drafts. The seven series and four revision records are metadata-only. All other candidates remain in the maintainer inventory.",
-        "zh": "全文搜尋涵蓋兩份選定原稿與可用英文初稿；七個研究系列與四筆譯文版本紀錄僅提供資料索引。其他候選原稿留在維護者索引。"
+        "en": "Local client-side search across all 117 Frontier Scaling Lab manuscripts (titles, section headings, abstracts, and core text), 7 research series, and English translation drafts.",
+        "zh": "本地端零外部相依搜尋，涵蓋全部 117 篇 Frontier Scaling Lab 研究原稿（標題、章節、摘要與核心正文）、7 大研究系列與英文譯文初稿。"
       }
     },
     {

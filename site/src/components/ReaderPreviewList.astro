@@ -1,23 +1,227 @@
 ---
-import { papers } from '../lib/reader-catalog.mjs';
+import { catalog, hrefFor, pick } from '../lib/site.mjs';
+import { papers, seriesList } from '../lib/reader-catalog.mjs';
 import { translationFor } from '../lib/translation-catalog.mjs';
-import { hrefFor } from '../lib/site.mjs';
-const {lang}=Astro.props;
-const zh=lang==='zh';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+
+const papersBySeries = seriesList.map(s => ({
+  ...s,
+  items: papers.filter(p => p.series === s.series),
+}));
+
+const t = zh ? {
+  kicker: 'P6 / FULL RESEARCH LIBRARY',
+  title: '完整研究與理論圖書館（117 篇）',
+  sub: '點選上方系列標籤、研究領域或輸入關鍵字即時篩選；每一篇皆可直接在站內閱讀完整正文、公式與下載原稿。',
+  allSeries: '全部系列',
+  allDomains: '全部領域',
+  filterPlaceholder: '輸入關鍵字快速過濾（例：奇點、神諭、供應商悖論、RSI、表徵場、泡沫）…',
+  showing: '目前顯示',
+  unit: '篇論文',
+  reset: '重設篩選',
+  empty: '沒有符合目前篩選條件的論文，請清除篩選條件。',
+  read: '閱讀全文',
+  download: '原稿 .md',
+} : {
+  kicker: 'P6 / FULL RESEARCH LIBRARY',
+  title: 'Complete Research & Theory Library (117 Papers)',
+  sub: 'Filter instantaneously by theory series, conceptual domain, or keyword. Every manuscript opens directly in the MathML reader with verbatim Markdown download.',
+  allSeries: 'All series',
+  allDomains: 'All domains',
+  filterPlaceholder: 'Filter by keyword (e.g. singularity, supplier paradox, RSI, representation, bubble)…',
+  showing: 'Showing',
+  unit: 'papers',
+  reset: 'Reset',
+  empty: 'No manuscripts match the current filters.',
+  read: 'Read paper',
+  download: 'Source .md',
+};
 ---
 <section class="section" id="reader-previews">
+  <div id="library-browser"></div>
   <div class="section-title">
-    <p class="kicker">P2C / ORIGINALS AND TRANSLATION DRAFTS</p>
-    <h2>{zh?'原稿閱讀器預覽':'Original manuscript reader previews'}</h2>
-    <p>{zh?'兩份原稿及來源綁定英文初稿，尚未核准正式發布或獨立語義審查。':'Two originals and source-bound English drafts; no production or independent semantic approval.'}</p>
+    <p class="kicker">{t.kicker}</p>
+    <h2>{t.title}</h2>
+    <p>{t.sub}</p>
   </div>
-  <div class="split">
-    {papers.map(p=><a class="research-card" href={hrefFor('papers/'+p.id,lang)}>
-      <p class="kicker">{p.id.toUpperCase()} · {p.version}</p>
-      <h3>{zh?p.original_title:(translationFor(p)?.preview_eligible?translationFor(p).record.title:p.navigation_title_en)}</h3>
-      <p>{zh?'繁體中文原稿 · 英文譯文狀態：'+(translationFor(p)?.state??'not_translated'):translationFor(p)?.preview_eligible?'English translation · '+translationFor(p).state:'Original-language fallback'}</p>
-      <span class="status">{zh?'工程預覽':'Engineering preview'}</span>
-    </a>)}
+
+  <div class="library-toolbar research-card" id="library-toolbar">
+    <div class="series-pills" role="group" aria-label={zh ? '依系列篩選' : 'Filter by series'}>
+      <button type="button" class="pill-btn active" data-filter-series="">
+        {t.allSeries} <span>{papers.length}</span>
+      </button>
+      {seriesList.map(s => (
+        <button type="button" class="pill-btn" data-filter-series={s.series}>
+          {s.series} <span>{s.count}</span>
+        </button>
+      ))}
+    </div>
+    <div class="library-controls-row">
+      <input
+        type="search"
+        id="library-query"
+        class="library-input"
+        placeholder={t.filterPlaceholder}
+        aria-label={t.filterPlaceholder}
+        autocomplete="off"
+      />
+      <select id="library-domain" class="library-select" aria-label={t.allDomains}>
+        <option value="">{t.allDomains}</option>
+        {catalog.domains.map(d => (
+          <option value={d.id}>{pick(d.title, lang)}</option>
+        ))}
+      </select>
+      <button type="button" id="library-reset" class="btn">{t.reset}</button>
+    </div>
+    <p class="library-count" id="library-count" aria-live="polite">
+      {t.showing} <strong id="library-visible-num">{papers.length}</strong> / {papers.length} {t.unit}
+    </p>
   </div>
-  <p style="margin-top:1rem"><a href="/papers/index.json">{zh?'閱讀器機器可讀索引':'Machine-readable reader index'}</a> · <a href="/translations/index.json">{zh?'譯文版本登錄':'Translation registry'}</a></p>
+
+  <p id="library-empty" class="research-card" hidden style="margin-top:1rem">{t.empty}</p>
+
+  <div id="library-groups">
+    {papersBySeries.map(group => (
+      <div class="library-series-group" id={group.id} data-series-group={group.series}>
+        <div class="series-group-header">
+          <div>
+            <p class="kicker">{group.series} · {group.count} {zh ? '篇論文' : 'MANUSCRIPTS'}</p>
+            <h3>{zh ? group.name.zh : group.name.en}</h3>
+            <p class="muted-line">{zh ? group.description.zh : group.description.en}</p>
+          </div>
+        </div>
+        <div class="library-paper-grid">
+          {group.items.map(p => {
+            const tr = translationFor(p);
+            const hasEn = tr?.preview_eligible === true;
+            const searchBlob = `${p.id} ${p.series} ${p.domain} ${p.original_title} ${p.navigation_title_en} ${p.excerpt_zh} ${p.version}`.toLowerCase();
+            return (
+              <article
+                class="research-card paper-item-card"
+                data-paper-card={p.id}
+                data-series={p.series}
+                data-domain={p.domain}
+                data-search={searchBlob}
+              >
+                <div class="card-meta-row">
+                  <span class="badge-series">{p.id.toUpperCase()}</span>
+                  <span class="card-date">{p.version} · {p.date}</span>
+                </div>
+                <h4>
+                  <a href={hrefFor('papers/' + p.id, lang)}>
+                    {zh ? p.original_title : (hasEn ? tr.record.title : p.navigation_title_en)}
+                  </a>
+                </h4>
+                {!zh && !hasEn && <p class="card-orig-title" lang="zh-Hant">{p.original_title}</p>}
+                <p class="card-excerpt">{zh ? (p.excerpt_zh || p.source_status) : p.status_en}</p>
+                <div class="card-foot-row">
+                  <div class="card-badges">
+                    <span class="status">{zh ? (hasEn ? '中 + 英初稿' : '繁中原稿') : (hasEn ? 'EN Draft' : 'ZH Original')}</span>
+                    <span class="card-math">{p.math_count} {zh ? '公式' : 'eqs'} · {(p.bytes / 1024).toFixed(1)} KB</span>
+                  </div>
+                  <div class="card-inline-links">
+                    <a href={hrefFor('papers/' + p.id, lang)}>{t.read} →</a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p style="margin-top:1.5rem">
+    <a href="/papers/index.json">{zh ? '閱讀器機器可讀索引' : 'Machine-readable reader index'}</a> ·
+    <a href="/translations/index.json">{zh ? '譯文版本登錄' : 'Translation registry'}</a>
+  </p>
 </section>
+
+<script>
+  const toolbar = document.getElementById('library-toolbar');
+  if (toolbar) {
+    let activeSeries = '';
+    const queryEl = document.getElementById('library-query') as HTMLInputElement | null;
+    const domainEl = document.getElementById('library-domain') as HTMLSelectElement | null;
+    const resetEl = document.getElementById('library-reset');
+    const countNum = document.getElementById('library-visible-num');
+    const emptyEl = document.getElementById('library-empty');
+    const pills = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-filter-series]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-series-group]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-paper-card]')];
+
+    function applyFilter() {
+      const q = (queryEl?.value || '').trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const dom = domainEl?.value || '';
+      let visible = 0;
+
+      for (const card of cards) {
+        const okSeries = !activeSeries || card.dataset.series === activeSeries;
+        const okDomain = !dom || card.dataset.domain === dom;
+        const hay = card.dataset.search || '';
+        const okQuery = terms.every(term => hay.includes(term));
+        const show = okSeries && okDomain && okQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      }
+
+      for (const group of groups) {
+        const hasVisible = group.querySelector('[data-paper-card]:not([hidden])') !== null;
+        group.hidden = !hasVisible;
+      }
+
+      if (countNum) countNum.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+    }
+
+    function setSeries(series: string) {
+      activeSeries = series;
+      for (const p of pills) {
+        p.classList.toggle('active', (p.dataset.filterSeries || '') === activeSeries);
+      }
+      applyFilter();
+    }
+
+    for (const p of pills) {
+      p.addEventListener('click', () => setSeries(p.dataset.filterSeries || ''));
+    }
+    queryEl?.addEventListener('input', applyFilter);
+    domainEl?.addEventListener('change', applyFilter);
+    resetEl?.addEventListener('click', () => {
+      if (queryEl) queryEl.value = '';
+      if (domainEl) domainEl.value = '';
+      setSeries('');
+    });
+
+    // Domain cards on the same page can filter directly
+    for (const dCard of document.querySelectorAll<HTMLElement>('[data-pick-domain]')) {
+      dCard.addEventListener('click', () => {
+        const dom = dCard.dataset.pickDomain || '';
+        if (domainEl) domainEl.value = dom;
+        setSeries('');
+      });
+    }
+
+    // Respect incoming hash like #series-dcq-oriit or #ontology
+    function syncFromHash() {
+      const h = location.hash.replace(/^#/, '');
+      if (!h) return;
+      const seriesGroup = groups.find(g => g.id === h);
+      if (seriesGroup && seriesGroup.dataset.seriesGroup) {
+        setSeries(seriesGroup.dataset.seriesGroup);
+        document.getElementById('library-browser')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (domainEl && [...domainEl.options].some(o => o.value === h)) {
+        domainEl.value = h;
+        setSeries('');
+        document.getElementById('library-browser')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+  }
+</script>

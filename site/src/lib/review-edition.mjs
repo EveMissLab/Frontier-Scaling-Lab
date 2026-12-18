@@ -7,7 +7,7 @@ import {checkArtifact} from './beta-preflight.mjs';
 import {proposals,readDossier} from './editorial-review.mjs';
 import {digest} from './news-registry.mjs';
 
-const baseline='716dce7ec4bcdd8ccbd1396101d63af4deb7c398ca17eee83b06bdc0edf50de5';
+const baseline='98846ed87100902340ba346880459d32f18585c8c76a81e1efe51947ab7ead73';
 const index=p=>p.slice(1)+'index.html';
 const json=v=>JSON.stringify(v,null,2)+'\n';
 export function verifyIsolation(publicFiles){

@@ -13,16 +13,20 @@ function event(r,type,actor,extra={}){
   return {id:r.id+'-'+type,type,actor,date:'2026-12-15',source_sha256:r.source.sha256,translation_sha256:r.translation.sha256,...extra};
 }
 function requested(r){r.events.push(event(r,'review_requested',r.translation.author));return r;}
-const source=papers[0];
-test('actual registry retains four revisions and two current drafts',()=>{
-  assert.equal(validateRegistry(registry),true);assert.equal(registry.records.length,4);assert.equal(registry.policy.approved_reviewers.length,0);
-  for(const p of papers){const r=latestRevision(registry,p.id);assert.equal(r.revision,2);assert.equal(translationFor(p).state,'draft');}
+const translatedPapers=papers.filter(p=>translationFor(p));
+const upgradedPapers=translatedPapers.filter(p=>latestRevision(registry,p.id).revision>=2);
+const source=papers.find(p=>p.id===registry.records[0].paper_id);
+test('actual registry retains append-only revisions and current drafts',()=>{
+  assert.equal(validateRegistry(registry),true);assert.ok(registry.records.length>=6);assert.equal(registry.policy.approved_reviewers.length,0);
+  assert.ok(translatedPapers.length>=4);
+  for(const p of translatedPapers){const r=latestRevision(registry,p.id);assert.ok(r.revision>=1);assert.equal(translationFor(p).state,'draft');}
 });
 test('all historical and current translation bytes match recorded digests',()=>{
   for(const r of registry.records){const f=readTranslationRevision(r);assert.equal(f.bytes.length,r.translation.bytes);assert.equal(createHash('sha256').update(f.bytes).digest('hex'),r.translation.sha256);}
 });
 test('r2 adds exactly standalone notice, r1 body retained',()=>{
-  for(const p of papers){const a=registry.records.find(r=>r.paper_id===p.id&&r.revision===1),b=latestRevision(registry,p.id);
+  assert.ok(upgradedPapers.length>=2);
+  for(const p of upgradedPapers){const a=registry.records.find(r=>r.paper_id===p.id&&r.revision===1),b=latestRevision(registry,p.id);
     const before=readTranslationRevision(a).text,after=readTranslationRevision(b).text;
     assert.match(after,/AI-assisted English translation draft \(revision 2\)/);assert.ok(after.includes(a.source.sha256));
     assert.equal(after.replace(/^> \*\*AI-assisted English translation draft \(revision 2\)\.\*\*[^\n]*\n\n/m,''),before);
@@ -30,10 +34,11 @@ test('r2 adds exactly standalone notice, r1 body retained',()=>{
   }
 });
 test('active translation and original bindings verify',()=>{
-  const r=verifyCurrentTranslations();assert.equal(r.length,2);assert.equal(r.reduce((n,x)=>n+x.formulas,0),34);assert.ok(r.every(x=>x.state==='draft'&&x.structural_match&&!x.semantic_review));
+  const r=verifyCurrentTranslations();assert.equal(r.length,translatedPapers.length);assert.ok(r.reduce((n,x)=>n+x.formulas,0)>=80);assert.ok(r.every(x=>x.state==='draft'&&x.structural_match&&!x.semantic_review));
 });
 test('obsolete revision cannot be projected as current download',()=>{
-  for(const p of papers){assert.throws(()=>readTranslation(p.id,1),/unavailable/);assert.equal(readTranslation(p.id,2).state,'draft');}
+  for(const p of upgradedPapers){assert.throws(()=>readTranslation(p.id,1),/unavailable/);assert.equal(readTranslation(p.id,2).state,'draft');}
+  for(const p of translatedPapers){const r=latestRevision(registry,p.id);assert.equal(readTranslation(p.id,r.revision).state,'draft');}
 });
 test('changed original hash or version becomes stale',()=>{
   for(const patch of [{source_sha256:'0'.repeat(64)},{version:'v9.0.0'},{path:'docs/changed.md'}]){
@@ -101,7 +106,8 @@ test('structural equality does not assert semantic review',()=>{
   assert.equal(x.structural_match,true);assert.equal(x.semantic_review,false);
 });
 test('public translation index labels active drafts and historical revisions',()=>{
-  const x=translationIndex(papers);assert.deepEqual(x.counts,{records:2,draft:2,reviewed:0,stale:0,eligible_previews:2});
-  assert.equal(x.history.length,4);assert.equal(x.history.filter(r=>r.active).length,2);assert.equal(x.production_ready,false);
-  assert.ok(x.records.every(r=>r.revision===2&&r.state==='draft'&&!r.translation_review&&!r.production_approved&&r.download.endsWith('/r2.md')));
+  const x=translationIndex(papers);assert.deepEqual(x.counts,{records:papers.length,draft:translatedPapers.length,reviewed:0,stale:0,eligible_previews:translatedPapers.length});
+  assert.equal(x.history.length,registry.records.length);assert.equal(x.history.filter(r=>r.active).length,translatedPapers.length);assert.equal(x.production_ready,false);
+  const drafts=x.records.filter(r=>r.state==='draft');assert.equal(drafts.length,translatedPapers.length);
+  assert.ok(drafts.every(r=>r.revision>=1&&!r.translation_review&&!r.production_approved&&r.download.endsWith('/r'+r.revision+'.md')));
 });

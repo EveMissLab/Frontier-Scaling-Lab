@@ -94,7 +94,7 @@ test('only the review edition carries draft material, correctly paired and searc
 });
 test('unchanged P5B tree rejects review-only payloads, extra files and missing files',()=>{
   const old=buildCandidate(),shadow=buildReviewEdition();
-  assert.equal(digest(fileManifest(old.files)),'716dce7ec4bcdd8ccbd1396101d63af4deb7c398ca17eee83b06bdc0edf50de5');
+  assert.equal(digest(fileManifest(old.files)),'98846ed87100902340ba346880459d32f18585c8c76a81e1efe51947ab7ead73');
   verifyIsolation(old.files);
   assert.throws(()=>verifyIsolation(shadow.files));
   for(const key of ['zh/research/index.html','search/index.json','llms.txt','ai/manifest.json','index.html']){

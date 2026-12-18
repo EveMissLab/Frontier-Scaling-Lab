@@ -36,7 +36,7 @@ function structure(text){
     if(t.type==='table_close')table=null;
     scan(t);
   }
-  const references=[...text.matchAll(/https?:\/\/[^\s<>()]+/g)].map(x=>x[0]);
+  const references=[...text.matchAll(/https?:\/\/[^\s<>()[\]`"'，。；、！？：（）【】《》「」『』]+/g)].map(x=>x[0].replace(/[.,;:]+$/,''));
   return {code,tables,headings,references};
 }
 export function compareTranslation(original,draft,sourceTitle,draftTitle){
@@ -55,7 +55,7 @@ export function verifyCurrentTranslations(siteDir=process.cwd()){
   const receipts=[];
   for(const r of registry.records)readTranslationRevision(r,siteDir);
   assert(registry.records.every(r=>papers.some(p=>p.id===r.paper_id)),'translation for unselected paper');
-  for(const p of papers){
+  for(const p of papers.filter(p=>registry.records.some(r=>r.paper_id===p.id))){
     const x=translationFor(p);
     assert(x?.preview_eligible,'current translation preview unavailable: '+p.id);
     const result=readTranslation(p.id,x.record.revision,siteDir);

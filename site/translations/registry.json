@@ -2965,6 +2965,487 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "fsl-adaptive-research-en-r1",
+      "paper_id": "fsl-adaptive-research",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.2 | Delayed Realization, Hardware Generations, Parameter Plateaus, and Adaptive Updates",
+      "path": "translations/en/fsl-adaptive-research/r1.md",
+      "download_url": "/papers/fsl-adaptive-research/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/ADAPTIVE_RESEARCH_v0.2.md",
+        "version": "v0.2",
+        "sha256": "05c65badd3b32e5eead91f47e721585726043c5ffd54ca6323fc22dc747ded52"
+      },
+      "translation": {
+        "sha256": "d65624edf74a0615542f83be5538134a1061c09a476be2d2a90abc344c211d26",
+        "bytes": 10097,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-adaptive-research-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "05c65badd3b32e5eead91f47e721585726043c5ffd54ca6323fc22dc747ded52",
+          "translation_sha256": "d65624edf74a0615542f83be5538134a1061c09a476be2d2a90abc344c211d26"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-public-evidence-en-r1",
+      "paper_id": "fsl-public-evidence",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.3 | Public Models, Arena, and User Experience Evidence Layer",
+      "path": "translations/en/fsl-public-evidence/r1.md",
+      "download_url": "/papers/fsl-public-evidence/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/PUBLIC_EVIDENCE_v0.3.md",
+        "version": "v0.3",
+        "sha256": "aebb760b930a1282ba4f1cea5295e9079e26c3cb95e83f72561fce6bddcebb33"
+      },
+      "translation": {
+        "sha256": "6af0a5233afd6f9a6c683e6d527aec260364f36ed2a6af1b77cf082c105f4c9a",
+        "bytes": 13369,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-public-evidence-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "aebb760b930a1282ba4f1cea5295e9079e26c3cb95e83f72561fce6bddcebb33",
+          "translation_sha256": "6af0a5233afd6f9a6c683e6d527aec260364f36ed2a6af1b77cf082c105f4c9a"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-longitudinal-measurement-en-r1",
+      "paper_id": "fsl-longitudinal-measurement",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier Scaling Lab v0.4 | Measurement Mediation in Historical Ratings and Multidimensional Capability Vectors",
+      "path": "translations/en/fsl-longitudinal-measurement/r1.md",
+      "download_url": "/papers/fsl-longitudinal-measurement/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/LONGITUDINAL_MEASUREMENT_v0.4.md",
+        "version": "v0.4",
+        "sha256": "488cb98ea309bd379598a38f60cfb4dedc6225136aae238a93dddfaa3809ae6b"
+      },
+      "translation": {
+        "sha256": "7378607b2be2ea0e5d4945affaa5644f805db6ff1e655a4933f7693f2a3252b2",
+        "bytes": 10435,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-longitudinal-measurement-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "488cb98ea309bd379598a38f60cfb4dedc6225136aae238a93dddfaa3809ae6b",
+          "translation_sha256": "7378607b2be2ea0e5d4945affaa5644f805db6ff1e655a4933f7693f2a3252b2"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-measurement-protocol-en-r1",
+      "paper_id": "fsl-measurement-protocol",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.5 | Identifiable AI Capability Measurement, Delayed Realization, and Diminishing Returns Protocol",
+      "path": "translations/en/fsl-measurement-protocol/r1.md",
+      "download_url": "/papers/fsl-measurement-protocol/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/MEASUREMENT_PROTOCOL_v0.5.md",
+        "version": "v0.5",
+        "sha256": "a098cb24dc9abbcb635917c7cfd3a005809b683cb6f92486b5e4c483bfa8a637"
+      },
+      "translation": {
+        "sha256": "eef19166d1c03b61571962b2d6dd22ed41759c853f23fd401a35dfac72a22495",
+        "bytes": 11951,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-measurement-protocol-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "a098cb24dc9abbcb635917c7cfd3a005809b683cb6f92486b5e4c483bfa8a637",
+          "translation_sha256": "eef19166d1c03b61571962b2d6dd22ed41759c853f23fd401a35dfac72a22495"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-functional-frontier-en-r1",
+      "paper_id": "fsl-functional-frontier",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier Scaling Lab v0.6 | Functional Measurement Standards for Extreme-Duration, Dynamically Adaptive, Top-Tier Deliverables",
+      "path": "translations/en/fsl-functional-frontier/r1.md",
+      "download_url": "/papers/fsl-functional-frontier/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/FUNCTIONAL_FRONTIER_v0.6.md",
+        "version": "v0.6",
+        "sha256": "65fbb58c4d3650cd3d73911c9893b65dae38c61dcf70842e29e5dadf7b224302"
+      },
+      "translation": {
+        "sha256": "1efa5674414eca50c34830df77f3e2d7b784439c2aad863a7896da5457d9f484",
+        "bytes": 14734,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-functional-frontier-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "65fbb58c4d3650cd3d73911c9893b65dae38c61dcf70842e29e5dadf7b224302",
+          "translation_sha256": "1efa5674414eca50c34830df77f3e2d7b784439c2aad863a7896da5457d9f484"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-functional-observatory-en-r1",
+      "paper_id": "fsl-functional-observatory",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.7 | Functional Mission Observatory: From Work Logs to Auditable Deliverables",
+      "path": "translations/en/fsl-functional-observatory/r1.md",
+      "download_url": "/papers/fsl-functional-observatory/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/FUNCTIONAL_OBSERVATORY_v0.7.md",
+        "version": "v0.7",
+        "sha256": "f9bcb2494867dd2ce8c67971d86661b0361570f51a041988d549cace6c006b76"
+      },
+      "translation": {
+        "sha256": "f838fa05a7ecffca4bce0507deb95c23acb0afc35e9d716983ebdf2fb907d61f",
+        "bytes": 9993,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-functional-observatory-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "f9bcb2494867dd2ce8c67971d86661b0361570f51a041988d549cace6c006b76",
+          "translation_sha256": "f838fa05a7ecffca4bce0507deb95c23acb0afc35e9d716983ebdf2fb907d61f"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-blind-dynamic-goal-adaptation-en-r1",
+      "paper_id": "fsl-blind-dynamic-goal-adaptation",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier Scaling Lab v0.8 | Dynamic Goal Adaptation in Extreme-Duration Missions: Blind Interventions and Outcome Acceptance",
+      "path": "translations/en/fsl-blind-dynamic-goal-adaptation/r1.md",
+      "download_url": "/papers/fsl-blind-dynamic-goal-adaptation/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/BLIND_DYNAMIC_GOAL_ADAPTATION_v0.8.md",
+        "version": "v0.8",
+        "sha256": "e01c89262ed7fc52f42176280f8502d4ad010962009f6f8b4e5d2facfc4177a7"
+      },
+      "translation": {
+        "sha256": "969b62270a28c939ce317bf6342a8c079f07099f56462c55f0a082b114531c55",
+        "bytes": 17049,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-blind-dynamic-goal-adaptation-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "e01c89262ed7fc52f42176280f8502d4ad010962009f6f8b4e5d2facfc4177a7",
+          "translation_sha256": "969b62270a28c939ce317bf6342a8c079f07099f56462c55f0a082b114531c55"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-autonomy-access-and-cost-en-r1",
+      "paper_id": "fsl-autonomy-access-and-cost",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier Scaling Lab v0.8.1 | Subscription Reachability and Effective Cost for Long-Horizon Agents",
+      "path": "translations/en/fsl-autonomy-access-and-cost/r1.md",
+      "download_url": "/papers/fsl-autonomy-access-and-cost/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AUTONOMY_ACCESS_AND_COST_v0.8.1.md",
+        "version": "v0.8.1",
+        "sha256": "788766d6629f8c6bd9192ba3188a96c51c2bdc790bb36d51173932bc1f24ef0b"
+      },
+      "translation": {
+        "sha256": "9fd70e3acb32bb56d30c6a81ee1bf89db5d0060a90aafb38407194b0549e4463",
+        "bytes": 8310,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-autonomy-access-and-cost-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "788766d6629f8c6bd9192ba3188a96c51c2bdc790bb36d51173932bc1f24ef0b",
+          "translation_sha256": "9fd70e3acb32bb56d30c6a81ee1bf89db5d0060a90aafb38407194b0549e4463"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-effective-task-purchasing-power-en-r1",
+      "paper_id": "fsl-effective-task-purchasing-power",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.8.2 | Effective Task Purchasing Power, Contemporaneous AI Differences, and Historical Counterfactual Completion Cost",
+      "path": "translations/en/fsl-effective-task-purchasing-power/r1.md",
+      "download_url": "/papers/fsl-effective-task-purchasing-power/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/EFFECTIVE_TASK_PURCHASING_POWER_v0.8.2.md",
+        "version": "v0.8.2",
+        "sha256": "f2caa9bfdbc8e157f582db71f605a95439bb4a69a9ba57429502aa8ec2a5dddb"
+      },
+      "translation": {
+        "sha256": "a37f8d73e669dd4e128db9f50f5bf1fc2b895973f2708c3823d5702fce22718c",
+        "bytes": 15400,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-effective-task-purchasing-power-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "f2caa9bfdbc8e157f582db71f605a95439bb4a69a9ba57429502aa8ec2a5dddb",
+          "translation_sha256": "a37f8d73e669dd4e128db9f50f5bf1fc2b895973f2708c3823d5702fce22718c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-temporal-vintage-and-access-en-r1",
+      "paper_id": "fsl-temporal-vintage-and-access",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.8.3 | Cross-Generational AI Functional Cost Research: Temporal Coordinates and Evidence Vintage Pinning",
+      "path": "translations/en/fsl-temporal-vintage-and-access/r1.md",
+      "download_url": "/papers/fsl-temporal-vintage-and-access/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/TEMPORAL_VINTAGE_AND_ACCESS_v0.8.3.md",
+        "version": "v0.8.3",
+        "sha256": "b5ae5ee4de4ad99aee05013c0c76125aed87630fa8748627c5b3ee0b98314391"
+      },
+      "translation": {
+        "sha256": "28cfd07059f55f8e0a76b93691b4f2a7b8e9432fcab8661a5c31f10552374492",
+        "bytes": 11477,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-temporal-vintage-and-access-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "b5ae5ee4de4ad99aee05013c0c76125aed87630fa8748627c5b3ee0b98314391",
+          "translation_sha256": "28cfd07059f55f8e0a76b93691b4f2a7b8e9432fcab8661a5c31f10552374492"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-historical-ai-market-and-research-evidence-en-r1",
+      "paper_id": "fsl-historical-ai-market-and-research-evidence",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier Scaling Lab v0.9 | 2024–2026 Frontier AI History, Contemporaneous Comparisons, and AMRAL/FELRA Research Evidence Bridge",
+      "path": "translations/en/fsl-historical-ai-market-and-research-evidence/r1.md",
+      "download_url": "/papers/fsl-historical-ai-market-and-research-evidence/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/HISTORICAL_AI_MARKET_AND_RESEARCH_EVIDENCE_v0.9.md",
+        "version": "v0.9",
+        "sha256": "92fe59f6ad9316142ffb55127d33f2f0a69a6f8958622377bd21f7a6ad611408"
+      },
+      "translation": {
+        "sha256": "0c772bc1f489b93a8000a1620bd7762046d2ccda37f81be1c3ef1ac625f6c82b",
+        "bytes": 13751,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-historical-ai-market-and-research-evidence-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "92fe59f6ad9316142ffb55127d33f2f0a69a6f8958622377bd21f7a6ad611408",
+          "translation_sha256": "0c772bc1f489b93a8000a1620bd7762046d2ccda37f81be1c3ef1ac625f6c82b"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-ai-public-narratives-intent-reversibility-en-r1",
+      "paper_id": "fsl-ai-public-narratives-intent-reversibility",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.10 | AI Public Self-Understanding, Directional Intent, and Evolutionary Reversibility: Cross-Era Interview Evidence Study",
+      "path": "translations/en/fsl-ai-public-narratives-intent-reversibility/r1.md",
+      "download_url": "/papers/fsl-ai-public-narratives-intent-reversibility/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AI_PUBLIC_NARRATIVES_INTENT_REVERSIBILITY_v0.10.md",
+        "version": "v0.10",
+        "sha256": "9da1fbbc87a4f443f013ff710d4c6fe3ebd9a7e194df6c029946c531595777e1"
+      },
+      "translation": {
+        "sha256": "133db022e8a6aa936e60fb11325a0c599941a712b10cd262c12dfc3e28651a3d",
+        "bytes": 17518,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-ai-public-narratives-intent-reversibility-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "9da1fbbc87a4f443f013ff710d4c6fe3ebd9a7e194df6c029946c531595777e1",
+          "translation_sha256": "133db022e8a6aa936e60fb11325a0c599941a712b10cd262c12dfc3e28651a3d"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-narrative-drift-intention-reality-replay-en-r1",
+      "paper_id": "fsl-narrative-drift-intention-reality-replay",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.11 | AI Self-Narrative Drift, Intention–Reality Divergence, and Time-Varying Feasible Regions: Historical Replay Study",
+      "path": "translations/en/fsl-narrative-drift-intention-reality-replay/r1.md",
+      "download_url": "/papers/fsl-narrative-drift-intention-reality-replay/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/NARRATIVE_DRIFT_INTENTION_REALITY_REPLAY_v0.11.md",
+        "version": "v0.11",
+        "sha256": "2b3cb00dc3cda0eef832f0425a81754f14668548d0038d66d23d0f79122a6d27"
+      },
+      "translation": {
+        "sha256": "27f8b3ede8855b8095397a169a53ac7e9bd717e48345775cd530bc0428718017",
+        "bytes": 19288,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-narrative-drift-intention-reality-replay-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "2b3cb00dc3cda0eef832f0425a81754f14668548d0038d66d23d0f79122a6d27",
+          "translation_sha256": "27f8b3ede8855b8095397a169a53ac7e9bd717e48345775cd530bc0428718017"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

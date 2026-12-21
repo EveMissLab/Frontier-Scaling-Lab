@@ -4075,6 +4075,154 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "astt-05-en-r1",
+      "paper_id": "astt-05",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Substitution Is Not Layoff: Task Bundles, Output Enhancement, and Labor Demand",
+      "path": "translations/en/astt-05/r1.md",
+      "download_url": "/papers/astt-05/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_05_Substitution_Is_Not_Layoff_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "290a9805ed4ad0f501ca64229974a99d009bb53ccca08118f2b3227b6125b23c"
+      },
+      "translation": {
+        "sha256": "3537ea0b65953083b03ddea7161b223a1c2b97960190949d3e264f6d18dba7ef",
+        "bytes": 56096,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-05-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "290a9805ed4ad0f501ca64229974a99d009bb53ccca08118f2b3227b6125b23c",
+          "translation_sha256": "3537ea0b65953083b03ddea7161b223a1c2b97960190949d3e264f6d18dba7ef"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-06-en-r1",
+      "paper_id": "astt-06",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "From Digital Intelligence to Physical Substitution: Functional Reconfiguration, Specialized Equipment, and Robot Economics",
+      "path": "translations/en/astt-06/r1.md",
+      "download_url": "/papers/astt-06/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_06_Digital_to_Physical_Substitution_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "8d6f5b5078edf0b18235f2d236865849df60966e703d4ab966b4ac39acea83f6"
+      },
+      "translation": {
+        "sha256": "e6dd4425d42890a97f31f3443caa4fb2b416c6704a4d6ca35ba759395c9aa141",
+        "bytes": 60904,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-06-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "8d6f5b5078edf0b18235f2d236865849df60966e703d4ab966b4ac39acea83f6",
+          "translation_sha256": "e6dd4425d42890a97f31f3443caa4fb2b416c6704a4d6ca35ba759395c9aa141"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-07-en-r1",
+      "paper_id": "astt-07",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Substitution Epoch Topology: Multidomain States, Local Reachability, and Asynchronous Deployment",
+      "path": "translations/en/astt-07/r1.md",
+      "download_url": "/papers/astt-07/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_07_Substitution_Epoch_Topology_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "1ede4be7ddd2c3c85dfdadf2965d0805917683f9bf3535cc7aa69abae78a0f94"
+      },
+      "translation": {
+        "sha256": "59c78103359ef5d6499d7d193de4ee175ee66dac41302969dbfc6590d684d3b7",
+        "bytes": 60659,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-07-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "1ede4be7ddd2c3c85dfdadf2965d0805917683f9bf3535cc7aa69abae78a0f94",
+          "translation_sha256": "59c78103359ef5d6499d7d193de4ee175ee66dac41302969dbfc6590d684d3b7"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-08-en-r1",
+      "paper_id": "astt-08",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Cross-Domain Acceleration of Science and Physical Reality: Multidomain Feedback and Coupled Transitions",
+      "path": "translations/en/astt-08/r1.md",
+      "download_url": "/papers/astt-08/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_08_Cross_Domain_Acceleration_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "75fbd4b17fa132b13d715e2e170231d6e4de7f68694601cd2339cb43c3e45324"
+      },
+      "translation": {
+        "sha256": "cb7fd9d2984e5c7a32d357ebba801d025909697477bdb9edc2f574ccff83214e",
+        "bytes": 59669,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-08-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "75fbd4b17fa132b13d715e2e170231d6e4de7f68694601cd2339cb43c3e45324",
+          "translation_sha256": "cb7fd9d2984e5c7a32d357ebba801d025909697477bdb9edc2f574ccff83214e"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

@@ -57,7 +57,7 @@ test('report dependencies must be distinct selected event revisions',()=>{
 });
 test('the current input inventory has no approved excerpt and every selection is refused',()=>{
   const rows=readCandidates();
-  assert.equal(rows.length,133+registry.records.length);
+  assert.equal(rows.length,148+registry.records.length);
   assert.equal(rows.filter(r=>r.approved).length,0);
   assert.deepEqual(selectItems(rows,[]),[]);
   for(const r of rows)assert.throws(()=>selectItems(rows,[{id:r.id,sha256:r.sha256}]),/ineligible/);

@@ -17,10 +17,10 @@ const raiGseDrafts=activeDrafts.filter(p=>p.series==='RAI-GSE');
 const raiGseRevisions=registry.records.filter(r=>r.paper_id.startsWith('rai-gse-'));
 const expectedViews=papers.length+activeDrafts.length;
 const expectedRevisions=registry.records.length;
-const expectedRecords=expectedViews+7+expectedRevisions;
+const expectedRecords=expectedViews+8+expectedRevisions;
 test('discovery projection is deterministic and explicit',()=>{
   assert.deepEqual(buildDiscovery(),data);assert.equal(validateDiscoveryIndex(index),index);
-  assert.deepEqual(index.counts,{records:expectedRecords,manuscript_views:expectedViews,series:7,translation_revision_metadata:expectedRevisions});
+  assert.deepEqual(index.counts,{records:expectedRecords,manuscript_views:expectedViews,series:8,translation_revision_metadata:expectedRevisions});
 });
 test('Unicode normalization and bounded literal queries',()=>{
   assert.equal(normalizeSearch('ＦＡＲＫＡＳ　RAI–GSE'),'farkas rai gse');
@@ -44,7 +44,7 @@ test('AND terms and case normalization',()=>{
 });
 test('series, type, language and status facets compose',()=>{
   assert.equal(find({series:'RAI-GSE'}).total,38+1+raiGseDrafts.length+raiGseRevisions.length);
-  assert.equal(find({kind:'series'}).total,7);
+  assert.equal(find({kind:'series'}).total,8);
   assert.equal(find({series:'RAI-GSE',kind:'revision',language:'en',status:'historical'}).total,2);
   assert.equal(find({series:'FSL',kind:'manuscript'}).total,29+fslDrafts.length);
   assert.equal(find({status:'reviewed'}).total,0);
@@ -73,9 +73,9 @@ test('search text is grounded in original and eligible draft content',()=>{
     assert.equal(d.translation_sha256,t.record.translation.sha256);
   }
 });
-test('archive retains 117 original snapshots and append-only translation revisions',()=>{
-  assert.deepEqual(archive.counts,{series:7,canonical_snapshots:117,translation_revisions:expectedRevisions,declared_relations:1});
-  assert.equal(archive.timeline.length,117+expectedRevisions);
+test('archive retains 131 original snapshots and append-only translation revisions',()=>{
+  assert.deepEqual(archive.counts,{series:8,canonical_snapshots:131,translation_revisions:expectedRevisions,declared_relations:1});
+  assert.equal(archive.timeline.length,131+expectedRevisions);
   assert.equal(archive.timeline.filter(x=>x.active).length,expectedViews);
   const historical=archive.timeline.filter(x=>x.status==='historical');
   assert.ok(historical.length>=2);
@@ -93,11 +93,11 @@ test('support documents remain outside research discovery projection',()=>{
   for(const r of internal.records.filter(r=>!papers.some(p=>p.id===r.id))){
     assert.ok(!output.includes(r.source.source_sha256));assert.ok(!output.includes(r.source.git_blob_sha));
   }
-  assert.equal(index.scope.candidate_records_individually_exposed,117);assert.equal(index.scope.historical_translation_bodies_exposed,0);
+  assert.equal(index.scope.candidate_records_individually_exposed,131);assert.equal(index.scope.historical_translation_bodies_exposed,0);
 });
-test('maintainer inventory search is separate and covers 124 records',()=>{
+test('maintainer inventory search is separate and covers 139 records',()=>{
   const raw=execFileSync(process.execPath,['scripts/search-inventory.mjs'],{encoding:'utf8'});
-  const all=JSON.parse(raw);assert.equal(all.total,124);assert.equal(all.scope,'maintainer_only_candidate_metadata');
+  const all=JSON.parse(raw);assert.equal(all.total,139);assert.equal(all.scope,'maintainer_only_candidate_metadata');
   const sub=JSON.parse(execFileSync(process.execPath,['scripts/search-inventory.mjs','','RAI-GSE'],{encoding:'utf8'}));
   assert.equal(sub.total,38);assert.ok(sub.records.every(r=>!r.approved_for_site));
 });

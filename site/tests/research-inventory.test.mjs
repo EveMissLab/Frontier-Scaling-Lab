@@ -15,11 +15,11 @@ function miniature(bytes=Buffer.from('---\ntitle: "原始研究"\nenglish_title:
  const content=new Map([[records[0].path,bytes],['LICENSE',lic],['NOTICE',notice]]);
  return {p,read:entry=>content.get(entry.path),path:records[0].path};
 }
-test('actual fixed plan has complete 124 unique records',()=>{
+test('actual fixed plan has complete 139 unique records',()=>{
  assert.equal(validatePlan(plan,inventory.records.map(r=>r.source.path)),true);
- assert.equal(plan.entries.length,124);
- assert.equal(new Set(plan.entries.map(e=>e.id)).size,124);
- assert.equal(plan.entries.filter(e=>e.kind==='support').length,7);
+ assert.equal(plan.entries.length,139);
+ assert.equal(new Set(plan.entries.map(e=>e.id)).size,139);
+ assert.equal(plan.entries.filter(e=>e.kind==='support').length,8);
 });
 test('duplicate identities and paths rejected',()=>{
  const x=structuredClone(plan);x.entries[1].id=x.entries[0].id;assert.throws(()=>validatePlan(x),/duplicate stable id/);
@@ -74,13 +74,13 @@ test('actual catalog record identities agree with source plan',()=>{
   assert.match(r.source.source_sha256,/^[0-9a-f]{64}$/);assert.equal(r.source.utf8,true);assert.equal(r.approved_for_site,false);assert.equal(r.publication_status,'draft');
   bytes+=r.source.bytes;
  }
- assert.equal(bytes,2270232);assert.equal(inventory.license_reference.length,2);
+ assert.equal(bytes,2479727);assert.equal(inventory.license_reference.length,2);
 });
 test('aggregate projection exact, no per-record fields or claims',()=>{
  assert.deepEqual(projectSummary(inventory),summary);
- assert.equal(summary.counts.source_documents,124);assert.equal(summary.counts.research_candidates,117);assert.equal(summary.counts.support_documents,7);
+ assert.equal(summary.counts.source_documents,139);assert.equal(summary.counts.research_candidates,131);assert.equal(summary.counts.support_documents,8);
  assert.equal(summary.counts.approved_for_site,0);assert.equal(summary.counts.full_texts_published,0);assert.equal(summary.counts.reviewed_translations,0);
- assert.equal(summary.limits.individual_records_projected,false);assert.equal(summary.series.length,7);
+ assert.equal(summary.limits.individual_records_projected,false);assert.equal(summary.series.length,8);
  for(const key of ['records','source_sha256','git_blob_sha','original_title','source_path'])assert.equal(JSON.stringify(summary).includes('"'+key+'"'),false);
 });
 test('approval cannot be smuggled through P2A projection',()=>{

@@ -34,7 +34,7 @@ export function connectDossier(d,items){
     assert.equal(source.state,t.state);
     assert.equal(source.revision,t.record.revision);
     assert.equal(source.version,paper.version);
-    assert.equal(source.commit,paper.source_commit);
+    assert.equal(source.commit,t.record.source.commit);
     assert.equal(entry.id,item.id);
     assert.equal(entry.language,item.language);
     assert.equal(entry.id,en?t.record.id:paper.id);

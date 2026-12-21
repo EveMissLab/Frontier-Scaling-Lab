@@ -47,8 +47,8 @@ export const catalog = {
         "zh": "智能研究"
       },
       "description": {
-        "en": "Browse all 117 open manuscripts across 7 formal theory series and 6 intelligence domains.",
-        "zh": "完整瀏覽 7 大理論體系、6 大智能領域、共 117 篇 Frontier Scaling Lab 公開研究論文。"
+        "en": "Browse all 131 open manuscripts across 8 formal theory series and 6 intelligence domains.",
+        "zh": "完整瀏覽 8 大理論體系、6 大智能領域、共 131 篇 Frontier Scaling Lab 公開研究論文。"
       },
       "kicker": {
         "en": "01 / RESEARCH LIBRARY",
@@ -56,7 +56,7 @@ export const catalog = {
       },
       "body": {
         "en": "Every manuscript below is rendered directly from the pinned Frontier Scaling Lab Git source with native MathML equations, section outlines, and SHA-256 verifiable UTF-8 Markdown downloads.",
-        "zh": "以下 117 篇研究原稿全數直接取自 Frontier Scaling Lab 固定 Git 版本，提供原生 MathML 數學排版、章節目錄、系列串聯與 SHA-256 可驗證原檔下載。"
+        "zh": "以下 131 篇研究原稿全數直接取自 Frontier Scaling Lab 固定 Git 版本，提供原生 MathML 數學排版、章節目錄、系列串聯與 SHA-256 可驗證原檔下載。"
       }
     },
     {
@@ -215,8 +215,8 @@ export const catalog = {
         "zh": "05 / 典藏"
       },
       "body": {
-        "en": "Browse all 7 formal research series, 117 SHA-256 verified original snapshots, English translation revision history, and explicitly declared source relationships.",
-        "zh": "完整瀏覽 7 大正式研究系列、117 篇 SHA-256 雜湊鎖定原稿快照、英文譯文修訂歷史與原稿明示的研究關聯。"
+        "en": "Browse all 8 formal research series, 131 SHA-256 verified original snapshots, English translation revision history, and explicitly declared source relationships.",
+        "zh": "完整瀏覽 8 大正式研究系列、131 篇 SHA-256 雜湊鎖定原稿快照、英文譯文修訂歷史與原稿明示的研究關聯。"
       }
     },
     {
@@ -267,16 +267,16 @@ export const catalog = {
         "zh": "研究搜尋"
       },
       "description": {
-        "en": "Search all 117 canonical manuscripts, 7 theory series, and translation revisions locally.",
-        "zh": "在本地即時搜尋全部 117 篇正典研究原稿、7 大理論系列與雙語譯文版本。"
+        "en": "Search all 131 canonical manuscripts, 8 theory series, and translation revisions locally.",
+        "zh": "在本地即時搜尋全部 131 篇正典研究原稿、8 大理論系列與雙語譯文版本。"
       },
       "kicker": {
         "en": "06 / DISCOVERY",
         "zh": "06 / 搜尋"
       },
       "body": {
-        "en": "Local client-side search across all 117 Frontier Scaling Lab manuscripts (titles, section headings, abstracts, and core text), 7 research series, and English translation drafts.",
-        "zh": "本地端零外部相依搜尋，涵蓋全部 117 篇 Frontier Scaling Lab 研究原稿（標題、章節、摘要與核心正文）、7 大研究系列與英文譯文初稿。"
+        "en": "Local client-side search across all 131 Frontier Scaling Lab manuscripts (titles, section headings, abstracts, and core text), 8 research series, and English translation drafts.",
+        "zh": "本地端零外部相依搜尋，涵蓋全部 131 篇 Frontier Scaling Lab 研究原稿（標題、章節、摘要與核心正文）、8 大研究系列與英文譯文初稿。"
       }
     },
     {

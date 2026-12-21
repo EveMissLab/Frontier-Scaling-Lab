@@ -6,7 +6,7 @@ import { paperFor, papers } from './reader-catalog.mjs';
 import { verifyBytes } from './research-inventory.mjs';
 
 const repo = 'EveMissLab/Frontier-Scaling-Lab';
-const commit = '3e7a2009883a9ba3f8c202a30eaf50537c71551b';
+const commit = '5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8';
 const requireValue = (ok, message) => { if (!ok) throw Error(message); };
 
 const validatedDirs = new Set();

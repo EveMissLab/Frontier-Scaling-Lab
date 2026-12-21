@@ -7,7 +7,7 @@ const siteDir = process.cwd();
 const inv = JSON.parse(readFileSync(resolve(siteDir, 'inventory/catalog.json'), 'utf8'));
 const candidates = inv.records.filter(r => r.kind === 'research_candidate');
 
-export const SERIES_ORDER = ['FSL', 'RAI-GSE', 'DCQ-ORIIT', 'ASTT', 'SDIEB', 'DAS-ARL', 'DRC'];
+export const SERIES_ORDER = ['FSL', 'RAI-GSE', 'DCQ-ORIIT', 'FCRTGIH', 'ASTT', 'SDIEB', 'DAS-ARL', 'DRC'];
 
 export const SERIES_META = {
   'FSL': {
@@ -35,6 +35,15 @@ export const SERIES_META = {
     description: {
       en: 'Ten-part canonical theory plus five extension essays on recursive research depth, causal decoupling of intelligence gain, evaluator co-evolution, MCP capability space, and RSI stagnation hypotheses.',
       zh: '十篇正典理論與五篇延伸研究，深入剖析遞迴深度分類學、智能增益因果解耦、評估器演化、MCP 外部能力空間與 RSI 結構停滯猜想。',
+    },
+  },
+  'FCRTGIH': {
+    id: 'series-fcrtgih',
+    name: { en: 'FCRTGIH — Finite Cognitive Resource Topology & Global Incompleteness (00–13)', zh: 'FCRTGIH — 有限認知的資源拓樸與全域非完備性假說（00–13）' },
+    short: { en: 'Finite Cognitive Topology', zh: '有限認知資源拓樸' },
+    description: {
+      en: 'Fourteen conditional formalizations analyzing the separation of generation, understanding, expansion and verification, X-order reflexivity, Concept Integral, geometric shortcuts, cognitive tension, and stopping operators.',
+      zh: '共 14 篇條件式形式化論文，系統探討認知生成與理解驗證分離、X 階反身性成本、概念積分、幾何快速通道、認知張力、超級智能資源擴張悖論與停止算子。',
     },
   },
   'ASTT': {
@@ -101,6 +110,20 @@ const CURATED_EN_TITLES = {
   'dcq-oriit-ex01': 'DCQ-ORIIT EX01 — Underlying Value of MCP: External Capability Space, Cognitive Compression & Recursive Environment Gain',
   'dcq-oriit-ex02': 'DCQ-ORIIT EX02 — Reflexive Over-Understanding Illusion and RSI Structural Stagnation Conjecture',
   'sdieb-00': 'SDIEB-00 — Super-Demand Intelligence Expansion Bubble: Technical Success, Effective Demand Saturation & Asset Rebirth',
+  'fcrtgih-00': 'FCRTGIH-00 — Finite Cognitive Resource Topology and Global Incompleteness Hypothesis',
+  'fcrtgih-01': 'FCRTGIH-01 — Separation of Cognitive Generation, Understanding, Expansion, and Verification',
+  'fcrtgih-02': 'FCRTGIH-02 — Reasoning Length, Depth, Breadth, and Cognitive Resolution',
+  'fcrtgih-03': 'FCRTGIH-03 — X-Order Cognitive Invocation and the Cost of Reflexivity',
+  'fcrtgih-04': 'FCRTGIH-04 — Concept Integral and the Recursive Expansion of Cognitive Space',
+  'fcrtgih-05': 'FCRTGIH-05 — Cross-Scale Information Invariants and Cognitive Refinement',
+  'fcrtgih-06': 'FCRTGIH-06 — Cognitive Compression, Geometric Shortcuts, and Computational Irreducibility',
+  'fcrtgih-07': 'FCRTGIH-07 — Cognitive Tension, Resource Consumption, and the Cost of Completeness',
+  'fcrtgih-08': 'FCRTGIH-08 — Single-Pass Global Understanding and the Structural Boundary of Quasi-Omniscience',
+  'fcrtgih-09': 'FCRTGIH-09 — Cognitive Frontiers, Local Summits, and Absolute Cognitive Maxima',
+  'fcrtgih-10': 'FCRTGIH-10 — Superintelligence, Cognitive Resource Demand, and the Expansion Paradox',
+  'fcrtgih-11': 'FCRTGIH-11 — Multi-Pass Cognition, Multi-Agent Collaboration, and Independent Falsification',
+  'fcrtgih-12': 'FCRTGIH-12 — Cognitive Resource Allocation, Stopping Operators, and Relative Completeness',
+  'fcrtgih-13': 'FCRTGIH-13 — Unified Formalization, Controlled Experiments, and Falsification Framework',
 };
 
 const CURATED_EN_SUMMARIES = {
@@ -164,6 +187,21 @@ const CURATED_EN_SUMMARIES = {
     theses: [
       'Technical capability growth does not automatically guarantee proportional capturable revenue.',
       'Distillation and deterministic compilation turn expensive frontier intelligence into low-margin commodity utilities.',
+    ],
+  },
+  'fcrtgih-00': {
+    summary: 'Introduces the Finite Cognitive Resource Topology and Global Incompleteness Hypothesis (FCRTGIH), separating theory generation, structural understanding, formal expansion, verification, reflexive auditing, and completeness certification under finite cognitive budgets.',
+    theses: [
+      'Generating a theory does not automatically entail single-pass global understanding or complete derivation under finite cognitive resources.',
+      'Formalizes task-indexed cognitive operators, resource sequences, reachability, and stopping certificates.',
+      'Establishes conditional non-completeness boundaries without claiming universal philosophical unknowability.',
+    ],
+  },
+  'fcrtgih-13': {
+    summary: 'Unifies the 14-paper FCRTGIH series into a single conditional formalization, linking Concept Integral, X-order reflexivity, geometric shortcuts, cognitive tension, and stopping operators to controlled falsification protocols.',
+    theses: [
+      'Consolidates definitions, resource ledgers, and stopping rules across FCRTGIH-00 through FCRTGIH-12.',
+      'Specifies reproducible experimental baselines and adversarial falsification conditions prior to any engineering claim.',
     ],
   },
 };
@@ -243,7 +281,7 @@ function mapDomain(record) {
   const id = record.id;
   if (record.series === 'DAS-ARL' || record.series === 'DRC') return 'substrates';
   if (record.series === 'ASTT' || record.series === 'SDIEB') return 'civilization';
-  if (record.series === 'DCQ-ORIIT') return 'recursive';
+  if (record.series === 'DCQ-ORIIT' || record.series === 'FCRTGIH') return 'recursive';
   if (record.series === 'RAI-GSE') {
     const num = Number(id.replace('rai-gse-', ''));
     if (Number.isFinite(num) && num <= 7) return 'foundations';
@@ -310,7 +348,8 @@ const items = sorted.map(r => {
     : r.id === 'rai-gse-06'
       ? 'v0.7.0'
       : (fm.version ? (fm.version.startsWith('v') ? fm.version : 'v' + fm.version) : (r.metadata.declared_version?.value || r.metadata.filename_version?.value || 'v0.1'));
-  const date = fm.date || r.metadata.declared_date?.value || r.metadata.filename_date?.value || '2026-12-14';
+  const headerDateMatch = body.split(/\r?\n/).slice(0, 12).join('\n').match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  const date = fm.date || r.metadata.declared_date?.value || r.metadata.filename_date?.value || headerDateMatch?.[1] || '2026-12-14';
   const excerptZh = extractExcerpt(body);
   const sourceStatus = r.id === 'rai-gse-00'
     ? '理論候選與可執行有限實驗；未證明 ASI 可達、未執行模型訓練、未證明 RSI。'

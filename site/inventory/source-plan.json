@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "inventory_id": "asiright-fsl-initial-2026-12-14",
   "source_repo": "EveMissLab/Frontier-Scaling-Lab",
-  "source_commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
-  "source_tree": "d04255ae807613f73a36f2522efc92268fca58ed",
+  "source_commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+  "source_tree": "13fc0bc96c28cb89de92a19e5b0d5b3a973943d2",
   "scope": "all tracked .md blobs under docs/ at fixed source commit, including supporting documents; no cross-repository imports",
   "selection_status": "candidate_inventory_not_publication_approval",
   "license_reference": [
@@ -1044,6 +1044,141 @@
       "path": "docs/dcq_oriit/RAI_GSE_37_Finite_Linear_Observation_TV_Bounds_v3.8_2026-12-14.md",
       "git_blob_sha": "56a7d7e68ec69201733d190d331a95d1cc785369",
       "bytes": 5789
+    },
+    {
+      "id": "fcrtgih-00",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-00.md",
+      "git_blob_sha": "cd0aaaae2e39ef511dc92898ea2669faf2234c5e",
+      "bytes": 11398
+    },
+    {
+      "id": "fcrtgih-01",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-01.md",
+      "git_blob_sha": "5869e558e733fc26d66c6e169015d8b983e9fcd1",
+      "bytes": 13694
+    },
+    {
+      "id": "fcrtgih-02",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-02.md",
+      "git_blob_sha": "cddaeb6f27f00a0790d0dd0ff2af5f706b139239",
+      "bytes": 14382
+    },
+    {
+      "id": "fcrtgih-03",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-03.md",
+      "git_blob_sha": "6be3ec689ebb0a3c2ffa46f7c3076e307296cbc5",
+      "bytes": 13044
+    },
+    {
+      "id": "fcrtgih-04",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-04.md",
+      "git_blob_sha": "d2c90270157a29b99b297140fb24ab36d73804b6",
+      "bytes": 16830
+    },
+    {
+      "id": "fcrtgih-05",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-05.md",
+      "git_blob_sha": "9557198cd2ebd494178df3b2865b4d40f8c38db2",
+      "bytes": 13624
+    },
+    {
+      "id": "fcrtgih-06",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-06.md",
+      "git_blob_sha": "c3843213e3f00ed22a4607660658fe1621021a04",
+      "bytes": 15038
+    },
+    {
+      "id": "fcrtgih-07",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-07.md",
+      "git_blob_sha": "ab84a76df46c624262098866a9649de212d0c84b",
+      "bytes": 14484
+    },
+    {
+      "id": "fcrtgih-08",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-08.md",
+      "git_blob_sha": "d05304c18c20b5169cae132964a326c0de8d20d8",
+      "bytes": 14052
+    },
+    {
+      "id": "fcrtgih-09",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-09.md",
+      "git_blob_sha": "e3d61aae43286a381c69e95501518a7c6b54dfd7",
+      "bytes": 15666
+    },
+    {
+      "id": "fcrtgih-10",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-10.md",
+      "git_blob_sha": "a84612449d151ffca631aab32929ab51e9e45840",
+      "bytes": 13859
+    },
+    {
+      "id": "fcrtgih-11",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-11.md",
+      "git_blob_sha": "5eb150b485c4f5722c3975f61afbc86c753da058",
+      "bytes": 16821
+    },
+    {
+      "id": "fcrtgih-12",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-12.md",
+      "git_blob_sha": "5156ddcececd18efcfc2b05ec35dd6df5dd1b57b",
+      "bytes": 16637
+    },
+    {
+      "id": "fcrtgih-13",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-13.md",
+      "git_blob_sha": "ebdf0cdf1012501adcf7609b41f2f2e6f3019be8",
+      "bytes": 16470
+    },
+    {
+      "id": "fcrtgih-readme",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "support",
+      "path": "docs/fcrtgih/README.md",
+      "git_blob_sha": "dd17668a7151fa6dd7b6a2ddb8b43e187d04672f",
+      "bytes": 3496
     },
     {
       "id": "sdieb-00",

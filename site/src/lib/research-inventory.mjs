@@ -4,7 +4,7 @@ const sha = (algorithm, data) => createHash(algorithm).update(data).digest('hex'
 const pathPattern = /^docs\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.md$/;
 const hex40 = /^[0-9a-f]{40}$/;
 const stableId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const familySet = new Set(['FSL','ASTT','DAS-ARL','DRC','DCQ-ORIIT','RAI-GSE','SDIEB']);
+const familySet = new Set(['FSL','ASTT','DAS-ARL','DRC','DCQ-ORIIT','FCRTGIH','RAI-GSE','SDIEB']);
 const domains = new Set(['civilization','substrates','recursive','ontology','frontier-observatory']);
 const repository='EveMissLab/Frontier-Scaling-Lab';
 const sorted = values => [...values].sort((a,b)=>a<b?-1:a>b?1:0);

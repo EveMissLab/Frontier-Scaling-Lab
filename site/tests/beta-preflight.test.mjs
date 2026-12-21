@@ -29,7 +29,7 @@ function audit(n=0){
 }
 
 test('preflight covers every bilingual route, every machine endpoint and no actions',()=>{
-  assert.equal(paths.length,264);assert.equal(new Set(endpointPaths(model)).size,14);
+  assert.equal(paths.length,292);assert.equal(new Set(endpointPaths(model)).size,14);
   assert.ok(endpointPaths(model).includes('/news/reports/archive/index.json'));
   assert.throws(()=>endpointPaths({...model,news_index:'https://elsewhere.invalid/'}));
   assert.throws(()=>endpointPaths({...model,report_index:model.report_archive}));
@@ -99,8 +99,8 @@ test('a stale lock, wrong checkout, edited severity or falsely promoted review c
 });
 test('apex and www preserve all paths and query strings through cutover and rollback',()=>{
   const proof=rehearse(plan,paths);
-  assert.equal(proof.cases,528);assert.equal(proof.rollback_matches,true);assert.equal(proof.live_verified,false);
-  assert.equal(proof.candidate_one_hop,264);
+  assert.equal(proof.cases,584);assert.equal(proof.rollback_matches,true);assert.equal(proof.live_verified,false);
+  assert.equal(proof.candidate_one_hop,292);
 });
 test('duplicate ownership, self redirects, altered rollback or extra sister hosts are rejected',()=>{
   for(const mutate of [

@@ -32,8 +32,8 @@ export const INSTITUTION = {
       label: { en: 'Frontier Scaling Lab (GitHub Repository)', zh: 'Frontier Scaling Lab 研究倉庫' },
       url: 'https://github.com/EveMissLab/Frontier-Scaling-Lab',
       description: {
-        en: 'Canonical Apache-2.0 source repository containing all 117 manuscripts, simulation code, and validation suites.',
-        zh: 'Apache-2.0 開源正典倉庫，收錄全部 117 篇研究論文、觀測程式與可重現驗證套件。',
+        en: 'Canonical Apache-2.0 source repository containing all 131 manuscripts, simulation code, and validation suites.',
+        zh: 'Apache-2.0 開源正典倉庫，收錄全部 131 篇研究論文、觀測程式與可重現驗證套件。',
       },
     },
     {

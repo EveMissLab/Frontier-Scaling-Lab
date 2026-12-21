@@ -4,7 +4,7 @@ import { catalog, hrefFor, canonicalFor, htmlLang, otherLang, variants, manifest
 test('exact bilingual route pairs and unique paths', () => {
   assert.deepEqual(catalog.locales, ['en','zh']);
   const items = variants();
-  assert.equal(items.length, 264);
+  assert.equal(items.length, 292);
   assert.equal(new Set(items.map(x => x.href)).size, items.length);
   for (const x of items) assert.ok(items.some(y => y.route.slug === x.route.slug && y.lang === otherLang(x.lang)));
 });
@@ -48,7 +48,7 @@ test('manifest is bounded and consistent with route catalog', () => {
   assert.ok(m.routes.filter(r=>r.id.startsWith('papers/')).every(r=>r.language==='en'?(r.translation_status==='draft'?r.content_language==='en':r.content_language==='zh-Hant'&&r.translation_status==='not_translated'):r.content_language==='zh-Hant'&&r.translation_status==='original'));
   assert.equal(m.paper_reader,'/papers/index.json');
   assert.equal(m.research_inventory,'/research/index.json');
-  assert.equal(m.capabilities.research_catalog,'full_open_research_library_117');
+  assert.equal(m.capabilities.research_catalog,'full_open_research_library_131');
   assert.equal(m.status,'preview_not_published');
   assert.equal(m.production_ready,false);
   assert.equal(m.capabilities.evaluation,'deferred');

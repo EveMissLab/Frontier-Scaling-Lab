@@ -1,4 +1,4 @@
-// Build/server only. Builds the full 117-paper bilingual discovery index and version archive.
+// Build/server only. Builds the full 131-paper bilingual discovery index and version archive.
 import summary from '../data/research-inventory-summary.json' with { type: 'json' };
 import { papers, seriesList } from './reader-catalog.mjs';
 import { readPaper } from './reader-source.mjs';

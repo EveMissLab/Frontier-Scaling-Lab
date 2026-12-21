@@ -11,6 +11,22 @@ const published = model.periods.find(p => p.kind === period)?.published_editions
 
 const dispatches = [
   {
+    date: '2026-12-21',
+    series: 'FCRTGIH',
+    title: {
+      en: 'FCRTGIH 00–13: Finite Cognitive Resource Topology & Global Incompleteness Hypothesis',
+      zh: 'FCRTGIH 00–13：有限認知的資源拓樸與全域非完備性假說（14 篇完整系列）',
+    },
+    summary: {
+      en: 'Formalizes the separation of generation, understanding, expansion, and verification under finite cognitive resources, spanning X-order reflexivity, Concept Integral, geometric shortcuts, cognitive tension, and stopping operators.',
+      zh: '共 14 篇條件式形式化論文，系統探討認知生成、理解、展開與驗證的分離、X 階反身性成本、概念積分、幾何快速通道、認知張力、超級智能資源擴張悖論與停止算子。',
+    },
+    links: [
+      { label: zh ? '閱讀 FCRTGIH-00' : 'Read FCRTGIH-00', href: hrefFor('papers/fcrtgih-00', lang) },
+      { label: zh ? '瀏覽全部 14 篇' : 'Browse all 14', href: hrefFor('research', lang) + '#series-fcrtgih' },
+    ],
+  },
+  {
     date: '2026-12-14',
     series: 'FSL-ASI-OA',
     title: {
@@ -151,10 +167,10 @@ const stats = zh ? [
 const t = zh ? {
   dispatchKicker: 'RESEARCH DISPATCHES / 理論與系列發布里程碑',
   dispatchTitle: 'Frontier Scaling Lab 重大研究發布誌',
-  dispatchSub: '以下為已正式收錄進本站研究文庫的 7 大理論體系與 117 篇核心研究里程碑，按時間倒序整理並可直接進入全文閱讀。',
+  dispatchSub: '以下為已正式收錄進本站研究文庫的 8 大理論體系與 131 篇核心研究里程碑，按時間倒序整理並可直接進入全文閱讀。',
   title: '定期情報事件登錄庫（來源查核窗口）',
   start: '開始收錄', zone: '報告時區', published: '已發布期數',
-  note: '除已上架的 117 篇研究論文外，外部產業與前沿事件採嚴格查核制，僅通過截止時間核對的事件才會編入週／月／季／年定期報告。',
+  note: '除已上架的 131 篇研究論文外，外部產業與前沿事件採嚴格查核制，僅通過截止時間核對的事件才會編入週／月／季／年定期報告。',
   empty: '本期定期產業報告尚在事件審查中。您可先閱讀上方最新研究發布里程碑或歷史觀測時間軸。',
   readiness: '可建立草稿', pending: '尚未開放編輯', progress: '定期報告編輯進度',
   drafts: '草稿期數', blocked: '待核可事件', reviewed: '已核准期數',
@@ -170,7 +186,7 @@ const t = zh ? {
   dispatchSub: 'Chronological log of major formal theory series and observatory expansions now available in full inside the ASIRight Research Library.',
   title: 'Periodic Intelligence Event Registry',
   start: 'Collection began', zone: 'Report timezone', published: 'Published editions',
-  note: 'Alongside the 117 open manuscripts above, external AI industry events undergo source-bound verification before inclusion in periodic reports.',
+  note: 'Alongside the 131 open manuscripts above, external AI industry events undergo source-bound verification before inclusion in periodic reports.',
   empty: 'No periodic industry edition has been finalized for this window yet. Explore the published research milestones above or inspect the 49-event historical timeline.',
   readiness: 'Draft preparation available', pending: 'Draft preparation planned', progress: 'Periodic editorial progress',
   drafts: 'Draft editions', blocked: 'Awaiting eligible events', reviewed: 'Approved editions',

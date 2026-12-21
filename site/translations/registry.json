@@ -4408,6 +4408,524 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-00-en-r1",
+      "paper_id": "fcrtgih-00",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-00 — Finite Cognitive Resource Topology and Global Incompleteness Hypothesis",
+      "path": "translations/en/fcrtgih-00/r1.md",
+      "download_url": "/papers/fcrtgih-00/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-00.md",
+        "version": "v0.1",
+        "sha256": "f7db7e5afde24c22d49a47ae44301aa29fcb6045bc0f5d6087d2d4dbf5805c1d"
+      },
+      "translation": {
+        "sha256": "a7e495680d8e3072b163c3e3c0b587600d91585fdc8dfcd66ad8b736a2c6546c",
+        "bytes": 16472,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-00-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "f7db7e5afde24c22d49a47ae44301aa29fcb6045bc0f5d6087d2d4dbf5805c1d",
+          "translation_sha256": "a7e495680d8e3072b163c3e3c0b587600d91585fdc8dfcd66ad8b736a2c6546c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-01-en-r1",
+      "paper_id": "fcrtgih-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-01 — Separation of Cognitive Generation, Understanding, Expansion, and Verification",
+      "path": "translations/en/fcrtgih-01/r1.md",
+      "download_url": "/papers/fcrtgih-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-01.md",
+        "version": "v0.1",
+        "sha256": "c9977bbb6fb2ae24cef1ffd0f3a457c52a3fecfd9e0c6a38a835205ed8d73f39"
+      },
+      "translation": {
+        "sha256": "13aa2c113ceb4d35418bb13097dfb3cf867d05b062643bfe1164fce8d6151796",
+        "bytes": 19637,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "c9977bbb6fb2ae24cef1ffd0f3a457c52a3fecfd9e0c6a38a835205ed8d73f39",
+          "translation_sha256": "13aa2c113ceb4d35418bb13097dfb3cf867d05b062643bfe1164fce8d6151796"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-02-en-r1",
+      "paper_id": "fcrtgih-02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-02 — Reasoning Length, Depth, Breadth, and Cognitive Resolution",
+      "path": "translations/en/fcrtgih-02/r1.md",
+      "download_url": "/papers/fcrtgih-02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-02.md",
+        "version": "v0.1",
+        "sha256": "84eecfcfc0a52653350227f53ad799f50155d40c801b901150233ccbdc55951b"
+      },
+      "translation": {
+        "sha256": "9e7584ecef33a5737be20e5d0c79444af51b283f1b10795673e572c44185ee07",
+        "bytes": 19934,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "84eecfcfc0a52653350227f53ad799f50155d40c801b901150233ccbdc55951b",
+          "translation_sha256": "9e7584ecef33a5737be20e5d0c79444af51b283f1b10795673e572c44185ee07"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-03-en-r1",
+      "paper_id": "fcrtgih-03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-03 — X-Order Cognitive Invocation and the Cost of Reflexivity",
+      "path": "translations/en/fcrtgih-03/r1.md",
+      "download_url": "/papers/fcrtgih-03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-03.md",
+        "version": "v0.1",
+        "sha256": "e8e6a91bc2e82e768285ab09e1d64d5a3e0959501692ccf57f8949d3537c10fc"
+      },
+      "translation": {
+        "sha256": "fe9effc08299cc71f29d74225dfa46a5a89ad399ef66e23984b3b3474a1fb8c8",
+        "bytes": 17568,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "e8e6a91bc2e82e768285ab09e1d64d5a3e0959501692ccf57f8949d3537c10fc",
+          "translation_sha256": "fe9effc08299cc71f29d74225dfa46a5a89ad399ef66e23984b3b3474a1fb8c8"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-04-en-r1",
+      "paper_id": "fcrtgih-04",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-04 — Concept Integral and the Recursive Expansion of Cognitive Space",
+      "path": "translations/en/fcrtgih-04/r1.md",
+      "download_url": "/papers/fcrtgih-04/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-04.md",
+        "version": "v0.1",
+        "sha256": "22ccbf5220317b913a53f7fa161ee797195f304664d83fbd23afa02698397e6d"
+      },
+      "translation": {
+        "sha256": "3ce0e1d3c6cb92b89e7057d5a1655b3f9ed14a156d033acdc025683f19724cd9",
+        "bytes": 22950,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-04-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "22ccbf5220317b913a53f7fa161ee797195f304664d83fbd23afa02698397e6d",
+          "translation_sha256": "3ce0e1d3c6cb92b89e7057d5a1655b3f9ed14a156d033acdc025683f19724cd9"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-05-en-r1",
+      "paper_id": "fcrtgih-05",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-05 — Cross-Scale Information Invariants and Cognitive Refinement",
+      "path": "translations/en/fcrtgih-05/r1.md",
+      "download_url": "/papers/fcrtgih-05/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-05.md",
+        "version": "v0.1",
+        "sha256": "06895b41c78fe8375ba1cd812ebe9506514f538136db88cb01e4018706ad1aed"
+      },
+      "translation": {
+        "sha256": "8a29c149bd6187969fb28ac276b5ede212d209bceee39fccfcbbf981613a4fcb",
+        "bytes": 18733,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-05-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "06895b41c78fe8375ba1cd812ebe9506514f538136db88cb01e4018706ad1aed",
+          "translation_sha256": "8a29c149bd6187969fb28ac276b5ede212d209bceee39fccfcbbf981613a4fcb"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-06-en-r1",
+      "paper_id": "fcrtgih-06",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-06 — Cognitive Compression, Geometric Shortcuts, and Computational Irreducibility",
+      "path": "translations/en/fcrtgih-06/r1.md",
+      "download_url": "/papers/fcrtgih-06/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-06.md",
+        "version": "v0.1",
+        "sha256": "3ecd79931477f4e86dba3ffcaee7eb7133867fa5bb27e620ba6f368b557e2783"
+      },
+      "translation": {
+        "sha256": "707c4f027ab99921c01060e0479834e7f5e8c74f4dd4c9ba132a419d8b527a18",
+        "bytes": 19795,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-06-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "3ecd79931477f4e86dba3ffcaee7eb7133867fa5bb27e620ba6f368b557e2783",
+          "translation_sha256": "707c4f027ab99921c01060e0479834e7f5e8c74f4dd4c9ba132a419d8b527a18"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-07-en-r1",
+      "paper_id": "fcrtgih-07",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-07 — Cognitive Tension, Resource Consumption, and the Cost of Completeness",
+      "path": "translations/en/fcrtgih-07/r1.md",
+      "download_url": "/papers/fcrtgih-07/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-07.md",
+        "version": "v0.1",
+        "sha256": "155b69ad42d0a703f9f5efcfa3d1bdf104cd5d2f7add3332877c499fdd9c5ca0"
+      },
+      "translation": {
+        "sha256": "9f563a8dfa4b9e5e660f5e470ea00959106e7a8b4c4a074dc6f80f1c0eba7a07",
+        "bytes": 19032,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-07-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "155b69ad42d0a703f9f5efcfa3d1bdf104cd5d2f7add3332877c499fdd9c5ca0",
+          "translation_sha256": "9f563a8dfa4b9e5e660f5e470ea00959106e7a8b4c4a074dc6f80f1c0eba7a07"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-08-en-r1",
+      "paper_id": "fcrtgih-08",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-08 — Single-Pass Global Understanding and the Structural Boundary of Quasi-Omniscience",
+      "path": "translations/en/fcrtgih-08/r1.md",
+      "download_url": "/papers/fcrtgih-08/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-08.md",
+        "version": "v0.1",
+        "sha256": "3d11170db089a0513923da71b9c39ecf7188f658c93bfb5634bd79b3b2acdcb4"
+      },
+      "translation": {
+        "sha256": "c81290a7f5905263b7f583a4cfa51711550634dd0878801fe597812ffe68e30c",
+        "bytes": 18932,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-08-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "3d11170db089a0513923da71b9c39ecf7188f658c93bfb5634bd79b3b2acdcb4",
+          "translation_sha256": "c81290a7f5905263b7f583a4cfa51711550634dd0878801fe597812ffe68e30c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-09-en-r1",
+      "paper_id": "fcrtgih-09",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-09 — Cognitive Frontiers, Local Summits, and Absolute Cognitive Maxima",
+      "path": "translations/en/fcrtgih-09/r1.md",
+      "download_url": "/papers/fcrtgih-09/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-09.md",
+        "version": "v0.1",
+        "sha256": "f8cf00b807c79840e8dd36a4d3674dba4176eda68337767953241757693db5ef"
+      },
+      "translation": {
+        "sha256": "d05170bc85e02e2efe84da4d424d39070143527822c3e8a2247b18ef92834ec5",
+        "bytes": 20872,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-09-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "f8cf00b807c79840e8dd36a4d3674dba4176eda68337767953241757693db5ef",
+          "translation_sha256": "d05170bc85e02e2efe84da4d424d39070143527822c3e8a2247b18ef92834ec5"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-10-en-r1",
+      "paper_id": "fcrtgih-10",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-10 — Superintelligence, Cognitive Resource Demand, and the Expansion Paradox",
+      "path": "translations/en/fcrtgih-10/r1.md",
+      "download_url": "/papers/fcrtgih-10/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-10.md",
+        "version": "v0.1",
+        "sha256": "3776b6a2579d30ddeb0227f00489834153c31faf72d22b15f057e6897e6b0a01"
+      },
+      "translation": {
+        "sha256": "f84c2a59f31273e5aa9dad07ffb4b24b07465529c31605c3f4b2dcf84f9ec10b",
+        "bytes": 18032,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-10-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "3776b6a2579d30ddeb0227f00489834153c31faf72d22b15f057e6897e6b0a01",
+          "translation_sha256": "f84c2a59f31273e5aa9dad07ffb4b24b07465529c31605c3f4b2dcf84f9ec10b"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-11-en-r1",
+      "paper_id": "fcrtgih-11",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-11 — Multi-Pass Cognition, Multi-Agent Collaboration, and Independent Falsification",
+      "path": "translations/en/fcrtgih-11/r1.md",
+      "download_url": "/papers/fcrtgih-11/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-11.md",
+        "version": "v0.1",
+        "sha256": "492a5ae199e9d4d4432c6bfed1021c7c6e363ad95ec5efd4eba5ca186494c9fa"
+      },
+      "translation": {
+        "sha256": "aa624fe793be3ba2d95ab1f2d7b7bd1680475b951fcb5e554917f7267f4286df",
+        "bytes": 21721,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-11-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "492a5ae199e9d4d4432c6bfed1021c7c6e363ad95ec5efd4eba5ca186494c9fa",
+          "translation_sha256": "aa624fe793be3ba2d95ab1f2d7b7bd1680475b951fcb5e554917f7267f4286df"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-12-en-r1",
+      "paper_id": "fcrtgih-12",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-12 — Cognitive Resource Allocation, Stopping Operators, and Relative Completeness",
+      "path": "translations/en/fcrtgih-12/r1.md",
+      "download_url": "/papers/fcrtgih-12/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-12.md",
+        "version": "v0.1",
+        "sha256": "b61846add45f7ed554287004865724400cce322d016b7035b40a4ad1777b9b66"
+      },
+      "translation": {
+        "sha256": "e116a4ec22cc386ea3be25d7b18551c6d636829d4193adcaa57ce3cef97e72f1",
+        "bytes": 21427,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-12-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "b61846add45f7ed554287004865724400cce322d016b7035b40a4ad1777b9b66",
+          "translation_sha256": "e116a4ec22cc386ea3be25d7b18551c6d636829d4193adcaa57ce3cef97e72f1"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fcrtgih-13-en-r1",
+      "paper_id": "fcrtgih-13",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FCRTGIH-13 — Unified Formalization, Controlled Experiments, and Falsification Framework",
+      "path": "translations/en/fcrtgih-13/r1.md",
+      "download_url": "/papers/fcrtgih-13/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+        "path": "docs/fcrtgih/FCRTGIH-13.md",
+        "version": "v0.1",
+        "sha256": "4f7f89a83846486052aadbfadd3692493b90ce6ac647146d9d53370498dd5b94"
+      },
+      "translation": {
+        "sha256": "869a38ed1930c5f0f41780d8ec6d991f3327091e6181db8cc3b3fe16cd086140",
+        "bytes": 21747,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "fcrtgih-13-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "4f7f89a83846486052aadbfadd3692493b90ce6ac647146d9d53370498dd5b94",
+          "translation_sha256": "869a38ed1930c5f0f41780d8ec6d991f3327091e6181db8cc3b3fe16cd086140"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

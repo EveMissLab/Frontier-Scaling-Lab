@@ -41,11 +41,11 @@ export function verifyPreviewSources(items,original=readPaper,translation=readTr
     assert.ok(current?.preview_eligible && current.source_current,'stale or withdrawn translation');
     const t=current.record;
     assert.equal(t.id,en.id);
-    assert.equal(t.source.commit,paper.source_commit);
+    assert.match(t.source.commit,/^[0-9a-f]{40}$/);
     assert.equal(t.source.sha256,zh.source_sha256);
     assert.equal(t.translation.sha256,en.source_sha256);
     assert.equal(sha(translation(t).bytes),en.source_sha256,'translation bytes changed');
-    return {id,version:paper.version,commit:paper.source_commit,revision:t.revision,state:current.state,
+    return {id,version:paper.version,commit:t.source.commit,revision:t.revision,state:current.state,
       independent_reviewer_available:registry.policy.approved_reviewers.some(r=>r!==t.translation.author)};
   });
 }

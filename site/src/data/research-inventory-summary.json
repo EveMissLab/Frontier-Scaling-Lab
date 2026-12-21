@@ -5,13 +5,13 @@
   "status": "candidate_inventory_only",
   "production_ready": false,
   "source_repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
-  "source_commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
-  "snapshot_url": "https://github.com/EveMissLab/Frontier-Scaling-Lab/tree/3e7a2009883a9ba3f8c202a30eaf50537c71551b/docs",
+  "source_commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+  "snapshot_url": "https://github.com/EveMissLab/Frontier-Scaling-Lab/tree/5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8/docs",
   "counts": {
-    "source_documents": 124,
-    "research_candidates": 117,
-    "support_documents": 7,
-    "source_bytes": 2270232,
+    "source_documents": 139,
+    "research_candidates": 131,
+    "support_documents": 8,
+    "source_bytes": 2479727,
     "approved_for_site": 0,
     "full_texts_published": 0,
     "reviewed_translations": 0,
@@ -36,6 +36,11 @@
     {
       "series": "DRC",
       "research_candidates": 4,
+      "support_documents": 1
+    },
+    {
+      "series": "FCRTGIH",
+      "research_candidates": 14,
       "support_documents": 1
     },
     {

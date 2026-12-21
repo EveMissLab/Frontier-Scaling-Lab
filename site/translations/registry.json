@@ -3446,6 +3446,487 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "fsl-ai-documented-direction-divergence-en-r1",
+      "paper_id": "fsl-ai-documented-direction-divergence",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.12 | AI Public Intent, Realized Model Divergence, and Local Reversibility: Cross-Temporal Documentary Empirical Method",
+      "path": "translations/en/fsl-ai-documented-direction-divergence/r1.md",
+      "download_url": "/papers/fsl-ai-documented-direction-divergence/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AI_DOCUMENTED_DIRECTION_DIVERGENCE_v0.12.md",
+        "version": "v0.12",
+        "sha256": "03393bfc64f993e0c7632e777e70a5533255b0c3fd21de2fdf453debb95acd70"
+      },
+      "translation": {
+        "sha256": "416ed596a54b7c40f6fbfd1dfbdd2f7ae32c038d184578834318a7ba4ef1cedf",
+        "bytes": 16657,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-ai-documented-direction-divergence-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "03393bfc64f993e0c7632e777e70a5533255b0c3fd21de2fdf453debb95acd70",
+          "translation_sha256": "416ed596a54b7c40f6fbfd1dfbdd2f7ae32c038d184578834318a7ba4ef1cedf"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-civilizational-general-agent-capabilities-en-r1",
+      "paper_id": "fsl-civilizational-general-agent-capabilities",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.13 | General Intelligence-Entity Civilizational Capability Framework (GICCF)",
+      "path": "translations/en/fsl-civilizational-general-agent-capabilities/r1.md",
+      "download_url": "/papers/fsl-civilizational-general-agent-capabilities/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/CIVILIZATIONAL_GENERAL_AGENT_CAPABILITIES_v0.13.md",
+        "version": "v0.13",
+        "sha256": "bad0b4002bf199330d029656f5bdf70348836499b5085e0bc4f1f3a1ec81854f"
+      },
+      "translation": {
+        "sha256": "ed81460e2f2b74c9d485cddd521af46d315c9307c4a3fb024589e0973eb4a4a3",
+        "bytes": 14783,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-civilizational-general-agent-capabilities-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "bad0b4002bf199330d029656f5bdf70348836499b5085e0bc4f1f3a1ec81854f",
+          "translation_sha256": "ed81460e2f2b74c9d485cddd521af46d315c9307c4a3fb024589e0973eb4a4a3"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-counterfactual-civilizational-capability-time-en-r1",
+      "paper_id": "fsl-counterfactual-civilizational-capability-time",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.14 | Counterfactual Civilizational Capability Lead and Definition Evolution Research Track",
+      "path": "translations/en/fsl-counterfactual-civilizational-capability-time/r1.md",
+      "download_url": "/papers/fsl-counterfactual-civilizational-capability-time/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/COUNTERFACTUAL_CIVILIZATIONAL_CAPABILITY_TIME_v0.14.md",
+        "version": "v0.14",
+        "sha256": "4e11eb24a85a3f67cca8e98af6513364fb82eb9c603a5682509a0221719bc502"
+      },
+      "translation": {
+        "sha256": "071cc576e8a5224c1c3a1ccc4daa3e74289a5a587e46941a8d42da8fe92d948d",
+        "bytes": 11597,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-counterfactual-civilizational-capability-time-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "4e11eb24a85a3f67cca8e98af6513364fb82eb9c603a5682509a0221719bc502",
+          "translation_sha256": "071cc576e8a5224c1c3a1ccc4daa3e74289a5a587e46941a8d42da8fe92d948d"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-ai-network-orbital-compute-narrative-en-r1",
+      "paper_id": "fsl-ai-network-orbital-compute-narrative",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.15 | AI Network Activity, Orbital Compute, and Future Testing of Public Narratives",
+      "path": "translations/en/fsl-ai-network-orbital-compute-narrative/r1.md",
+      "download_url": "/papers/fsl-ai-network-orbital-compute-narrative/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AI_NETWORK_ORBITAL_COMPUTE_NARRATIVE_v0.15.md",
+        "version": "v0.15",
+        "sha256": "eb08e5af16b9903ae3b3a95b7825afc1baa600a60ad93b7cc2f5b7552e35a621"
+      },
+      "translation": {
+        "sha256": "39776c87ec0ad3d1d6a1c69bcdea5af10c7057204cd0da9b805eca99bb04a7e5",
+        "bytes": 9780,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-ai-network-orbital-compute-narrative-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "eb08e5af16b9903ae3b3a95b7825afc1baa600a60ad93b7cc2f5b7552e35a621",
+          "translation_sha256": "39776c87ec0ad3d1d6a1c69bcdea5af10c7057204cd0da9b805eca99bb04a7e5"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-ai-connectivity-infrastructure-continuity-en-r1",
+      "paper_id": "fsl-ai-connectivity-infrastructure-continuity",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.16 | AI Connectivity Infrastructure and Civilizational Continuity Observatory (ACICO)",
+      "path": "translations/en/fsl-ai-connectivity-infrastructure-continuity/r1.md",
+      "download_url": "/papers/fsl-ai-connectivity-infrastructure-continuity/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AI_CONNECTIVITY_INFRASTRUCTURE_CONTINUITY_v0.16.md",
+        "version": "v0.16",
+        "sha256": "3e5a7692ff902e03d32320380fe77b825e4044a954d5a1fcfa0e07f999d57788"
+      },
+      "translation": {
+        "sha256": "753f4d28a8df5c80bc2cc58198834d5a51ff38fec942c839e17398e56bd432dc",
+        "bytes": 13457,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-ai-connectivity-infrastructure-continuity-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "3e5a7692ff902e03d32320380fe77b825e4044a954d5a1fcfa0e07f999d57788",
+          "translation_sha256": "753f4d28a8df5c80bc2cc58198834d5a51ff38fec942c839e17398e56bd432dc"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-systemic-ai-singularity-canonical-bridge-en-r1",
+      "paper_id": "fsl-systemic-ai-singularity-canonical-bridge",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.17 | True AI Singularity: Canonical SAS-01 Definition and Systemic Regeneration Evidence Bridge",
+      "path": "translations/en/fsl-systemic-ai-singularity-canonical-bridge/r1.md",
+      "download_url": "/papers/fsl-systemic-ai-singularity-canonical-bridge/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/SYSTEMIC_AI_SINGULARITY_CANONICAL_BRIDGE_v0.17.md",
+        "version": "v0.17",
+        "sha256": "d9951f7bb1566845923126006b2a74c36d7af0303d92d8acf736602e712ab695"
+      },
+      "translation": {
+        "sha256": "8eb01f7222cc11d094747440a88b793317e077674f1c9156e62c280b641aece1",
+        "bytes": 11784,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-systemic-ai-singularity-canonical-bridge-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "d9951f7bb1566845923126006b2a74c36d7af0303d92d8acf736602e712ab695",
+          "translation_sha256": "8eb01f7222cc11d094747440a88b793317e077674f1c9156e62c280b641aece1"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-datacenter-legal-regulatory-feasibility-en-r1",
+      "paper_id": "fsl-datacenter-legal-regulatory-feasibility",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier-Scaling-Lab v0.18 | Data Center Law, Post-Election Governance, and Effective AI Capacity",
+      "path": "translations/en/fsl-datacenter-legal-regulatory-feasibility/r1.md",
+      "download_url": "/papers/fsl-datacenter-legal-regulatory-feasibility/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/DATACENTER_LEGAL_REGULATORY_FEASIBILITY_v0.18.md",
+        "version": "v0.18",
+        "sha256": "b8e1b91ceafdd998dbf2294f4df04088f37815f5de8146b009d0aec075c7ba9f"
+      },
+      "translation": {
+        "sha256": "30e0df8cbb7511e92e385a3f8afa355c739804d77a880eb0cbe2e23fe9305e0a",
+        "bytes": 11356,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-datacenter-legal-regulatory-feasibility-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "b8e1b91ceafdd998dbf2294f4df04088f37815f5de8146b009d0aec075c7ba9f",
+          "translation_sha256": "30e0df8cbb7511e92e385a3f8afa355c739804d77a880eb0cbe2e23fe9305e0a"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-geopolitical-frontier-cost-participation-en-r1",
+      "paper_id": "fsl-geopolitical-frontier-cost-participation",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.19 | US–China AI Competition, Global Frontier Model Costs, and National Participation Choices",
+      "path": "translations/en/fsl-geopolitical-frontier-cost-participation/r1.md",
+      "download_url": "/papers/fsl-geopolitical-frontier-cost-participation/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/GEOPOLITICAL_FRONTIER_COST_PARTICIPATION_v0.19.md",
+        "version": "v0.19",
+        "sha256": "2d0405c011ddd0cf896be60e53320336de07b121582a4c50a25c1ef36c7627a3"
+      },
+      "translation": {
+        "sha256": "f38bb0638b32121a7e11ab9c3742081a3af9320eafae034dd3632feafa439c95",
+        "bytes": 17332,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-geopolitical-frontier-cost-participation-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "2d0405c011ddd0cf896be60e53320336de07b121582a4c50a25c1ef36c7627a3",
+          "translation_sha256": "f38bb0638b32121a7e11ab9c3742081a3af9320eafae034dd3632feafa439c95"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-ai-physical-manufacturing-quality-frontier-en-r1",
+      "paper_id": "fsl-ai-physical-manufacturing-quality-frontier",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Frontier-Scaling-Lab v0.20 | AI Physical Manufacturing Quality, Cost, Completion, and Beyond-Contemporary-Human Industrial Quality Frontiers",
+      "path": "translations/en/fsl-ai-physical-manufacturing-quality-frontier/r1.md",
+      "download_url": "/papers/fsl-ai-physical-manufacturing-quality-frontier/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AI_PHYSICAL_MANUFACTURING_QUALITY_FRONTIER_v0.20.md",
+        "version": "v0.20",
+        "sha256": "80b97de7ba14cc1d61d676206947af3a226937c95ee23c08fbd8ddccde11e7d7"
+      },
+      "translation": {
+        "sha256": "e1afc112a79596a31468af722e7333786ef2f46869962034fb5135c7c2fda2be",
+        "bytes": 16967,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-ai-physical-manufacturing-quality-frontier-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "80b97de7ba14cc1d61d676206947af3a226937c95ee23c08fbd8ddccde11e7d7",
+          "translation_sha256": "e1afc112a79596a31468af722e7333786ef2f46869962034fb5135c7c2fda2be"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-ai-substitution-spectrum-observatory-en-r1",
+      "paper_id": "fsl-ai-substitution-spectrum-observatory",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.21 | AI Substitution Spectrum Observatory (ASSO)",
+      "path": "translations/en/fsl-ai-substitution-spectrum-observatory/r1.md",
+      "download_url": "/papers/fsl-ai-substitution-spectrum-observatory/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/AI_SUBSTITUTION_SPECTRUM_OBSERVATORY_v0.21.md",
+        "version": "v0.21",
+        "sha256": "09fcad3f02956e824505a60431bc7754a57ad3c8a98fa359e873d7156bc307f8"
+      },
+      "translation": {
+        "sha256": "0fbf26bf051001637b6d399190d393390fead2972be6fe390a19c658a56d1273",
+        "bytes": 11096,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-ai-substitution-spectrum-observatory-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "09fcad3f02956e824505a60431bc7754a57ad3c8a98fa359e873d7156bc307f8",
+          "translation_sha256": "0fbf26bf051001637b6d399190d393390fead2972be6fe390a19c658a56d1273"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-knowledge-interpretation-frontier-en-r1",
+      "paper_id": "fsl-knowledge-interpretation-frontier",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.22 | Knowledge Production and Interpretation Frontier (KIF)",
+      "path": "translations/en/fsl-knowledge-interpretation-frontier/r1.md",
+      "download_url": "/papers/fsl-knowledge-interpretation-frontier/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/KNOWLEDGE_INTERPRETATION_FRONTIER_v0.22.md",
+        "version": "v0.22",
+        "sha256": "d162e7e151fcd85d725f99b4f6637c8c2ce6d1503c85d30ce52651d2b1f8695b"
+      },
+      "translation": {
+        "sha256": "730328454b9f4857250ab35bdff83a1a896249fae0fd78f00dd5db3a1dfb53bf",
+        "bytes": 12263,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-knowledge-interpretation-frontier-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "d162e7e151fcd85d725f99b4f6637c8c2ce6d1503c85d30ce52651d2b1f8695b",
+          "translation_sha256": "730328454b9f4857250ab35bdff83a1a896249fae0fd78f00dd5db3a1dfb53bf"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-heterogeneous-coupling-acceleration-observatory-en-r1",
+      "paper_id": "fsl-heterogeneous-coupling-acceleration-observatory",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.23 | HCAO: Heterogeneous Coupling and Acceleration Observatory",
+      "path": "translations/en/fsl-heterogeneous-coupling-acceleration-observatory/r1.md",
+      "download_url": "/papers/fsl-heterogeneous-coupling-acceleration-observatory/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/HETEROGENEOUS_COUPLING_ACCELERATION_OBSERVATORY_v0.23.md",
+        "version": "v0.23",
+        "sha256": "bd28096163e0ce33f216daa9f1fcd9ce8fc1932a63b29fb35442e072e100fdc7"
+      },
+      "translation": {
+        "sha256": "5690c02ee5dbfa80ffa9141ed2b77f09d7700fc4858a62166c63eed91772e0d7",
+        "bytes": 14227,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-heterogeneous-coupling-acceleration-observatory-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "bd28096163e0ce33f216daa9f1fcd9ce8fc1932a63b29fb35442e072e100fdc7",
+          "translation_sha256": "5690c02ee5dbfa80ffa9141ed2b77f09d7700fc4858a62166c63eed91772e0d7"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "fsl-residual-scarcity-distribution-observatory-en-r1",
+      "paper_id": "fsl-residual-scarcity-distribution-observatory",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "FSL v0.24 | RSDO: Residual Scarcity and Distribution Observatory",
+      "path": "translations/en/fsl-residual-scarcity-distribution-observatory/r1.md",
+      "download_url": "/papers/fsl-residual-scarcity-distribution-observatory/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/RESIDUAL_SCARCITY_DISTRIBUTION_OBSERVATORY_v0.24.md",
+        "version": "v0.24",
+        "sha256": "e1dfce6640e40166598294cb7e53303df34d83b1fae0164e18a6a8e0534b7e99"
+      },
+      "translation": {
+        "sha256": "7ca9c9d87cb1a35c0c1fb0f0ae44a301f6d4d4e4e4eb1cb7df5e556b51892b69",
+        "bytes": 17397,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "fsl-residual-scarcity-distribution-observatory-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "e1dfce6640e40166598294cb7e53303df34d83b1fae0164e18a6a8e0534b7e99",
+          "translation_sha256": "7ca9c9d87cb1a35c0c1fb0f0ae44a301f6d4d4e4e4eb1cb7df5e556b51892b69"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

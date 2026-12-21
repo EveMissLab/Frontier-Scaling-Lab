@@ -4223,6 +4223,191 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "astt-09-en-r1",
+      "paper_id": "astt-09",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Substitution Speed and Civilizational Absorption: Transition Gaps, Mobility Frictions, and Occupational Restructuring",
+      "path": "translations/en/astt-09/r1.md",
+      "download_url": "/papers/astt-09/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_09_Civilizational_Absorption_and_Transition_Gaps_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "3478c7bb3b7287c2b8cb73d11914bee6abdf276c59cfa748aab02ea27cb64699"
+      },
+      "translation": {
+        "sha256": "a486132add17985aed8bae7d5206fd8ce5f39bdb3c48674f2b9ad8f2d9d7635b",
+        "bytes": 55020,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-09-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "3478c7bb3b7287c2b8cb73d11914bee6abdf276c59cfa748aab02ea27cb64699",
+          "translation_sha256": "a486132add17985aed8bae7d5206fd8ce5f39bdb3c48674f2b9ad8f2d9d7635b"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-10-en-r1",
+      "paper_id": "astt-10",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Residual Scarcity Leverage: Bottleneck Ownership, Cross-Epoch Rents, and Value Concentration",
+      "path": "translations/en/astt-10/r1.md",
+      "download_url": "/papers/astt-10/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_10_Residual_Scarcity_Leverage_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "a882fc680d65fe4a6d3841e0492cdb340a4bff2dd956dcdf8ef6582170ce4b3a"
+      },
+      "translation": {
+        "sha256": "d246ead7f406dd9c4c63f3c9408dc4ea27ad91e4f5093098d92eea0ec1b33c35",
+        "bytes": 61351,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-10-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "a882fc680d65fe4a6d3841e0492cdb340a4bff2dd956dcdf8ef6582170ce4b3a",
+          "translation_sha256": "d246ead7f406dd9c4c63f3c9408dc4ea27ad91e4f5093098d92eea0ec1b33c35"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-11-en-r1",
+      "paper_id": "astt-11",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Intelligence Abundance and Income Fracture: Effective Demand, Distribution Rights, and Purchasing-Power Circulation",
+      "path": "translations/en/astt-11/r1.md",
+      "download_url": "/papers/astt-11/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_11_Intelligence_Abundance_and_Income_Fracture_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "12893a5da0d0772ff82d3d8d7a7cd4ff726a61a68e5ec86bc29eb1fe071d98c8"
+      },
+      "translation": {
+        "sha256": "de3715b4bf7c11f8474868efe8f373117c93119020e2b20bc545f40f612835f9",
+        "bytes": 51951,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-11-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "12893a5da0d0772ff82d3d8d7a7cd4ff726a61a68e5ec86bc29eb1fe071d98c8",
+          "translation_sha256": "de3715b4bf7c11f8474868efe8f373117c93119020e2b20bc545f40f612835f9"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-12-en-r1",
+      "paper_id": "astt-12",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Institutions for a Transitional Civilization: Adaptive Distribution, Transition Guarantees, and Plural Pathways of Coexistence",
+      "path": "translations/en/astt-12/r1.md",
+      "download_url": "/papers/astt-12/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_12_Transitional_Civilization_Institutions_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "3e4ad42d36f7d25993591b2d498b5305cd16b8563a5123f9c06c505e0c11f891"
+      },
+      "translation": {
+        "sha256": "958b4a420c191c92244507332fe8dac11013f68d99c921e47e087e2c302c081b",
+        "bytes": 53376,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-12-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "3e4ad42d36f7d25993591b2d498b5305cd16b8563a5123f9c06c505e0c11f891",
+          "translation_sha256": "958b4a420c191c92244507332fe8dac11013f68d99c921e47e087e2c302c081b"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-ex01-en-r1",
+      "paper_id": "astt-ex01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "The Replaceable Theorist of Irreplaceability: Self-Reference, Epistemic Decentralization, and the Self-Transcendence of Ideas",
+      "path": "translations/en/astt-ex01/r1.md",
+      "download_url": "/papers/astt-ex01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_EX01_The_Replaceable_Theorist_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "ba365971e30e85d91a3b0d9f401d19b5cc30af866431a572519f73a4be0602e7"
+      },
+      "translation": {
+        "sha256": "8f8826e2e8be481f2c6e3f491f7469ada475ffa208be5674681ac39f76e0bed8",
+        "bytes": 43791,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-22"
+      },
+      "events": [
+        {
+          "id": "astt-ex01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-22",
+          "source_sha256": "ba365971e30e85d91a3b0d9f401d19b5cc30af866431a572519f73a4be0602e7",
+          "translation_sha256": "8f8826e2e8be481f2c6e3f491f7469ada475ffa208be5674681ac39f76e0bed8"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

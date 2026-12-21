@@ -3927,6 +3927,154 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "astt-01-en-r1",
+      "paper_id": "astt-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "The Reliability Transition: From Episodic Problem Solving to Deployable Knowledge Production",
+      "path": "translations/en/astt-01/r1.md",
+      "download_url": "/papers/astt-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_01_Reliability_Transition_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "ffae208a19938f47a96ecadeaa2ea8ecdbe68d69ca9720d69c477baf56e071ad"
+      },
+      "translation": {
+        "sha256": "7c3f636a9578f88ac99d12749c42ef6c0fc22a6bfa33a18fdbe3c7c8c280402e",
+        "bytes": 42948,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "astt-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "ffae208a19938f47a96ecadeaa2ea8ecdbe68d69ca9720d69c477baf56e071ad",
+          "translation_sha256": "7c3f636a9578f88ac99d12749c42ef6c0fc22a6bfa33a18fdbe3c7c8c280402e"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-02-en-r1",
+      "paper_id": "astt-02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "The Disenchantment of Mathematics: Problem-Solving Prestige, Research Motivation, and Professional Population Recomposition",
+      "path": "translations/en/astt-02/r1.md",
+      "download_url": "/papers/astt-02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_02_Mathematical_Disenchantment_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "6f8c8c6662b749eea3cadb219b741b9fbf347c711d09bcf9d7f9c7511174956a"
+      },
+      "translation": {
+        "sha256": "99fd568394f691abefb1852786a8e53f162d55a8e447f07b4f78074bae8bfe79",
+        "bytes": 42344,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "astt-02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "6f8c8c6662b749eea3cadb219b741b9fbf347c711d09bcf9d7f9c7511174956a",
+          "translation_sha256": "99fd568394f691abefb1852786a8e53f162d55a8e447f07b4f78074bae8bfe79"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-03-en-r1",
+      "paper_id": "astt-03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "The Oracle Interpretation Layer: Knowledge Abundance, Scarcity of Meaning, and Professional Regeneration",
+      "path": "translations/en/astt-03/r1.md",
+      "download_url": "/papers/astt-03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_03_Oracle_Interpretation_Layer_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "0d37609289b863060721d813fdd9dcfac7f96b613fdc0986affff706b810883d"
+      },
+      "translation": {
+        "sha256": "30f34719c11229a80feb3ba573f38ce4f0ddb03259f2e3c6fdc1a18203e8c57a",
+        "bytes": 55859,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "astt-03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "0d37609289b863060721d813fdd9dcfac7f96b613fdc0986affff706b810883d",
+          "translation_sha256": "30f34719c11229a80feb3ba573f38ce4f0ddb03259f2e3c6fdc1a18203e8c57a"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "astt-04-en-r1",
+      "paper_id": "astt-04",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "Substitution Priority Inversion: Why the Most Specialized Work Need Not Be the Last to Be Substituted",
+      "path": "translations/en/astt-04/r1.md",
+      "download_url": "/papers/astt-04/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/astt/ASTT_04_Substitution_Priority_Inversion_v1.0_2026-11-24.md",
+        "version": "v1.0",
+        "sha256": "98bf7928bbbccbcab5b7cdf26d5c5a44ffe66edeca6c319d517e106cb23d72aa"
+      },
+      "translation": {
+        "sha256": "bf48139d99c7bb14d7b94ec0a7407f43ce4a940bda9f48c2747cfd0f4a731c1c",
+        "bytes": 69958,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "astt-04-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "98bf7928bbbccbcab5b7cdf26d5c5a44ffe66edeca6c319d517e106cb23d72aa",
+          "translation_sha256": "bf48139d99c7bb14d7b94ec0a7407f43ce4a940bda9f48c2747cfd0f4a731c1c"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

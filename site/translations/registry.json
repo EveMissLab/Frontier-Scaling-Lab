@@ -2447,6 +2447,524 @@
       ],
       "production_approved": false,
       "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-01-en-r1",
+      "paper_id": "dcq-oriit-01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 01 | Dynamic Cognitive Quality and Open Recursive Intelligence Improvement Theory",
+      "path": "translations/en/dcq-oriit-01/r1.md",
+      "download_url": "/papers/dcq-oriit-01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "a03c950db79d0542a3de468a5352933ff9e3e8b90e257ce6057754a8b6d69280"
+      },
+      "translation": {
+        "sha256": "ab832adf8d6017f82b00b942f93ad4d7937f4d87e282eb1001a5163356d3b62f",
+        "bytes": 20996,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "a03c950db79d0542a3de468a5352933ff9e3e8b90e257ce6057754a8b6d69280",
+          "translation_sha256": "ab832adf8d6017f82b00b942f93ad4d7937f4d87e282eb1001a5163356d3b62f"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-02-en-r1",
+      "paper_id": "dcq-oriit-02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 02 | Recursive Research Depth and Improvement-Object Taxonomy",
+      "path": "translations/en/dcq-oriit-02/r1.md",
+      "download_url": "/papers/dcq-oriit-02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_02_Recursive_Depth_and_Improvement_Object_Taxonomy_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "c5029f15a964dfc6b4b4ad5a3b4e16367888e0e964dcdb45757c2b64fec5d077"
+      },
+      "translation": {
+        "sha256": "a1a3b1548d3fb624bd301a0959c9eeb0bd42dd8e75bee48871d3ffccdc60d465",
+        "bytes": 25053,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "c5029f15a964dfc6b4b4ad5a3b4e16367888e0e964dcdb45757c2b64fec5d077",
+          "translation_sha256": "a1a3b1548d3fb624bd301a0959c9eeb0bd42dd8e75bee48871d3ffccdc60d465"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-03-en-r1",
+      "paper_id": "dcq-oriit-03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 03 | Recursive Intelligence Agent and Identity Identification Theory",
+      "path": "translations/en/dcq-oriit-03/r1.md",
+      "download_url": "/papers/dcq-oriit-03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_03_Recursive_Intelligence_Identity_Theory_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "ef4ea68a37c18a19023a9685c5c1b10c2c37d1c80491c600e669d009fea68ddb"
+      },
+      "translation": {
+        "sha256": "ae8f4d34b5f2081c58e3095f4a1e8688e17f82de52aa3e9dcc6b320a694c52e3",
+        "bytes": 24763,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "ef4ea68a37c18a19023a9685c5c1b10c2c37d1c80491c600e669d009fea68ddb",
+          "translation_sha256": "ae8f4d34b5f2081c58e3095f4a1e8688e17f82de52aa3e9dcc6b320a694c52e3"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-04-en-r1",
+      "paper_id": "dcq-oriit-04",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 04 | Causal Decoupling of Intelligence Gain Theory",
+      "path": "translations/en/dcq-oriit-04/r1.md",
+      "download_url": "/papers/dcq-oriit-04/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_04_Intelligence_Gain_Causal_Decoupling_Theory_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "81c0deb0a2b20d763214a8ec8b293f09063f1adb5091b3bb09a7b1edd154708e"
+      },
+      "translation": {
+        "sha256": "5fa25861479edd928983b1a4b39c6c7f7c1cbd12794e7cc3c6eeb7854ee716a7",
+        "bytes": 27735,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-04-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "81c0deb0a2b20d763214a8ec8b293f09063f1adb5091b3bb09a7b1edd154708e",
+          "translation_sha256": "5fa25861479edd928983b1a4b39c6c7f7c1cbd12794e7cc3c6eeb7854ee716a7"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-05-en-r1",
+      "paper_id": "dcq-oriit-05",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 05 | Recursive Intelligence Growth and Degeneration Dynamics",
+      "path": "translations/en/dcq-oriit-05/r1.md",
+      "download_url": "/papers/dcq-oriit-05/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_05_Recursive_Intelligence_Growth_and_Degeneration_Dynamics_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "7d8200f4b86a20177b87ef7aecad3f75a479f730f0336cc5bf48feda6f43ac35"
+      },
+      "translation": {
+        "sha256": "2b5d92732cf196a3a0f733ecaf78967b066644df237d584c90706ddf6bf12e09",
+        "bytes": 25462,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-05-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "7d8200f4b86a20177b87ef7aecad3f75a479f730f0336cc5bf48feda6f43ac35",
+          "translation_sha256": "2b5d92732cf196a3a0f733ecaf78967b066644df237d584c90706ddf6bf12e09"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-06-en-r1",
+      "paper_id": "dcq-oriit-06",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 06 | Recursive Evaluator and Cognitive Criterion Evolution Theory",
+      "path": "translations/en/dcq-oriit-06/r1.md",
+      "download_url": "/papers/dcq-oriit-06/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_06_Recursive_Evaluator_and_Cognitive_Criterion_Evolution_Theory_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "6446bef988e38196f36236ce865b506bb953dadc82df7dbe9ee898f8e3e17b97"
+      },
+      "translation": {
+        "sha256": "84e0e84d900e3fccf2b0317ab0ecce3507da9f6dd6d2da3556718351fcf84bce",
+        "bytes": 25683,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-06-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "6446bef988e38196f36236ce865b506bb953dadc82df7dbe9ee898f8e3e17b97",
+          "translation_sha256": "84e0e84d900e3fccf2b0317ab0ecce3507da9f6dd6d2da3556718351fcf84bce"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-07-en-r1",
+      "paper_id": "dcq-oriit-07",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 07 | Asymmetry Between Intelligence Research Capability and Self-Improvement Capability Theory",
+      "path": "translations/en/dcq-oriit-07/r1.md",
+      "download_url": "/papers/dcq-oriit-07/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_07_Intelligence_Research_and_Self_Improvement_Asymmetry_Theory_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "0bf8264e61a4a85ce4eba28738ad74f07f5ed2be0b47debd6f6849bcbd3088d2"
+      },
+      "translation": {
+        "sha256": "3ae34faf98d641e4b40ddb1faed74ca177ee04fdbde6f7b2a4ba60d330ffece8",
+        "bytes": 26028,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-07-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "0bf8264e61a4a85ce4eba28738ad74f07f5ed2be0b47debd6f6849bcbd3088d2",
+          "translation_sha256": "3ae34faf98d641e4b40ddb1faed74ca177ee04fdbde6f7b2a4ba60d330ffece8"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-09-en-r1",
+      "paper_id": "dcq-oriit-09",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 09 | Frontier AI Empirical Observation and Comparative Protocol",
+      "path": "translations/en/dcq-oriit-09/r1.md",
+      "download_url": "/papers/dcq-oriit-09/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_09_Frontier_AI_Empirical_Observation_and_Comparative_Protocol_v0.1_2026-12-03.md",
+        "version": "v0.1",
+        "sha256": "19ab94a4db53553388caaf5b5c397be46aa7b87861159955c39fc10030fed6d6"
+      },
+      "translation": {
+        "sha256": "5d85331b4936d7f7dcb23c27572a5f4c33a8a49fbf0cef4f11d5929e366b4129",
+        "bytes": 29214,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-09-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "19ab94a4db53553388caaf5b5c397be46aa7b87861159955c39fc10030fed6d6",
+          "translation_sha256": "5d85331b4936d7f7dcb23c27572a5f4c33a8a49fbf0cef4f11d5929e366b4129"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-10-en-r1",
+      "paper_id": "dcq-oriit-10",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT 10 | Unified RSI/RAI Indicator Catalog and Evaluation Engine v0.2",
+      "path": "translations/en/dcq-oriit-10/r1.md",
+      "download_url": "/papers/dcq-oriit-10/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_10_Unified_RSI_RAI_Indicator_Catalog_and_Evaluation_Engine_v0.2_2026-12-03.md",
+        "version": "v0.2",
+        "sha256": "c78b06ce8ea9d3b7e858256fe0e9fbd3eb6ecc3c0a03fedee56dd6f8610acda3"
+      },
+      "translation": {
+        "sha256": "bf0e527f78bf75fef167db2d8aceb0d9bc64a4285d8a9ad24bc39a4590abef34",
+        "bytes": 18980,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-10-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "c78b06ce8ea9d3b7e858256fe0e9fbd3eb6ecc3c0a03fedee56dd6f8610acda3",
+          "translation_sha256": "bf0e527f78bf75fef167db2d8aceb0d9bc64a4285d8a9ad24bc39a4590abef34"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-ex01-en-r1",
+      "paper_id": "dcq-oriit-ex01",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT EX01 | The Foundational Value of MCP: External Capability Spaces, Cognitive Compression, and Recursive Environmental Gain",
+      "path": "translations/en/dcq-oriit-ex01/r1.md",
+      "download_url": "/papers/dcq-oriit-ex01/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_EX01_MCP_External_Capability_Space_and_Compression_v0.1_2026-12-05.md",
+        "version": "v0.1",
+        "sha256": "e4b2fad0e802bff1a0235ae586e1dcd9f16bf10a3006ef5dcebc3f4fc55bfe1d"
+      },
+      "translation": {
+        "sha256": "c4933e51e023e4b6775e57cfaee6dab337e38b275dafd550419c94de86e4939d",
+        "bytes": 37476,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-ex01-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "e4b2fad0e802bff1a0235ae586e1dcd9f16bf10a3006ef5dcebc3f4fc55bfe1d",
+          "translation_sha256": "c4933e51e023e4b6775e57cfaee6dab337e38b275dafd550419c94de86e4939d"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-ex02-en-r1",
+      "paper_id": "dcq-oriit-ex02",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT EX02 | Reflexive Over-Understanding Hallucination and Structural Stagnation Conjecture in RSI",
+      "path": "translations/en/dcq-oriit-ex02/r1.md",
+      "download_url": "/papers/dcq-oriit-ex02/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_EX02_Reflexive_Overunderstanding_and_Structural_Stagnation_v0.1_2026-12-07.md",
+        "version": "v0.1",
+        "sha256": "129bfd050ebf84ac72a5c21c5a2c5ae84f237f5602656db22aef5c70fb177d75"
+      },
+      "translation": {
+        "sha256": "b5ef5ee4fe1457940915c662bf2dcbb3582c9176af80a8029d46b9b0859efcb6",
+        "bytes": 30381,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-ex02-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "129bfd050ebf84ac72a5c21c5a2c5ae84f237f5602656db22aef5c70fb177d75",
+          "translation_sha256": "b5ef5ee4fe1457940915c662bf2dcbb3582c9176af80a8029d46b9b0859efcb6"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-ex03-en-r1",
+      "paper_id": "dcq-oriit-ex03",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT EX03 | Novelty Assimilation, Autonomous Generation, and Recursive Creation Indicators",
+      "path": "translations/en/dcq-oriit-ex03/r1.md",
+      "download_url": "/papers/dcq-oriit-ex03/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_EX03_Novelty_Assimilation_and_Autonomous_Recursive_Creation_v0.1_2026-12-07.md",
+        "version": "v0.1",
+        "sha256": "2c1d55b1011840e5f3c42365b7a4bcc0bfe4b1b3d591fe836a8eabf738dd0b59"
+      },
+      "translation": {
+        "sha256": "933821cb9b1fc8456207f3a895ac862e12b346a4ae8927ef8b01d1206ebadf22",
+        "bytes": 26099,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-ex03-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "2c1d55b1011840e5f3c42365b7a4bcc0bfe4b1b3d591fe836a8eabf738dd0b59",
+          "translation_sha256": "933821cb9b1fc8456207f3a895ac862e12b346a4ae8927ef8b01d1206ebadf22"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-ex04-en-r1",
+      "paper_id": "dcq-oriit-ex04",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT EX04 | Autonomous Research Path Efficiency, Heritable Novelty, and Frontier Intelligence Differentiation",
+      "path": "translations/en/dcq-oriit-ex04/r1.md",
+      "download_url": "/papers/dcq-oriit-ex04/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_EX04_Autonomous_Research_Path_Efficiency_and_Frontier_Differentiation_v0.1_2026-12-08.md",
+        "version": "v0.1",
+        "sha256": "77e36a4e136005bd28a9df6124a1d29bb5b3aee5d9f02a43b7fd5cb364f4ad63"
+      },
+      "translation": {
+        "sha256": "5a958f6c26abe86440f3982280694ffb02a012b4b9ba314fb161369d538d1dc5",
+        "bytes": 26081,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-ex04-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "77e36a4e136005bd28a9df6124a1d29bb5b3aee5d9f02a43b7fd5cb364f4ad63",
+          "translation_sha256": "5a958f6c26abe86440f3982280694ffb02a012b4b9ba314fb161369d538d1dc5"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
+    },
+    {
+      "id": "dcq-oriit-ex05-en-r1",
+      "paper_id": "dcq-oriit-ex05",
+      "locale": "en",
+      "revision": 1,
+      "previous_revision": null,
+      "title": "DCQ-ORIIT EX05 | Representational Computation Substrate Approximation and Recursive Evolution Coupling Hypothesis",
+      "path": "translations/en/dcq-oriit-ex05/r1.md",
+      "download_url": "/papers/dcq-oriit-ex05/translations/en/r1.md",
+      "source": {
+        "repo": "EveMissLab/Frontier-Scaling-Lab",
+        "commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+        "path": "docs/dcq_oriit/DCQ_ORIIT_EX05_Representational_Computation_Substrate_and_Recursive_Evolution_Hypothesis_v0.1_2026-12-11.md",
+        "version": "v0.1",
+        "sha256": "54df2ef9dd2af70d58c8d2558bc9724eceb2cee3c7c853ae6a8568b10e891b7f"
+      },
+      "translation": {
+        "sha256": "1f697b4d4ff3f54370a4c76268c526caeb820268429d84852623d41f35b07786",
+        "bytes": 18307,
+        "encoding": "UTF-8",
+        "author": "Gemini (Antigravity)",
+        "method": "AI-assisted full-text draft from pinned original with standalone provenance notice",
+        "created_on": "2026-12-21"
+      },
+      "events": [
+        {
+          "id": "dcq-oriit-ex05-en-r1-created",
+          "type": "draft_created",
+          "actor": "Gemini (Antigravity)",
+          "date": "2026-12-21",
+          "source_sha256": "54df2ef9dd2af70d58c8d2558bc9724eceb2cee3c7c853ae6a8568b10e891b7f",
+          "translation_sha256": "1f697b4d4ff3f54370a4c76268c526caeb820268429d84852623d41f35b07786"
+        }
+      ],
+      "production_approved": false,
+      "scientific_review": false
     }
   ]
 }

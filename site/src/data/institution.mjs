@@ -20,6 +20,13 @@ export const INSTITUTION = {
     en: 'AI collaborators, model versions, and specific roles (such as AI-assisted drafting or structural translation) are transparently recorded per artifact and never conflated with primary authorship or independent human review.',
     zh: '所有 AI 研究與翻譯協作皆依實際參與者、模型版本與具體貢獻透明記錄於對應清冊或譯文登錄中，不與主要作者署名或獨立人工審閱混淆。',
   },
+  publication_standard: {
+    name: 'EML-Publication-Standards (PS-00..PS-11)',
+    version: 'v0.12.0',
+    commit: '05929a9ec9e8821965e16b4902ff0b5235eaf510',
+    url: 'https://github.com/EveMissLab/EML-Publication-Standards',
+    adopted_on: '2026-12-22',
+  },
   rights: {
     notice_copyright: 'Copyright 2026 EveMissLab contributors',
     license: 'Apache-2.0',
@@ -70,6 +77,15 @@ export const INSTITUTION = {
       description: {
         en: 'Sister platform focused on AI rights, content licensing, machine-readable governance, and institutional coexistence.',
         zh: '聚焦 AI 權利、內容授權、機器可讀治理與人機共存制度的姊妹研究平台。',
+      },
+    },
+    {
+      id: 'eml-publication-standards',
+      label: { en: 'EML Publication Standards (PS-00–PS-11)', zh: 'EML 全域出版規範（PS-00–PS-11）' },
+      url: 'https://github.com/EveMissLab/EML-Publication-Standards',
+      description: {
+        en: 'Cross-project academic publication, attribution, four-tier identity, evidence tiering, translation fidelity, rights, and citation standards adopted by ASIRight.org.',
+        zh: 'EveMissLab 跨專案學術出版、署名、四層識別碼、證據位階、雙語翻譯一致性、授權與學術引用標準。',
       },
     },
   ],

@@ -14,6 +14,7 @@ const profileRows = zh ? [
   ['研究計畫', INSTITUTION.research_program],
   ['發布平台', INSTITUTION.platform],
   ['AI 研究協作原則', INSTITUTION.ai_collaboration.zh],
+  ['採行學術出版規範', `${INSTITUTION.publication_standard.name} · ${INSTITUTION.publication_standard.version}（鎖定提交 ${INSTITUTION.publication_standard.commit.slice(0, 7)}，採用日 ${INSTITUTION.publication_standard.adopted_on}；保留原稿位元組零更動與旁掛治理紀錄）`],
   ['聯絡方式', `${INSTITUTION.contact.email} · 公開研究討論與回報亦可透過 GitHub 組織（github.com/EveMissLab）與倉庫 Issues。`],
   ['著作權與授權', `${INSTITUTION.rights.notice_copyright} · ${INSTITUTION.rights.license}（保留原倉庫 NOTICE 與 LICENSE，不改寫既有權利人）`],
 ] : [
@@ -25,6 +26,7 @@ const profileRows = zh ? [
   ['Research Program', INSTITUTION.research_program],
   ['Publication Platform', INSTITUTION.platform],
   ['AI Collaboration Policy', INSTITUTION.ai_collaboration.en],
+  ['Publication Standard', `${INSTITUTION.publication_standard.name} · ${INSTITUTION.publication_standard.version} (pinned ${INSTITUTION.publication_standard.commit.slice(0, 7)}, adopted ${INSTITUTION.publication_standard.adopted_on}; byte-preserving originals with sidecar governance ledgers)`],
   ['Contact', `${INSTITUTION.contact.email} · Public research discussion and issue tracking are also available via GitHub (github.com/EveMissLab).`],
   ['Copyright & License', `${INSTITUTION.rights.notice_copyright} · ${INSTITUTION.rights.license} (preserves canonical repository NOTICE and LICENSE without altering rights holders)`],
 ];

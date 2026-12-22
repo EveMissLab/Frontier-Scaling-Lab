@@ -6,10 +6,12 @@ import { readTranslation } from '../lib/translation-source.mjs';
 import { renderPaper } from '../lib/paper-renderer.mjs';
 import { canonicalFor, hrefFor } from '../lib/site.mjs';
 import { INSTITUTION } from '../data/institution.mjs';
+import { publicationFor, buildBibtex, buildRis, buildJsonLd } from '../lib/publication-standards.mjs';
 
 const { lang, route } = Astro.props;
 const original = readPaper(route.paperId);
 const p = original.paper;
+const pub = publicationFor(p.id);
 const zh = lang === 'zh';
 const candidate = translationFor(p);
 const translated = !zh && candidate?.preview_eligible === true ? readTranslation(p.id, candidate.record.revision) : null;
@@ -22,51 +24,20 @@ const nextPaper = paperOptional(p.next_id);
 const seriesMeta = seriesMetaFor(p.series);
 
 const canonicalPaperUrl = canonicalFor(route.slug, lang);
+const canonicalZhUrl = canonicalFor(route.slug, 'zh');
 const canonicalRawUrl = 'https://asiright.org' + p.download_url;
-const year = (p.date || '2026').slice(0, 4);
-const citeKey = 'evemisslab_' + p.id.replace(/[^a-z0-9]+/gi, '_') + '_' + year;
-const bibtex = [
-  `@misc{${citeKey},`,
-  `  author       = {${p.author || INSTITUTION.primary_author}},`,
-  `  title        = {{${zh ? p.original_title : (translated ? translated.record.title : p.navigation_title_en)}}},`,
-  `  year         = {${year}},`,
-  `  organization = {${INSTITUTION.research_brand} (${INSTITUTION.legal_entity_en})},`,
-  `  howpublished = {${INSTITUTION.platform} / ${INSTITUTION.research_program} (${p.series}, ${p.version})},`,
-  `  url          = {${canonicalPaperUrl}},`,
-  `  note         = {Pinned Git commit ${p.source_commit.slice(0, 12)}, SHA-256 ${p.source_sha256.slice(0, 16)}}`,
-  `}`,
-].join('\n');
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ScholarlyArticle',
-  headline: zh ? p.original_title : (translated ? translated.record.title : p.navigation_title_en),
-  alternativeHeadline: zh ? p.navigation_title_en : p.original_title,
-  author: {
-    '@type': 'Person',
-    name: p.author || INSTITUTION.primary_author,
-    affiliation: {
-      '@type': 'Organization',
-      name: INSTITUTION.research_brand,
-      legalName: INSTITUTION.legal_entity_en,
-      url: 'https://github.com/EveMissLab',
-    },
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: INSTITUTION.research_brand,
-    legalName: INSTITUTION.legal_entity_en,
-    url: INSTITUTION.platform_url,
-  },
-  isPartOf: {
-    '@type': 'CreativeWorkSeries',
-    name: `${INSTITUTION.research_program} — ${p.series}`,
-  },
-  inLanguage: contentLang,
-  datePublished: p.date,
-  version: p.version,
-  license: 'https://www.apache.org/licenses/LICENSE-2.0',
-  url: canonicalPaperUrl,
-};
+const activeEdition = translated && pub.editions.en ? pub.editions.en : pub.editions.zh;
+const bibtex = buildBibtex(p, pub, { lang, translated, canonicalUrl: canonicalPaperUrl });
+const ris = buildRis(p, pub, { lang, translated, canonicalUrl: canonicalPaperUrl });
+const jsonLd = buildJsonLd(p, pub, { lang, translated, canonicalUrl: canonicalPaperUrl, canonicalZhUrl });
+const authorDisplay = pub.identity.authors.map(a => a.name).join(', ');
+const ps04StatusLabel = (v) => zh ? ({
+  unknown: '未知',
+  not_applicable: '不適用',
+  not_started: '尚未開始',
+  in_progress: '進行中',
+  completed: '已完成',
+}[v] || v) : v;
 
 const t = zh ? {
   preview: `${p.series} · 公開研究原稿閱讀器`,
@@ -76,9 +47,11 @@ const t = zh ? {
   download: '下載原始 .md',
   copyRaw: '複製 Raw 網址（給 AI 讀）',
   copyBib: '複製 BibTeX 引用',
+  copyRis: '複製 RIS 引用',
   copiedRaw: '✓ 已複製 Raw Markdown 網址（可直接貼給 AI 閱讀）',
-  copiedBib: '✓ 已複製 BibTeX 學術引用格式',
-  citeTitle: '學術引用格式（BibTeX）',
+  copiedBib: '✓ 已複製 BibTeX 學術引用格式（EML-PS PS-07）',
+  copiedRis: '✓ 已複製 RIS 學術引用格式（EML-PS PS-07）',
+  citeTitle: '學術引用格式（BibTeX / RIS）',
   source: 'GitHub 原稿',
   back: '返回研究文庫',
   toc: '章節目錄',
@@ -102,10 +75,12 @@ const t = zh ? {
     : 'Canonical Traditional Chinese manuscript from Frontier Scaling Lab. English executive guidance, section outline, and verbatim UTF-8 Markdown download are provided below.',
   download: 'Download raw .md',
   copyRaw: 'Copy raw URL (for AI)',
-  copyBib: 'Copy BibTeX citation',
+  copyBib: 'Copy BibTeX',
+  copyRis: 'Copy RIS',
   copiedRaw: '✓ Copied raw Markdown URL (ready for AI agents / translators)',
-  copiedBib: '✓ Copied BibTeX citation to clipboard',
-  citeTitle: 'Cite this manuscript (BibTeX)',
+  copiedBib: '✓ Copied BibTeX citation (EML-PS PS-07)',
+  copiedRis: '✓ Copied RIS citation (EML-PS PS-07)',
+  citeTitle: 'Cite this manuscript (BibTeX / RIS)',
   source: 'GitHub source',
   back: 'Back to library',
   toc: 'Contents',
@@ -130,10 +105,11 @@ const t = zh ? {
     {!zh && !translated && <p class="lead">{p.navigation_title_en} <span class="status">EN Navigation Title</span></p>}
     <div class="card-badges">
       <span class="badge-series">{p.series}</span>
-      <span class="status">{zh ? '作者：' : 'Author: '}{p.author || INSTITUTION.primary_author}</span>
+      <span class="status">{zh ? '作者：' : 'Author: '}{authorDisplay} ({zh ? '本人確認' : 'self-confirmed'})</span>
       <span class="status">{INSTITUTION.research_brand} · {INSTITUTION.research_program}</span>
       <span class="status" data-translation-status={viewState}>{zh ? '繁中正式原稿' : translated ? 'EN · ' + viewState : 'ZH Original · ' + viewState}</span>
       <span class="status">{p.version} · {p.date}</span>
+      <span class="status">{zh ? '證據位階：' : 'Evidence: '}{pub.review_axes.evidence_tiers.join('/')}</span>
       <span class="status">{rendered.math.length} {zh ? '條公式' : 'equations'}</span>
       <span class="status">{rendered.headings.length} {zh ? '章節' : 'sections'}</span>
     </div>
@@ -141,6 +117,7 @@ const t = zh ? {
     <div class="actions">
       <a class="btn primary" href={p.download_url} download={p.id + '.md'}>{t.download}</a>
       <button type="button" class="btn" id="btnCopyBib" data-copy-text={bibtex} data-copied-msg={t.copiedBib}>{t.copyBib}</button>
+      <button type="button" class="btn" id="btnCopyRis" data-copy-text={ris} data-copied-msg={t.copiedRis}>{t.copyRis}</button>
       <button type="button" class="btn" id="btnCopyRaw" data-copy-text={canonicalRawUrl} data-copied-msg={t.copiedRaw}>{t.copyRaw}</button>
       {candidate?.preview_eligible && <a class="btn" href={candidate.record.download_url} download={candidate.record.id + '.md'}>{zh ? '下載英文譯文初稿' : 'Download EN draft .md'}</a>}
       {candidate?.preview_eligible && <a class="btn" href={hrefFor(route.slug, zh ? 'en' : 'zh')}>{zh ? '閱讀英文譯文' : 'Read Chinese original'}</a>}
@@ -166,20 +143,31 @@ const t = zh ? {
     )}
     <details class="research-card reader-meta">
       <summary class="reader-meta-summary">{t.citeTitle}</summary>
+      <p style="font-size:.76rem;margin:.4rem 0 .25rem;color:var(--muted)">BibTeX (PS-07)</p>
       <pre class="cite-box">{bibtex}</pre>
+      <p style="font-size:.76rem;margin:.6rem 0 .25rem;color:var(--muted)">RIS (PS-07)</p>
+      <pre class="cite-box">{ris}</pre>
     </details>
     <details class="research-card reader-meta" open={!rendered.headings.length}>
       <summary class="reader-meta-summary">{t.identity}</summary>
       <dl>
-        <dt>{zh ? '主要作者' : 'Primary Author'}</dt><dd>{p.author || INSTITUTION.primary_author}</dd>
-        <dt>{zh ? '研究品牌 / 計畫' : 'Brand / Program'}</dt><dd>{INSTITUTION.research_brand} · {INSTITUTION.research_program}</dd>
-        <dt>{zh ? '發布平台' : 'Platform'}</dt><dd>{INSTITUTION.platform}</dd>
+        <dt>{zh ? '主要作者（PS-01）' : 'Primary Author (PS-01)'}</dt><dd>{authorDisplay} · {zh ? `本人確認（${pub.identity.author_confirmation.reviewed_on}，非獨立第三方審查）` : `self-confirmed (${pub.identity.author_confirmation.reviewed_on}; not independent third-party review)`}</dd>
+        <dt>{zh ? '原稿原始署名' : 'Original Source Byline'}</dt><dd>{pub.identity.original_byline ?? (zh ? '原稿表頭未記載（依 PS-09 保留空缺並以旁掛紀錄確認）' : 'Unstated in source header (preserved empty per PS-09; confirmed in sidecar ledger)')}</dd>
+        <dt>{zh ? 'AI 研究協作（PS-01）' : 'AI Research Collaboration (PS-01)'}</dt><dd>{pub.identity.research_collaboration_display}</dd>
+        <dt>{zh ? '所屬法人 / 研究品牌' : 'Legal Entity / Brand'}</dt><dd>{zh ? `${INSTITUTION.legal_entity_zh}（${INSTITUTION.legal_entity_en}）· ${INSTITUTION.research_brand}` : `${INSTITUTION.legal_entity_en} (${INSTITUTION.legal_entity_zh}) · ${INSTITUTION.research_brand}`}</dd>
+        <dt>{zh ? '研究計畫 / 平台' : 'Program / Platform'}</dt><dd>{INSTITUTION.research_program} · {INSTITUTION.platform}</dd>
+        <dt>{zh ? '出版規範（EML-PS）' : 'Publication Standard'}</dt><dd>{pub.standard} · {pub.manuscript_type} · {pub.review_axes.status}</dd>
+        <dt>Document ID (PS-02)</dt><dd><code>{pub.document_id}</code></dd>
+        <dt>Edition ID (PS-02)</dt><dd><code>{activeEdition.edition_id}</code></dd>
+        <dt>Snapshot ID (PS-02)</dt><dd><code>{activeEdition.snapshot_id}</code></dd>
         <dt>{t.version}</dt><dd>{p.version}</dd>
         <dt>{t.date}</dt><dd>{p.date}</dd>
         <dt>{t.size}</dt><dd>{p.bytes.toLocaleString('en-US')} bytes</dd>
         <dt>SHA-256</dt><dd><code>{p.source_sha256}</code></dd>
         <dt>Git blob</dt><dd><code>{p.git_blob_sha}</code></dd>
         <dt>Git commit</dt><dd><code>{p.source_commit}</code></dd>
+        <dt>{zh ? '三條審查軸（PS-03/04）' : 'Review Axes (PS-03/04)'}</dt><dd>{zh ? `外部同儕審查：${ps04StatusLabel(pub.review_axes.external_peer_review)}｜形式驗證：${ps04StatusLabel(pub.review_axes.formal_verification)}｜實證驗證：${ps04StatusLabel(pub.review_axes.empirical_validation)}` : `external_peer_review: ${pub.review_axes.external_peer_review} | formal_verification: ${pub.review_axes.formal_verification} | empirical_validation: ${pub.review_axes.empirical_validation}`}</dd>
+        <dt>{zh ? '權利審查（PS-06）' : 'Rights Review (PS-06)'}</dt><dd>rights_review: {pub.rights.rights_review} · publish: {String(pub.rights.publish)}</dd>
         <dt>{t.license}</dt><dd><a href={'https://github.com/' + p.source_repo + '/blob/' + p.source_commit + '/LICENSE'}>Apache-2.0</a> · <a href={'https://github.com/' + p.source_repo + '/blob/' + p.source_commit + '/NOTICE'}>NOTICE</a></dd>
       </dl>
       <p style="margin-top:.6rem">{t.licenseNote}</p>
@@ -189,14 +177,15 @@ const t = zh ? {
     </details>
     {candidate && (
       <section class="research-card reader-meta" id="translation-provenance">
-        <h2>{zh ? '譯文來源與版本' : 'Translation provenance and revision'}</h2>
+        <h2>{zh ? '譯文來源與版本（PS-05）' : 'Translation provenance & consistency (PS-05)'}</h2>
         <dl>
           <dt>{zh ? '譯文版本' : 'Translation revision'}</dt><dd>{candidate.record.id}</dd>
-          <dt>{zh ? '狀態' : 'State'}</dt><dd>{candidate.state}</dd>
-          <dt>{zh ? '來源雜湊匹配' : 'Source hash matches'}</dt><dd>{String(candidate.source_current)}</dd>
+          <dt>{zh ? '來源快照狀態' : 'Source status'}</dt><dd>{candidate.source_current ? 'current' : 'outdated'} ({String(candidate.source_current)})</dd>
+          <dt>{zh ? '譯稿語義複核' : 'Translation review'}</dt><dd>{candidate.state === 'reviewed' ? 'verified' : 'pending'} ({candidate.state})</dd>
+          {pub.editions.en && <><dt>translation_of</dt><dd><code>{pub.editions.en.translation_of.snapshot_id}</code></dd></>}
           <dt>Translation SHA-256</dt><dd><code>{candidate.record.translation.sha256}</code></dd>
-          <dt>{zh ? '譯文製作' : 'Draft author'}</dt><dd>{candidate.record.translation.author}</dd>
-          <dt>{zh ? '建立日期' : 'Created'}</dt><dd>{candidate.record.translation.created_on}</dd>
+          <dt>{zh ? '譯文製作' : 'Translator'}</dt><dd>{candidate.record.translation.author}</dd>
+          <dt>{zh ? '建立日期' : 'Translation date'}</dt><dd>{candidate.record.translation.created_on}</dd>
         </dl>
         <p>{zh ? '結構驗證不代表語義審查；原稿為正式來源。' : 'Structural verification does not imply semantic review; the original remains authoritative.'}</p>
         <a href="/translations/index.json">{zh ? '機器可讀譯文登錄' : 'Machine-readable translation registry'}</a>
@@ -225,6 +214,7 @@ const t = zh ? {
       <h2>{t.status}</h2>
       <p lang="zh-Hant">{p.source_status}</p>
       {!zh && <p>{p.status_en}</p>}
+      <p style="font-size:.86rem;color:var(--muted)">{zh ? `EML-PS 證據位階（PS-04）：${pub.review_axes.evidence_tiers.join(' / ')} · 外部同儕審查：${ps04StatusLabel(pub.review_axes.external_peer_review)} · 形式驗證：${ps04StatusLabel(pub.review_axes.formal_verification)} · 實證驗證：${ps04StatusLabel(pub.review_axes.empirical_validation)}` : pub.review_axes.evidence_note}</p>
       <p>{t.math}</p>
     </section>
 
@@ -288,6 +278,7 @@ const t = zh ? {
     });
   }
   wireCopy('btnCopyBib');
+  wireCopy('btnCopyRis');
   wireCopy('btnCopyRaw');
 </script>
 

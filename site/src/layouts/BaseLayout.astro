@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { canonicalFor, htmlLang, pick, ui } from '../lib/site.mjs';
 
-const { lang, route, notFound = false } = Astro.props;
+const { lang, route, notFound = false, extraMeta = [] } = Astro.props;
 const t = ui[lang];
 const pageTitle = notFound ? t.noPage : pick(route.title, lang);
 const title = pageTitle + ' · ASIRight.org';
@@ -32,6 +32,7 @@ const ogImage = 'https://asiright.org/og-card.svg';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {extraMeta.map(m => <meta name={m.name} content={m.content} />)}
     {!notFound && <>
       <link rel="canonical" href={canonicalUrl} />
       {route.kind !== 'paper' && <>

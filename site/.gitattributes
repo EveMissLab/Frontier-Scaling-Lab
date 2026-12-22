@@ -10,6 +10,7 @@ package-lock.json text eol=lf
 # Astro copies these public files byte for byte into the preview.
 public/_headers text eol=lf
 public/favicon.svg text eol=lf
+public/og-card.svg text eol=lf
 public/robots.txt text eol=lf
 
 # Candidate assets are copied without postprocessing.

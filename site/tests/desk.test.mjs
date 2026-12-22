@@ -87,15 +87,20 @@ test('reject duplicate JSON names, overlarge files and malformed documents',()=>
 test('HTML uses a pinned script, no external resources and text-only note display',()=>{
   const html=deskHtml(data);
   assert.equal(html,deskHtml(snapshot()));
-  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.equal(scripts.length,1);
-  new Script(scripts[0][1]);
-  const sha=createHash('sha256').update(scripts[0][1]).digest('base64');
+  const lower=html.toLowerCase();
+  assert.equal(lower.split('<script').length-1,1);
+  assert.equal(lower.split('</script').length-1,1);
+  const openTag='<script>',closeTag='</script>';
+  const start=html.indexOf(openTag),end=html.indexOf(closeTag,start+openTag.length);
+  assert.ok(start>=0&&end>start);
+  const inlineScript=html.slice(start+openTag.length,end);
+  new Script(inlineScript);
+  const sha=createHash('sha256').update(inlineScript).digest('base64');
   assert.ok(html.includes("script-src 'sha256-"+sha+"'"));
   assert.match(html,/default-src 'none'/);assert.match(html,/connect-src 'none'/);
-  assert.doesNotMatch(html,/innerHTML|outerHTML|insertAdjacentHTML|document\.write|localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|private_key|public_key|<script src/);
+  assert.doesNotMatch(html,/innerHTML|outerHTML|insertAdjacentHTML|document\.write|localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|private_key|public_key|<script src/i);
   const fake=structuredClone(data);fake.rows[0].excerpt.summary='</script><script>alert(1)</script>';
-  assert.equal(deskHtml(fake).match(/<script>/g).length,1);
+  assert.equal(deskHtml(fake).toLowerCase().split('<script').length-1,1);
 });
 const evidence=digest('separate evidence');
 test('real empty policy and incomplete or held actions cannot produce requests',()=>{

@@ -34,7 +34,7 @@ export function checkWorker(config){
 const globalHeaders={'x-content-type-options':'nosniff',
   'referrer-policy':'strict-origin-when-cross-origin'};
 const attachmentHeaders={'content-type':'text/plain; charset=utf-8','content-disposition':'attachment',
-  'x-content-type-options':'nosniff','x-robots-tag':'noindex, nofollow'};
+  'x-robots-tag':'noindex, nofollow'};
 export function checkPolicyFiles(text,robots){
   assert.deepEqual(robots.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#')),
     ['User-agent: *','Allow: /','Sitemap: https://asiright.org/sitemap.xml'],'crawler policy must match live public indexing contract');
@@ -53,14 +53,14 @@ export function checkPolicyFiles(text,robots){
       current[key]=match[2];
     }
   }
-  const expected=new Map([['/*',globalHeaders],['/papers/*/source.md',attachmentHeaders],
-    ['/papers/*/translations/en/*.md',attachmentHeaders]]);
+  const expected=new Map([['/*',globalHeaders],['/papers/:id/source.md',attachmentHeaders],
+    ['/papers/:id/translations/en/*',attachmentHeaders]]);
   assert.deepEqual(rules,expected,'preview header policy changed');
   return rules;
 }
 export function responseHeaders(rules,path){
-  const key=/^\/papers\/[^/]+\/source\.md$/.test(path)?'/papers/*/source.md'
-    :/^\/papers\/[^/]+\/translations\/en\/[^/]+\.md$/.test(path)?'/papers/*/translations/en/*.md':path;
+  const key=/^\/papers\/[^/]+\/source\.md$/.test(path)?'/papers/:id/source.md'
+    :/^\/papers\/[^/]+\/translations\/en\/[^/]+\.md$/.test(path)?'/papers/:id/translations/en/*':path;
   return {...rules.get('/*'),...rules.get(key)};
 }
 

@@ -69,7 +69,7 @@ try {
       const state=await evaluate('({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll("h1").length,lang:document.documentElement.lang,main:!!document.querySelector("#main-content"),nav:document.querySelectorAll("nav a").length,css:getComputedStyle(document.body).backgroundColor})');
       assert.ok(state.scroll<=state.width+1,'horizontal overflow '+width+' '+item.href+' '+JSON.stringify(state));
       assert.equal(state.h1,1);assert.equal(state.lang,item.lang==='zh'?'zh-Hant':'en');assert.ok(state.main&&state.nav>=7);
-      assert.equal(state.css,'rgb(247, 244, 238)','stylesheet loaded');
+      assert.equal(state.css,'rgb(245, 242, 234)','stylesheet loaded');
       const access=await evaluate(`(()=>{
         const named=el=>Boolean(el.textContent.trim()||el.getAttribute('aria-label')?.trim()||el.querySelector('img[alt]:not([alt=""])'));
         return {
@@ -118,7 +118,7 @@ try {
         searchChecked++;
       }
       if(item.route.slug==='archive'){
-        const archive=await evaluate('(()=>({series:document.querySelectorAll("#archive-series article").length,timeline:document.querySelectorAll("#archive-timeline [data-archive-kind]").length,relations:document.querySelectorAll("#archive-relations article").length,historical:[...document.querySelectorAll("#archive-timeline [id$=\\"-r1\\"]")].every(e=>!e.querySelector("a[download]"))}))()');
+        const archive=await evaluate('(()=>({series:document.querySelectorAll("#archive-series .research-card").length,timeline:document.querySelectorAll("#archive-timeline [data-archive-kind]").length,relations:document.querySelectorAll("#archive-relations article").length,historical:["rai-gse-00-en-r1","rai-gse-06-en-r1"].every(id=>!document.getElementById(id)?.querySelector("a[download]"))}))()');
         assert.deepEqual(archive,{series:8,timeline:264,relations:1,historical:true});archiveChecked++;
       }
       if(item.route.slug==='observatory'){

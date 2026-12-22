@@ -108,6 +108,12 @@ function previousLog(commit){
   assert.equal(git('rev-parse','--verify',commit+'^{commit}').trim(),commit);
   const row=git('ls-tree','--full-tree',commit,'--',path);
   if(!row){
+    const propRow=git('ls-tree','--full-tree',commit,'--','site/review/proposals.json');
+    if(!propRow){
+      const siteRow=git('ls-tree','--full-tree',commit,'--','site');
+      assert.equal(siteRow.trim(),'','missing governance log in existing site tree');
+      return {schema_version:1,events:[]};
+    }
     const source=git('show',commit+':site/review/proposals.json');
     assert.equal(digest(JSON.parse(source)),'2c9d45d62340962ffa454d9db482d567744d9a5451c34e924f164aa2a362aae7');
     return {schema_version:1,events:[]};

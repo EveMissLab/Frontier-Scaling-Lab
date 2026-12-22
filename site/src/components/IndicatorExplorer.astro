@@ -1,0 +1,113 @@
+---
+import { buildIndicatorExplorer } from '../lib/indicator-source.mjs';
+import { missingStates,stateLabels } from '../lib/indicator-model.mjs';
+import { hrefFor } from '../lib/site.mjs';
+const {lang}=Astro.props;
+const zh=lang==='zh',model=buildIndicatorExplorer(),total=model.coverage.denominator;
+const t=zh?{coverage:'指標定義覆蓋率',available:'具測量值的定義',unavailable:'缺值定義',denominator:'篩選分母：指標定義數',notScore:'覆蓋率不是能力分數；所有值保留 null。無資料時比例亦為 null。',catalog:'資料目錄',dimensions:'DCQ-ORIIT 維度分布',roles:'DCQ-ORIIT 角色分布',scope:'各組比例以組內定義數為分母；RRAO 無來源維度及角色分類。',query:'搜尋 ID／原始中文標籤',all:'全部',dimension:'維度',role:'角色',state:'來源狀態',reset:'清除篩選',matches:'筆定義',empty:'沒有符合條件的指標；比例不適用。',unknown:'未定義',unit:'單位',value:'值',source:'來源',assertions:'獨立單位的廠商聲明',separate:'不同單位不共用刻度；數值並非獨立實測。',price:'歷史 API 推出報價',priceUnit:'USD／每百萬 tokens',input:'輸入',output:'輸出',date:'生效／發布／首次收錄',priceNote:'同一來源、同一幣別與單位；不同計費方向。非現行價格、非能力比較。',json:'機器可讀指標索引',back:'返回前沿觀測站',nojs:'未啟用 JavaScript；下方仍列出全部定義。'}:{coverage:'Indicator definition coverage',available:'Definitions with measured values',unavailable:'Definitions with missing values',denominator:'Filter denominator: indicator definitions',notScore:'Coverage is not a capability score; values remain null. Empty denominators have null fractions.',catalog:'Catalog',dimensions:'DCQ-ORIIT dimension distribution',roles:'DCQ-ORIIT role distribution',scope:'Each group uses its own definition count as denominator; RRAO has no source-defined role or dimension in this projection.',query:'Search ID / original Chinese label',all:'All',dimension:'Dimension',role:'Role',state:'Source status',reset:'Clear filters',matches:'definitions',empty:'No matching indicators; fractions are not applicable.',unknown:'Unspecified',unit:'Unit',value:'Value',source:'Source',assertions:'Manufacturer assertions with separate units',separate:'Different units do not share an axis; values are not independently measured.',price:'Historical API launch quote',priceUnit:'USD per million tokens',input:'Input',output:'Output',date:'Effective / published / first captured',priceNote:'Same source, currency and unit; distinct billing directions. Not a current price or capability comparison.',json:'Machine-readable indicator index',back:'Back to observatory',nojs:'JavaScript is disabled; all definitions remain listed below.'};
+const options=k=>[...new Set(model.records.map(r=>r[k]))].sort();
+const pct=(n,d)=>d===0?'—':(100*n/d).toFixed(1)+'%';
+const colors={not_measured:'#5269a8',not_assessed:'#bc9858',unclassified:'#94a3b8'};
+const roleLabel=role=>role==='unspecified'?t.unknown:role;
+---
+<section class="section" id="indicator-explorer" data-model={JSON.stringify(model)} data-count-label={t.matches}>
+  <div class="section-title"><h2>{t.coverage}</h2><p>{t.notScore}</p></div>
+  <div class="research-card">
+    <div class="indicator-metrics">
+      <div><p>{t.denominator}</p><h3 id="indicator-denominator">{total}</h3></div>
+      <div><p>{t.available}</p><h3><span id="indicator-available">0</span> / <span id="indicator-available-denominator">{total}</span></h3><p id="indicator-available-fraction">0.0%</p></div>
+      <div><p>{t.unavailable}</p><h3 id="indicator-unavailable">{total}</h3><p id="indicator-unavailable-fraction">100.0%</p></div>
+    </div>
+    <div class="indicator-stack" aria-hidden="true" id="indicator-filter-stack">{missingStates.map(s=><span data-filter-segment={s} style={'width:'+100*model.coverage.status_counts[s]/total+'%;background:'+colors[s]} />)}</div>
+    <div class="indicator-legend">{missingStates.map(s=><div><span class="indicator-swatch" style={'background:'+colors[s]}></span>{stateLabels[s][lang]}: <strong data-filter-count={s}>{model.coverage.status_counts[s]}</strong> <span data-filter-percent={s}>({pct(model.coverage.status_counts[s],total)})</span></div>)}</div>
+  </div>
+  <form class="research-card indicator-form" id="indicator-form">
+    <fieldset id="indicator-controls" disabled>
+      <label>{t.query}<input type="search" name="q" maxlength="120" autocomplete="off" /></label>
+      <div class="indicator-facets">
+        <label>{t.catalog}<select name="catalog"><option value="">{t.all}</option>{options('catalog').map(x=><option value={x}>{x}</option>)}</select></label>
+        <label>{t.dimension}<select name="dimension"><option value="">{t.all}</option>{options('dimension').map(x=><option value={x}>{roleLabel(x)}</option>)}</select></label>
+        <label>{t.role}<select name="role"><option value="">{t.all}</option>{options('role').map(x=><option value={x}>{roleLabel(x)}</option>)}</select></label>
+        <label>{t.state}<select name="status"><option value="">{t.all}</option>{missingStates.map(x=><option value={x}>{stateLabels[x][lang]}</option>)}</select></label>
+      </div>
+      <div><button class="btn" type="reset">{t.reset}</button></div>
+    </fieldset>
+    <noscript><p>{t.nojs}</p></noscript>
+  </form>
+  <p id="indicator-result-count" role="status" aria-live="polite" data-count={total}>{total} {t.matches}</p>
+  <p id="indicator-empty" hidden>{t.empty}</p>
+  <div class="indicator-table"><table><thead><tr><th>ID</th><th>{t.catalog}</th><th>{zh?'原始中文標籤':'Original Chinese label'}</th><th>{t.dimension} / {t.role}</th><th>{t.state}</th><th>{t.value} / {t.unit}</th><th>{t.source}</th></tr></thead>
+    <tbody>{model.records.map(r=><tr data-indicator-key={r.key}><td>{r.id}</td><td>{r.catalog}</td><td lang="zh-Hant">{r.label_zh}</td><td>{roleLabel(r.dimension)} / {roleLabel(r.role)}</td><td>{stateLabels[r.status][lang]}</td><td><code>null</code> / {t.unknown}</td><td><a href={r.source_url}>{r.catalog_version}</a></td></tr>)}</tbody></table></div>
+  <div class="actions" style="margin-top:1rem"><a class="btn" href="/observatory/indicators/index.json">{t.json}</a><a class="btn" href={hrefFor('observatory',lang)}>{t.back}</a></div>
+</section>
+<section class="section" id="indicator-groups">
+  <div class="section-title"><h2>{t.catalog} / {t.dimensions} / {t.roles}</h2><p>{t.scope}</p></div>
+  {[['catalogs',t.catalog],['dimensions',t.dimensions],['roles',t.roles]].map(([key,label])=><div class="research-card indicator-group" data-group-type={key}>
+    <h3>{label}</h3>
+    {model.groups[key].map(g=><div class="group-row" data-group-id={g.id}>
+      <div class="group-label"><strong>{g.id}</strong><span>{g.denominator} {t.matches}</span></div>
+      <div class="indicator-stack" aria-hidden="true">{missingStates.map(s=><span style={'width:'+100*g.status_counts[s]/g.denominator+'%;background:'+colors[s]} />)}</div>
+      <p class="group-legend">{missingStates.map(s=><span>{stateLabels[s][lang]} {g.status_counts[s]} ({pct(g.status_counts[s],g.denominator)})</span>)}</p>
+    </div>)}
+  </div>)}
+</section>
+<section class="section" id="indicator-assertion-values">
+  <div class="section-title"><h2>{t.assertions}</h2><p>{t.separate}</p></div>
+  <div class="split">{model.vendor_cards.map(v=><article class="research-card" data-vendor-value={v.id}><span class="status">{zh?'廠商聲明':'Manufacturer assertion'}</span><h3>{v.value.toLocaleString('en-US')}</h3><p>{v.unit}</p><p lang="en">{v.claim}</p><p lang="en">{v.limit}</p><p>{v.recorded_at}</p><a href={v.source_url}>{t.source}</a></article>)}</div>
+  <div class="section-title" style="margin-top:2rem"><h2>{t.price}</h2><p>{t.priceNote}</p></div>
+  {model.price_cards.map(v=><article class="research-card" data-price-card={v.id}>
+    <h3>{v.subject}</h3><p>{t.priceUnit} · {v.service}</p><p>{t.date}: {v.event_effective_on} / {v.published_on} / {v.first_captured_on}</p>
+    {v.rows.map(r=><div class="group-row"><div class="group-label"><strong>{t[r.id]}</strong><span>{r.value_decimal} USD</span></div><div class="indicator-stack" aria-hidden="true"><span class="price-fill" style={'width:'+100*r.value/v.scale.max+'%'} /></div></div>)}
+    <p>0 – {v.scale.max} {t.priceUnit}</p><p lang="en">{v.limit}</p><a href={v.source_url}>{t.source}</a>
+  </article>)}
+</section>
+<script>
+import {filterIndicators,validateIndicatorModel,missingStates} from '../lib/indicator-model.mjs';
+const root=document.querySelector<HTMLElement>('#indicator-explorer');
+if(root){
+ const model=validateIndicatorModel(JSON.parse(root.dataset.model??'null'));
+ const form=root.querySelector<HTMLFormElement>('#indicator-form')!;
+ const controls=root.querySelector<HTMLFieldSetElement>('#indicator-controls')!;
+ const count=root.querySelector<HTMLElement>('#indicator-result-count')!;
+ const empty=root.querySelector<HTMLElement>('#indicator-empty')!;
+ const rows=[...root.querySelectorAll<HTMLElement>('[data-indicator-key]')];
+ const set=(id,value)=>{root.querySelector<HTMLElement>('#'+id)!.textContent=String(value);};
+ const pct=(n,d)=>d===0?'—':(100*n/d).toFixed(1)+'%';
+ function apply(){
+   const data=new FormData(form);
+   const out=filterIndicators(model.records,{query:String(data.get('q')??''),catalog:String(data.get('catalog')??''),dimension:String(data.get('dimension')??''),role:String(data.get('role')??''),status:String(data.get('status')??'')});
+   const keys=new Set(out.records.map(r=>r.key)),c=out.coverage,d=c.denominator;
+   for(const r of rows)r.hidden=!keys.has(r.dataset.indicatorKey);
+   set('indicator-denominator',d);set('indicator-available',c.available_measurements);set('indicator-available-denominator',d);set('indicator-unavailable',c.unavailable_values);
+   set('indicator-available-fraction',pct(c.available_measurements,d));set('indicator-unavailable-fraction',pct(c.unavailable_values,d));
+   count.dataset.count=String(d);count.textContent=d+' '+root?.dataset.countLabel;empty.hidden=d!==0;
+   for(const s of missingStates){const n=c.status_counts[s];root.querySelector<HTMLElement>('[data-filter-count="'+s+'"]')!.textContent=String(n);root.querySelector<HTMLElement>('[data-filter-percent="'+s+'"]')!.textContent='('+pct(n,d)+')';root.querySelector<HTMLElement>('[data-filter-segment="'+s+'"]')!.style.width=(d?100*n/d:0)+'%';}
+ }
+ form.addEventListener('input',apply);form.addEventListener('change',apply);form.addEventListener('submit',e=>{e.preventDefault();apply();});form.addEventListener('reset',()=>queueMicrotask(apply));
+ controls.disabled=false;apply();root.dataset.ready='true';
+}
+</script>
+<style>
+.indicator-metrics,.indicator-facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.indicator-facets{grid-template-columns:repeat(4,minmax(0,1fr))}
+.indicator-metrics p,.indicator-legend,.group-legend{font-size:.83rem}
+.indicator-stack{height:14px;border-radius:4px;overflow:hidden;display:flex;background:var(--paper-deep);margin:.6rem 0}
+.indicator-stack span{display:block;flex:0 0 auto}
+.indicator-legend,.group-legend{display:flex;gap:.5rem 1rem;flex-wrap:wrap}
+.indicator-swatch{display:inline-block;width:.7rem;height:.7rem;margin-right:.4rem;border-radius:2px}
+.indicator-form{margin:1rem 0}
+.indicator-form fieldset{display:grid;gap:1rem;border:0;padding:0;min-width:0}
+.indicator-form label{display:grid;gap:.4rem;font-size:.86rem;font-weight:600}
+.indicator-form input,.indicator-form select{width:100%;min-width:0;padding:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);font:inherit}
+.indicator-table{overflow:auto;max-width:100%;max-height:38rem;margin-top:1rem;border:1px solid var(--line)}
+.indicator-table table{border-collapse:collapse;width:100%;font-size:.82rem}
+.indicator-table th,.indicator-table td{border-bottom:1px solid var(--line);padding:.55rem;text-align:left;vertical-align:top}
+.indicator-table th{position:sticky;top:0;background:var(--paper-deep);z-index:1}
+.indicator-table td:first-child{white-space:nowrap}
+#indicator-explorer [hidden]{display:none!important}
+.indicator-group{margin-bottom:1rem}
+.group-row{padding:.45rem 0}
+.group-label{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+.price-fill{background:#5269a8}
+@media(max-width:760px){.indicator-metrics,.indicator-facets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

@@ -1,0 +1,206 @@
+{
+  "stage": "P5E",
+  "schema_version": 1,
+  "batch_sha256": "2c9d45d62340962ffa454d9db482d567744d9a5451c34e924f164aa2a362aae7",
+  "dossier_sha256": "5813333aecfb43b4a7f8c4cec3b6d703504dde32b7747aeaff05a9d2339518be",
+  "ledger_sha256": "97ad2637bb260a88d9be8f419b591101df455b1e7a98ee176f96a9bb8048ef7c",
+  "policy_sha256": "5ff0012ac45c5955b01582e268aa070d2ca44c91c9461a411bdaaaa35e1122dd",
+  "queue_sha256": "0513450070fac02c14e7c9f8258996b349ebc81dce163f764d3cbae6cc512587",
+  "reviewers": 0,
+  "release_authorized": false,
+  "rows": [
+    {
+      "slot": "rai-gse-00/zh-Hant",
+      "id": "rai-gse-00",
+      "revision": 1,
+      "binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "excerpt_sha256": "139ab3750029750bf27d2811b8bc94e9f3a6ae4b4066f80f8edf76540ab02571",
+      "parent_binding_sha256": null,
+      "tip_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "status": "pending",
+      "missing": [
+        "text",
+        "rights",
+        "recommend"
+      ],
+      "source_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb",
+      "version": "v0.1.0",
+      "upstream": [
+        "publication_decision",
+        "item_rights",
+        "exact_excerpt_review"
+      ],
+      "unassigned": [
+        "text",
+        "rights",
+        "recommend"
+      ],
+      "language": "zh-Hant",
+      "paper": "rai-gse-00",
+      "excerpt": {
+        "id": "rai-gse-00",
+        "kind": "research",
+        "language": "zh-Hant",
+        "title": "分數突然跳升，能力也變了嗎？",
+        "summary": "把 0 到 1 等分成八段，同一串觀測值每次增加 1/8。若將達到 1/2 的值都記為 1，其餘記為 0，最大跳幅就變成 1。改變評分規則，足以讓平滑的變化看起來像突然突破。另一組對照讓目標與兩個輸入位元彼此獨立。即使同時觀察兩個位元，用互斥或（XOR）預測也只答對一半。這些有限案例用來檢查測量方法，無法據此推論模型能力提升、遞迴自我改進或超級智能已經出現。",
+        "attribution": "EveMissLab · RAI-GSE-00 · v0.1.0 · 第 3 節 · 繁中原稿",
+        "source_sha256": "cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb"
+      }
+    },
+    {
+      "slot": "rai-gse-00/en",
+      "id": "rai-gse-00-en-r2",
+      "revision": 1,
+      "binding_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "excerpt_sha256": "0b5b825dd653b5f723e0a29b2187da26c8f53a59cf408aa773362d725a7597d5",
+      "parent_binding_sha256": "83b05d1876c9981bbec28e949fa14b743dd13dc1fb90ee049b713cd6300f389f",
+      "tip_sha256": "0fb84c2d99584b1519f60a7388fdd9326959ed355907066ca61de9f4ac6c5297",
+      "status": "pending",
+      "missing": [
+        "text",
+        "rights",
+        "fidelity",
+        "parent",
+        "recommend"
+      ],
+      "source_sha256": "fc60d9f2dfef07969deebf71c0fbb969d99b48f8ba642ed194eca4d84fbfdb53",
+      "version": "v0.1.0",
+      "upstream": [
+        "publication_decision",
+        "item_rights",
+        "exact_excerpt_review",
+        "independent_reviewer_unassigned",
+        "translation_fidelity",
+        "parent_excerpt"
+      ],
+      "unassigned": [
+        "text",
+        "rights",
+        "fidelity",
+        "recommend"
+      ],
+      "language": "en",
+      "paper": "rai-gse-00",
+      "excerpt": {
+        "id": "rai-gse-00-en-r2",
+        "kind": "translation",
+        "language": "en",
+        "title": "Does a sudden jump in score mean a change in ability?",
+        "summary": "Take nine readings from 0 to 1 in steps of 1/8. Score each reading at or above 1/2 as 1 and all others as 0. The largest step is now 1. The scoring rule alone can make gradual change look like a breakthrough. In a separate control, the target is independent of the two input bits. Even with both bits available, their exclusive OR (XOR) predicts the target correctly only half the time. These finite examples test measurement choices. They establish no gain in model ability, recursive self-improvement or emergence of superintelligence.",
+        "attribution": "EveMissLab · RAI-GSE-00 · v0.1.0 · Section 3 · English draft r2",
+        "source_sha256": "fc60d9f2dfef07969deebf71c0fbb969d99b48f8ba642ed194eca4d84fbfdb53"
+      }
+    },
+    {
+      "slot": "rai-gse-06/zh-Hant",
+      "id": "rai-gse-06",
+      "revision": 1,
+      "binding_sha256": "9e92b96565d55a614b770d9b69cc038474e36e982410cb30b194b95ac7eb6ea4",
+      "excerpt_sha256": "7a00da045db4f0fbfe1ec3bc1a97823bfc5d309a565e6b1bf8f17bf1364c7e8a",
+      "parent_binding_sha256": null,
+      "tip_sha256": "9e92b96565d55a614b770d9b69cc038474e36e982410cb30b194b95ac7eb6ea4",
+      "status": "pending",
+      "missing": [
+        "text",
+        "rights",
+        "recommend"
+      ],
+      "source_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f",
+      "version": "v0.7.0",
+      "upstream": [
+        "publication_decision",
+        "item_rights",
+        "exact_excerpt_review"
+      ],
+      "unassigned": [
+        "text",
+        "rights",
+        "recommend"
+      ],
+      "language": "zh-Hant",
+      "paper": "rai-gse-06",
+      "excerpt": {
+        "id": "rai-gse-06",
+        "kind": "research",
+        "language": "zh-Hant",
+        "title": "只知道兩個比例，能推算兩者相異的機率嗎？",
+        "summary": "假設兩個位元各有 1/2 的機率為 1。兩者可以永遠相同，也可以永遠相異，兩種情況下各自的比例完全一樣。若改成第一個位元為 1 的機率至多 1/4，第二個至少 3/4，兩者相異的機率就落在 1/2 到 1 之間，且兩端都能達到。若兩個位元都恆為 0，卻又要求至少一半的時候相異，這組條件就無解。這些範圍描述給定假設下所有可能的結果，沒有統計信賴水準的含義。",
+        "attribution": "EveMissLab · RAI-GSE-06 · v0.7.0 · 第 3 節 · 繁中原稿",
+        "source_sha256": "9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f"
+      }
+    },
+    {
+      "slot": "rai-gse-06/en",
+      "id": "rai-gse-06-en-r2",
+      "revision": 1,
+      "binding_sha256": "9c02d11546e72b74f2b7d9c0ef315f933a6496ed9bc734b2813f493cfb70cd6e",
+      "excerpt_sha256": "67ca1fddcbc2954713786b108f2382287c389d4470a5d3e8b79f1469ce723d74",
+      "parent_binding_sha256": "9e92b96565d55a614b770d9b69cc038474e36e982410cb30b194b95ac7eb6ea4",
+      "tip_sha256": "9c02d11546e72b74f2b7d9c0ef315f933a6496ed9bc734b2813f493cfb70cd6e",
+      "status": "pending",
+      "missing": [
+        "text",
+        "rights",
+        "fidelity",
+        "parent",
+        "recommend"
+      ],
+      "source_sha256": "5b0c0964d38ea0e5f68f457f481d3b39655983cc64f9e4afec85f1fb39ebd7fc",
+      "version": "v0.7.0",
+      "upstream": [
+        "publication_decision",
+        "item_rights",
+        "exact_excerpt_review",
+        "independent_reviewer_unassigned",
+        "translation_fidelity",
+        "parent_excerpt"
+      ],
+      "unassigned": [
+        "text",
+        "rights",
+        "fidelity",
+        "recommend"
+      ],
+      "language": "en",
+      "paper": "rai-gse-06",
+      "excerpt": {
+        "id": "rai-gse-06-en-r2",
+        "kind": "translation",
+        "language": "en",
+        "title": "How often can two bits differ if we know only their individual rates?",
+        "summary": "Suppose each bit has a 1/2 chance of being 1. The bits could always agree or always differ while retaining exactly those rates. Now suppose the first bit is 1 with probability at most 1/4 and the second with probability at least 3/4. The probability that they differ ranges from 1/2 to 1, and both endpoints are attainable. If both bits are always 0, requiring them to differ at least half the time makes the conditions inconsistent. These bounds describe what the assumptions allow. They carry no statistical confidence level.",
+        "attribution": "EveMissLab · RAI-GSE-06 · v0.7.0 · Section 3 · English draft r2",
+        "source_sha256": "5b0c0964d38ea0e5f68f457f481d3b39655983cc64f9e4afec85f1fb39ebd7fc"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "paper": "rai-gse-00",
+      "from": 1,
+      "to": 2,
+      "line": 3,
+      "removed": [],
+      "added": [
+        "> **AI-assisted English translation draft (revision 2).** Not independently reviewed for semantic fidelity; not the canonical manuscript or a production publication. The original Traditional Chinese source remains authoritative. Source SHA-256: cbd4d56c1979875e226335094d372e71579bb8544c9002bf005d214c9cb76dcb.",
+        ""
+      ],
+      "old_sha256": "24df368395c2031edd8b7c080f2c535d7b9910bdaed46de284df2064d1e901e9",
+      "new_sha256": "fc60d9f2dfef07969deebf71c0fbb969d99b48f8ba642ed194eca4d84fbfdb53"
+    },
+    {
+      "paper": "rai-gse-06",
+      "from": 1,
+      "to": 2,
+      "line": 3,
+      "removed": [],
+      "added": [
+        "> **AI-assisted English translation draft (revision 2).** Not independently reviewed for semantic fidelity; not the canonical manuscript or a production publication. The original Traditional Chinese source remains authoritative. Source SHA-256: 9568108ed49554fd5312bffc91e467e5419a9c65625a8cfdd3dedc650c0cfd3f.",
+        ""
+      ],
+      "old_sha256": "7b919144ca3c6820c0e664af9f384902d600868f4a2b85d35c471196474b73ba",
+      "new_sha256": "5b0c0964d38ea0e5f68f457f481d3b39655983cc64f9e4afec85f1fb39ebd7fc"
+    }
+  ],
+  "snapshot_sha256": "e6cf01ad59a127624daa7d09e2ccf9b2e0431d54c192f36d3cf5317e3a471470"
+}

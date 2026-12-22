@@ -1,0 +1,48 @@
+---
+import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
+import DomainCards from './DomainCards.astro';
+import NewsCards from './NewsCards.astro';
+import ResearchInventory from './ResearchInventory.astro';
+import ReaderPreviewList from './ReaderPreviewList.astro';
+import DiscoverySearch from './DiscoverySearch.astro';
+import ResearchArchive from './ResearchArchive.astro';
+import ObservationPreview from './ObservationPreview.astro';
+import EvidencePreview from './EvidencePreview.astro';
+import IndicatorExplorer from './IndicatorExplorer.astro';
+import HistoryExplorer from './HistoryExplorer.astro';
+import NewsRegistryPreview from './NewsRegistryPreview.astro';
+import AboutSection from './AboutSection.astro';
+const { lang, route } = Astro.props;
+const t = ui[lang];
+---
+<section class="page-heading">
+  <div class="container-site">
+    <p class="kicker">{pick(route.kicker,lang)}</p>
+    <h1>{pick(route.title,lang)}</h1>
+    <p class="lead">{pick(route.description,lang)}</p>
+  </div>
+</section>
+<div class="container-site">
+  <section class="section prose"><p>{pick(route.body,lang)}</p></section>
+  {route.kind === 'research' && <section class="section"><h2 class="section-title">{t.domains}</h2><DomainCards lang={lang} /></section>}
+  {(route.kind === 'research' || route.slug === 'archive') && <ResearchInventory lang={lang} />}
+  {route.kind === 'research' && <ReaderPreviewList lang={lang} />}
+  {route.kind === 'search' && <DiscoverySearch lang={lang} />}
+  {route.slug === 'archive' && <ResearchArchive lang={lang} />}
+  {(route.kind === 'research'||route.slug==='archive')&&<div class="section actions"><a class="btn primary" href={hrefFor('search',lang)}>{lang==='zh'?'搜尋研究與歷史版本':'Search research and version history'}</a></div>}
+  {route.slug === 'observatory' && <ObservationPreview lang={lang} />}
+  {route.slug === 'experiments' && <EvidencePreview lang={lang} />}
+  {route.slug === 'observatory/indicators' && <IndicatorExplorer lang={lang} />}
+  {route.slug === 'observatory/history' && <HistoryExplorer lang={lang} />}
+  {route.kind === 'news' && <NewsRegistryPreview lang={lang} />}
+  {route.kind === 'news' && <section class="section"><h2 class="section-title">{t.periods}</h2><NewsCards lang={lang} /></section>}
+  {route.kind === 'period' && <NewsRegistryPreview lang={lang} period={route.slug.split('/')[1]} />}
+  {route.kind === 'period' && <section class="section prose"><a href={hrefFor('news',lang)}>{t.allNews}</a></section>}
+  {(route.kind === 'methodology' || route.kind === 'observatory') && <section class="section"><h2 class="section-title">{t.limits}</h2><div class="card-grid">{catalog.evidence.map(item => <article class="research-card"><h3>{pick(item.title,lang)}</h3><p>{pick(item.description,lang)}</p></article>)}</div></section>}
+  {route.kind === 'about' && <AboutSection lang={lang} />}
+  <section class="section actions">
+    <a class="btn" href={hrefFor('',lang)}>{t.back}</a>
+    {route.slug !== 'methodology' && <a class="btn" href={hrefFor('methodology',lang)}>{t.method}</a>}
+    <a class="btn" href={catalog.repository}>{t.source}</a>
+  </section>
+</div>

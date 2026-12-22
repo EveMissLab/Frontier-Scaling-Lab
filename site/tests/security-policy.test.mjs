@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validateLock, assessAudit } from '../src/lib/security-policy.mjs';
+const fixture = (...severities) => {
+  const vulnerabilities=Object.fromEntries(severities.map((severity,i)=>['pkg'+i,{name:'pkg'+i,severity,range:'*',via:[]}]));
+  const counts={info:0,low:0,moderate:0,high:0,critical:0,total:severities.length};
+  for(const s of severities)counts[s]++;
+  return {auditReportVersion:2,vulnerabilities,metadata:{vulnerabilities:counts}};
+};
+const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
+const clone=value=>structuredClone(value);
+test('actual lock is v3, pinned, trusted, integrity-checked',()=>{const result=validateLock(pkg,lock);assert.equal(result.direct_dependencies,6);assert.ok(result.packages>0);});
+test('reject root mismatch',()=>{const x=clone(lock);x.packages[''].name='wrong';assert.throws(()=>validateLock(pkg,x),/identity/);});
+test('reject range even if root agrees',()=>{const p=clone(pkg),l=clone(lock);p.dependencies.astro='^7.5.1';l.packages[''].dependencies.astro='^7.5.1';assert.throws(()=>validateLock(p,l),/exactly pinned/);});
+test('reject direct resolution mismatch',()=>{const x=clone(lock);x.packages['node_modules/astro'].version='7.5.0';assert.throws(()=>validateLock(pkg,x),/version mismatch/);});
+test('reject untrusted tarball origin',()=>{const x=clone(lock);x.packages['node_modules/astro'].resolved='https://example.com/astro.tgz';assert.throws(()=>validateLock(pkg,x),/Untrusted/);});
+test('reject missing integrity for unbundled dependency',()=>{const x=clone(lock);delete x.packages['node_modules/astro'].integrity;assert.throws(()=>validateLock(pkg,x),/integrity/);});
+test('reject bundle without verified parent',()=>{const x=clone(lock);x.packages['node_modules/missing/node_modules/pkg']={version:'1.0.0',inBundle:true};assert.throws(()=>validateLock(pkg,x),/bundled parent/);});
+test('zero known vulnerabilities passes both dependency policies',()=>{assert.equal(assessAudit(fixture(),0).status,'PASS');assert.equal(assessAudit(fixture(),0,{release:true}).dependency_release_gate,'PASS');});
+test('moderate residual can pass preview but cannot pass release',()=>{const x=assessAudit(fixture('moderate'),0);assert.equal(x.status,'PASS_WITH_RESIDUAL');assert.equal(x.dependency_release_gate,'BLOCKED');assert.equal(assessAudit(fixture('moderate'),0,{release:true}).status,'BLOCKED');});
+test('high or critical blocks even with zero npm exit',()=>{for(const s of ['high','critical'])assert.equal(assessAudit(fixture(s),0).status,'BLOCKED');});
+test('nonzero or missing process exit cannot pass',()=>{for(const code of [1,2,null])assert.equal(assessAudit(fixture(),code).status,'BLOCKED');});
+test('reject malformed or unavailable audit responses',()=>{for(const x of [null,{}, {error:{code:'ENOTFOUND'}}, {...fixture(),auditReportVersion:1}])assert.throws(()=>assessAudit(x,0),/Audit response/);});
+test('reject inconsistent counts and totals',()=>{const a=fixture('high');a.metadata.vulnerabilities.high=0;assert.throws(()=>assessAudit(a,0),/mismatch/);const b=fixture();b.metadata.vulnerabilities.total=1;assert.throws(()=>assessAudit(b,0),/total/);});

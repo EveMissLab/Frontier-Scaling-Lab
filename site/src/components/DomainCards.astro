@@ -1,0 +1,32 @@
+---
+import { catalog, hrefFor, pick } from '../lib/site.mjs';
+import { libraryManifest } from '../lib/reader-catalog.mjs';
+const { lang, linked = false } = Astro.props;
+const zh = lang === 'zh';
+const counts = libraryManifest.counts.domains;
+---
+<div class="card-grid">
+  {catalog.domains.map(domain => {
+    const n = counts[domain.id] ?? 0;
+    const badge = zh ? `${n} 篇研究論文` : `${n} manuscripts`;
+    return linked ? (
+      <a class="research-card domain-card" href={hrefFor('research', lang) + '#' + domain.id}>
+        <div class="card-meta-row">
+          <p class="kicker">{domain.id}</p>
+          <span class="status">{badge}</span>
+        </div>
+        <h3>{pick(domain.title, lang)}</h3>
+        <p>{pick(domain.description, lang)}</p>
+      </a>
+    ) : (
+      <a class="research-card domain-card" id={domain.id} href={'#library-browser'} data-pick-domain={domain.id}>
+        <div class="card-meta-row">
+          <p class="kicker">{domain.id}</p>
+          <span class="status">{badge}</span>
+        </div>
+        <h3>{pick(domain.title, lang)}</h3>
+        <p>{pick(domain.description, lang)}</p>
+      </a>
+    );
+  })}
+</div>

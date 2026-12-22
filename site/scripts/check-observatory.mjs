@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdirSync,writeFileSync } from 'node:fs';
+import { buildObservatory } from '../src/lib/observation-source.mjs';
+const a=buildObservatory(),b=buildObservatory();
+assert.deepEqual(a,b);
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+mkdirSync('observation-receipts',{recursive:true});
+writeFileSync('observation-receipts/source-inventory.json',JSON.stringify(a.inventory,null,2)+'\n');
+writeFileSync('observation-receipts/preview-index.json',JSON.stringify(a.index,null,2)+'\n');
+const receipt={status:'PASS',scope:'pinned_source_identity_and_bounded_projection_only',counts:a.index.counts,inventory_sha256:digest(a.inventory),projection_sha256:digest(a.index)};
+writeFileSync('observation-receipts/receipt.json',JSON.stringify(receipt,null,2)+'\n');
+console.log(JSON.stringify(receipt));

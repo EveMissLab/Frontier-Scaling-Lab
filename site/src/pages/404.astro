@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routeFor, ui } from '../lib/site.mjs';
+const route = routeFor('');
+---
+<BaseLayout lang="en" route={route} notFound={true}>
+  <section class="container-site section prose"><h1>{ui.en.noPage} / <span lang="zh-Hant">找不到頁面</span></h1><a href="/">English home</a><a href="/zh/" lang="zh-Hant">繁體中文首頁</a></section>
+</BaseLayout>

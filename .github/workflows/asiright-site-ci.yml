@@ -1,0 +1,379 @@
+name: ASIRight site CI
+on:
+  push:
+    paths:
+      - 'site/**'
+      - '.github/workflows/asiright-site-ci.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/asiright-site-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+      - name: Validate lock and audit all dependencies (fail closed)
+        run: npm run security:check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asiright-dependency-security
+          path: site/security-reports/
+          if-no-files-found: error
+  build:
+    needs: dependency-security
+    env:
+      ASIRIGHT_GOVERNANCE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild and compare fixed-source research inventory
+        run: npm run inventory:check
+      - name: Build isolated P5B candidate before installing the preview dependencies
+        run: npm run candidate:build
+      - name: Replay the pinned studies and check both editions before dependency installation
+        run: npm run review:check
+      - name: Check P5D decisions against the prior Git history
+        run: npm run governance:check
+      - name: Build the standalone P5E review console before dependency installation
+        run: npm run desk:build
+      - name: Verify P5F assignments and rehearse signed returns before dependency installation
+        run: npm run routing:check
+      - name: Verify P5G deadlines and offline collaboration before dependency installation
+        run: npm run deadlines:check
+      - name: Verify P5H version continuity and re-review before dependency installation
+        run: npm run lineage:check
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run reader:check
+      - run: npm run translation:check -- --history-commit 65a92a4e03d4022cea97d885cbb1413d1c733688 --against-commit 5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8
+      - run: npm run discovery:check
+      - run: npm run observatory:check
+      - run: npm run indicators:check
+      - run: npm run history:check
+      - run: npm run news:check -- --history-commit 3aa2a3448961c4710a0fc9b4d2ddf39c71cfbdaf
+      - run: npm run reports:check -- --history-commit 772100c74065b7670b233a3e0d34cb5e681df053
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5a-observation-${{ matrix.os }}
+          path: site/observation-receipts/
+          if-no-files-found: error
+      - run: npm run build
+      - run: npm run verify:build
+      - uses: actions/download-artifact@v4
+        with:
+          name: asiright-dependency-security
+          path: site/security-reports
+      - name: Rehearse preview and enforce the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run beta:preflight
+          status=0
+          node scripts/beta-preflight.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5a-beta-${{ matrix.os }}
+          path: site/beta-receipts/
+          if-no-files-found: error
+      - name: Recheck candidate after preview build and enforce release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run candidate:verify
+          status=0
+          node scripts/candidate.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5b-isolation-${{ matrix.os }}
+          path: |
+            site/isolation-receipts/manifest.json
+            site/isolation-receipts/receipt.json
+          if-no-files-found: error
+      - name: Recheck P5C after the preview build and require the editorial hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          node scripts/editorial.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5c-review-${{ matrix.os }}
+          path: |
+            site/review-receipts/dossier.json
+            site/review-receipts/manifest.json
+            site/review-receipts/receipt.json
+          if-no-files-found: error
+      - name: Recheck P5D governance and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          node scripts/governance.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5d-governance-${{ matrix.os }}
+          path: |
+            site/governance-receipts/queue.json
+            site/governance-receipts/receipt.json
+          if-no-files-found: error
+      - name: Recheck the P5E console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run desk:check
+          status=0
+          node scripts/desk.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5e-desk-${{ matrix.os }}
+          path: |
+            site/desk-output/Review.html
+            site/desk-output/receipt.json
+          if-no-files-found: error
+      - name: Recheck the P5F console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run routing:check
+          status=0
+          node scripts/routing.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5f-routing-${{ matrix.os }}
+          path: |
+            site/routing-receipts/schedule.json
+            site/routing-receipts/rehearsal.json
+            site/routing-receipts/receipt.json
+          if-no-files-found: error
+      - name: Recheck the P5G console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run deadlines:check
+          status=0
+          node scripts/deadlines.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5g-deadlines-${{ matrix.os }}
+          path: |
+            site/deadline-receipts/agenda.json
+            site/deadline-receipts/rehearsal.json
+            site/deadline-receipts/receipt.json
+          if-no-files-found: error
+      - name: Recheck the P5H console and require the release hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run lineage:check
+          status=0
+          node scripts/lineage.mjs --require-release || status=$?
+          test "$status" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asiright-p5h-lineage-${{ matrix.os }}
+          path: |
+            site/lineage-receipts/comparison.json
+            site/lineage-receipts/scenarios.json
+            site/lineage-receipts/receipt.json
+          if-no-files-found: error
+      - name: Provide Traditional Chinese glyphs for preview screenshots
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends fonts-noto-cjk
+          fc-match -f '%{family}\n' 'Noto Serif CJK TC:lang=zh-tw' | grep -F 'Noto Serif CJK TC'
+      - name: Chromium responsive smoke (Linux)
+        if: runner.os == 'Linux'
+        env:
+          ASIRIGHT_CHECK_CJK: '1'
+        run: npm run test:browser -- --with-candidate
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5f-browser
+          path: |
+            site/routing-browser/browser.json
+            site/routing-browser/routing-390.png
+            site/routing-browser/routing-1280.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5g-browser
+          path: |
+            site/deadline-browser/browser.json
+            site/deadline-browser/deadline-390.png
+            site/deadline-browser/deadline-1280.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5h-browser
+          path: |
+            site/lineage-browser/browser.json
+            site/lineage-browser/lineage-390.png
+            site/lineage-browser/lineage-1280.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5e-browser
+          path: |
+            site/desk-browser/browser.json
+            site/desk-browser/review-390.png
+            site/desk-browser/review-1280.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5b-browser
+          path: site/candidate-browser/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5c-browser
+          path: site/review-browser/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: asiright-p5b-candidate
+          path: site/dist-beta/
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux' && always()
+        with:
+          name: asiright-p5a-browser-preview
+          path: site/browser-artifacts/
+          if-no-files-found: ignore
+
+  report-parity:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5a-observation-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5a-beta-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5b-isolation-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5c-review-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5d-governance-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5e-desk-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5f-routing-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5g-deadlines-*
+          path: receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asiright-p5h-lineage-*
+          path: receipts
+      - name: Compare P5H lineage, P5G deadlines, P5F routing and earlier receipts across Linux and Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in schedule rehearsal receipt
+          do
+            cmp "receipts/asiright-p5f-routing-ubuntu-latest/$name.json" "receipts/asiright-p5f-routing-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5f-routing-ubuntu-latest/$name.json"
+          done
+          for name in agenda rehearsal receipt
+          do
+            cmp "receipts/asiright-p5g-deadlines-ubuntu-latest/$name.json" "receipts/asiright-p5g-deadlines-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5g-deadlines-ubuntu-latest/$name.json"
+          done
+          for name in comparison scenarios receipt
+          do
+            cmp "receipts/asiright-p5h-lineage-ubuntu-latest/$name.json" "receipts/asiright-p5h-lineage-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5h-lineage-ubuntu-latest/$name.json"
+          done
+          for name in Review.html receipt.json
+          do
+            cmp "receipts/asiright-p5e-desk-ubuntu-latest/$name" "receipts/asiright-p5e-desk-windows-latest/$name"
+            sha256sum "receipts/asiright-p5e-desk-ubuntu-latest/$name"
+          done
+          for name in queue receipt
+          do
+            cmp "receipts/asiright-p5d-governance-ubuntu-latest/$name.json" "receipts/asiright-p5d-governance-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5d-governance-ubuntu-latest/$name.json"
+          done
+          for name in dossier manifest receipt
+          do
+            cmp "receipts/asiright-p5c-review-ubuntu-latest/$name.json" "receipts/asiright-p5c-review-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5c-review-ubuntu-latest/$name.json"
+          done
+          for name in manifest receipt
+          do
+            cmp "receipts/asiright-p5b-isolation-ubuntu-latest/$name.json" "receipts/asiright-p5b-isolation-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5b-isolation-ubuntu-latest/$name.json"
+          done
+          for name in contract manifest
+          do
+            cmp "receipts/asiright-p5a-beta-ubuntu-latest/$name.json" "receipts/asiright-p5a-beta-windows-latest/$name.json"
+            sha256sum "receipts/asiright-p5a-beta-ubuntu-latest/$name.json"
+          done
+          for name in report-index report-drafts report-archive report-archive-index report-receipt
+          do
+            file="receipts/asiright-p5a-observation-ubuntu-latest/$name.json"
+            cmp "$file" "receipts/asiright-p5a-observation-windows-latest/$name.json"
+            sha256sum "$file"
+          done

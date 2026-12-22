@@ -1,0 +1,80 @@
+---
+import { buildDiscovery } from '../lib/discovery-source.mjs';
+import { searchRecords } from '../lib/discovery-search.mjs';
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const {index,archive}=buildDiscovery();
+const initial=searchRecords(index.records).records;
+const t=zh?{query:'搜尋詞',hint:'例如：奇點、供應商悖論、相容世界、Farkas、DCQ-ORIIT、RAI-GSE、FCRTGIH、ASTT',series:'研究系列',kind:'資料種類',locale:'內容語言',status:'狀態',all:'全部',search:'搜尋',reset:'清除',results:'筆結果',empty:'沒有符合條件的項目。',limit:'本機即時搜尋涵蓋全部 131 篇公開論文（標題、章節、摘要與核心正文）、8 大理論系列與雙語譯文初稿。',nojs:'未啟用 JavaScript；下方仍可瀏覽全部研究項目。',index:'機器可讀搜尋索引'}:{query:'Search terms',hint:'e.g. singularity, supplier paradox, compatible worlds, DCQ-ORIIT, RAI-GSE, FCRTGIH, ASTT',series:'Series',kind:'Record type',locale:'Content language',status:'Status',all:'All',search:'Search',reset:'Clear',results:'results',empty:'No matching records.',limit:'Local client-side search covers all 131 open manuscripts (titles, headings, summaries, core text), 8 research series, and English translation drafts.',nojs:'JavaScript is disabled; all library records are still listed below.',index:'Machine-readable search index'};
+const kindLabels=zh?{manuscript:'論文閱讀',series:'研究系列',revision:'譯文版本'}:{manuscript:'Manuscript',series:'Series',revision:'Translation revision'};
+const stateLabels=zh?{original:'原稿',draft:'英文初稿',review_requested:'待審查',reviewed:'已審查譯文',historical:'歷史版本',candidate:'候選彙總',stale:'已過期',withdrawn:'已撤回',changes_requested:'待修訂',unavailable:'無法取得'}:{original:'Original',draft:'Draft translation',review_requested:'Review requested',reviewed:'Reviewed translation',historical:'Historical revision',candidate:'Candidate aggregate',stale:'Stale',withdrawn:'Withdrawn',changes_requested:'Changes requested',unavailable:'Unavailable'};
+const states=[...new Set(index.records.map(r=>r.status))];
+---
+<section class="section" id="discovery-search" data-index={JSON.stringify(index)} data-results-label={t.results}>
+  <form id="discovery-form" class="research-card">
+    <fieldset id="discovery-controls" disabled>
+      <label for="discovery-query">{t.query}</label>
+      <input id="discovery-query" name="q" type="search" maxlength="160" autocomplete="off" placeholder={t.hint} />
+      <div class="discovery-facets">
+        <label>{t.series}<select name="series" id="discovery-series"><option value="">{t.all}</option>{archive.series.map(s=><option value={s.series}>{s.series}</option>)}</select></label>
+        <label>{t.kind}<select name="kind"><option value="">{t.all}</option>{Object.entries(kindLabels).map(([key,label])=><option value={key}>{label}</option>)}</select></label>
+        <label>{t.locale}<select name="language"><option value="">{t.all}</option><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="und">{zh?'彙總／未指定':'Aggregate / unspecified'}</option></select></label>
+        <label>{t.status}<select name="status"><option value="">{t.all}</option>{states.map(s=><option value={s}>{stateLabels[s]}</option>)}</select></label>
+      </div>
+      <div class="actions"><button class="btn primary" type="submit">{t.search}</button><button class="btn" type="reset">{t.reset}</button></div>
+    </fieldset>
+    <noscript><p>{t.nojs}</p></noscript>
+  </form>
+  <p class="discovery-limit">{t.limit} <a href="/search/index.json">{t.index}</a></p>
+  <p id="discovery-count" role="status" aria-live="polite" data-count={initial.length}>{initial.length} {t.results}</p>
+  <p id="discovery-empty" hidden>{t.empty}</p>
+  <div id="discovery-results" class="discovery-results">
+    {initial.map(r=><article class="research-card" data-discovery-id={r.id}>
+      <div class="actions"><span class="status">{kindLabels[r.kind]}</span><span class="status">{stateLabels[r.status]}</span><span class="status">{r.series} · {r.language}</span></div>
+      <h2><a href={r.href[lang]}>{r.title[lang]}</a></h2>
+      <p>{r.summary[lang]}</p>
+      {r.version&&<p><code>{r.version}</code></p>}
+    </article>)}
+  </div>
+</section>
+<script>
+import { searchRecords, validateDiscoveryIndex } from '../lib/discovery-search.mjs';
+const root=document.querySelector<HTMLElement>('#discovery-search');
+if(root){
+  const index=validateDiscoveryIndex(JSON.parse(root.dataset.index??'null'));
+  const form=root.querySelector<HTMLFormElement>('#discovery-form')!;
+  const controls=root.querySelector<HTMLFieldSetElement>('#discovery-controls')!;
+  const count=root.querySelector<HTMLElement>('#discovery-count')!;
+  const empty=root.querySelector<HTMLElement>('#discovery-empty')!;
+  const results=root.querySelector<HTMLElement>('#discovery-results')!;
+  const cards=new Map([...results.querySelectorAll<HTMLElement>('[data-discovery-id]')].map(el=>[el.dataset.discoveryId,el]));
+  function apply(){
+    const data=new FormData(form);
+    const out=searchRecords(index.records,{query:String(data.get('q')??''),series:String(data.get('series')??''),kind:String(data.get('kind')??''),language:String(data.get('language')??''),status:String(data.get('status')??'')});
+    const matches=new Set(out.records.map(r=>r.id));
+    for(const [id,card] of cards)card.hidden=!matches.has(id);
+    for(const r of out.records){const card=cards.get(r.id);if(card)results.append(card);}
+    count.dataset.count=String(out.total);
+    count.textContent=out.total+' '+root?.dataset.resultsLabel;
+    empty.hidden=out.total!==0;
+  }
+  form.addEventListener('submit',event=>{event.preventDefault();apply();});
+  form.addEventListener('input',apply);
+  form.addEventListener('change',apply);
+  form.addEventListener('reset',()=>queueMicrotask(apply));
+  controls.disabled=false;
+  root.dataset.ready='true';
+  apply();
+}
+</script>
+<style>
+#discovery-controls{border:0;padding:0;min-width:0;display:grid;gap:1rem}
+#discovery-controls label{display:grid;gap:.35rem;font-weight:600;font-size:.88rem}
+#discovery-controls input,#discovery-controls select{display:block;width:100%;min-width:0;max-width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.6rem;font:inherit}
+.discovery-facets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.discovery-limit,#discovery-count{margin:1rem 0}
+.discovery-results{display:grid;gap:.75rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.discovery-results h2{font-size:1.14rem;line-height:1.5}
+#discovery-search [hidden]{display:none!important}
+@media(max-width:760px){.discovery-facets{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-results{grid-template-columns:minmax(0,1fr)}}
+</style>

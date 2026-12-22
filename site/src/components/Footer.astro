@@ -1,0 +1,29 @@
+---
+import { catalog, hrefFor, ui } from '../lib/site.mjs';
+import { INSTITUTION } from '../data/institution.mjs';
+const { lang } = Astro.props;
+const t = ui[lang];
+const zh = lang === 'zh';
+---
+<footer class="site-footer">
+  <div class="container-site footer-inner">
+    <div>
+      <strong>{INSTITUTION.platform} · {INSTITUTION.research_brand} · {INSTITUTION.research_program}</strong>
+      <p>{zh ? `主要作者：${INSTITUTION.primary_author} · ${INSTITUTION.legal_entity_zh}（${INSTITUTION.location}）` : `Primary Author: ${INSTITUTION.primary_author} · ${INSTITUTION.legal_entity_en} (${INSTITUTION.location})`}</p>
+      <p>{INSTITUTION.rights.notice_copyright} · {INSTITUTION.rights.license} · {t.legal}</p>
+    </div>
+    <div class="footer-links">
+      <a href={hrefFor('research', lang)}>{t.research}</a>
+      <a href={hrefFor('observatory', lang)}>{t.observatory}</a>
+      <a href={hrefFor('about', lang)}>{t.about}</a>
+      <a href={INSTITUTION.contact.primary_url}>EveMissLab</a>
+      <a href="https://unboundedaxiom.org/">{zh ? '無界智庫' : 'Unbounded Axiom'}</a>
+      <a href={catalog.sister}>AGIRight.org</a>
+      <a href={catalog.repository}>GitHub</a>
+      <a href={`mailto:${INSTITUTION.contact.email}`}>{zh ? '聯絡信箱' : 'Contact'}</a>
+      <a href="/ai/manifest.json">manifest.json</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>

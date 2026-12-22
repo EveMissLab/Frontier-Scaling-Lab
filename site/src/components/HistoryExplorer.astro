@@ -1,0 +1,100 @@
+---
+import {buildHistory} from '../lib/history-source.mjs';
+import {hrefFor} from '../lib/site.mjs';
+const {lang}=Astro.props;
+const zh=lang==='zh',model=buildHistory();
+const t=zh?{cutoff:'資料截止日（含當日）',mode:'時間觀測方式',captured:'當時已收錄證據',retrospective:'按事件日期回溯',provider:'來源提供者',kind:'事件種類',year:'事件年度',all:'全部',reset:'重設',count:'筆來源事件紀錄',sourceCount:'個來源識別碼',prices:'筆歷史單點報價',warning:'回溯模式允許使用截止日之後才收錄的資料，不代表當時已知。',nojs:'未啟用 JavaScript；下方顯示固定來源快照的全部紀錄。',empty:'此截止日及篩選條件下沒有已選定紀錄，不代表沒有事件發生。',years:'按事件年度計數',yearNote:'只統計此目錄的事件紀錄；所有年度皆未宣稱完整覆蓋，2026 年止於固定快照。不是智能能力曲線。',event:'事件日',published:'來源發布日',capturedOn:'首次收錄日',point:'歷史單點報價：美元／每百萬 tokens（API）',input:'未快取輸入',cache:'快取輸入',output:'輸出',unknown:'未收錄',source:'外部來源（未重新查證）',limit:'來源自述證據限制',anchors:'時間版本錨點',anchorNote:'5 筆輔助聲明連至既有事件，均為同一外部來源，不能視作獨立驗證或額外事件。',sourceFiles:'固定研究檔案與完整性',json:'機器可讀歷史索引',back:'返回觀測站',later:'此視角含晚於截止日才收錄的紀錄。',scope:'來源內容未獨立重新查證；沒有外部原始頁面雜湊。'}:{cutoff:'Evidence cutoff (inclusive)',mode:'Time perspective',captured:'Captured by cutoff',retrospective:'Retrospective event date',provider:'Provider',kind:'Event kind',year:'Event year',all:'All',reset:'Reset',count:'recorded event entries',sourceCount:'source record IDs',prices:'historical point quotes',warning:'Retrospective mode permits later capture; it does not represent knowledge held at the earlier cutoff.',nojs:'JavaScript is disabled; all records in the pinned snapshot remain listed.',empty:'No selected records match this cutoff and filter. This does not establish that no events occurred.',years:'Records by event year',yearNote:'Counts of selected catalog entries only; no complete-year coverage is asserted. The 2026 series ends at the fixed snapshot. Not a capability curve.',event:'Event date',published:'Source publication date',capturedOn:'First captured date',point:'Historical point quote: USD per million tokens (API)',input:'Uncached input',cache:'Cached input',output:'Output',unknown:'Not recorded',source:'External source (not rechecked)',limit:'Source-stated evidence boundary',anchors:'Vintage anchors',anchorNote:'Five supplemental assertions link to existing events, all from the same respective external sources; neither independent confirmation nor extra events.',sourceFiles:'Pinned research files and integrity',json:'Machine-readable history index',back:'Back to observatory',later:'This view includes records captured after the cutoff.',scope:'External content was not independently rechecked; original external payload hashes are unavailable.'};
+const options=k=>[...new Set(model.events.map(e=>e[k]))].sort();
+const yearRows=model.summary.by_year;
+const maxYear=Math.max(...yearRows.map(x=>x.count));
+const anchors=model.anchors;
+---
+<section class="section" id="history-explorer" data-model={JSON.stringify(model)} data-count-label={t.count} data-source-label={t.sourceCount} data-price-label={t.prices}>
+  <div class="research-card">
+    <p class="kicker">FSL / {model.catalog_cutoff}</p><p>{t.scope}</p>
+    <div class="history-metrics">
+      <div><h3 id="history-count" aria-live="polite">{model.counts.events}</h3><p>{t.count}</p></div>
+      <div><h3 id="history-source-count">{model.counts.source_records}</h3><p>{t.sourceCount}</p></div>
+      <div><h3 id="history-price-count">{model.counts.price_quotes}</h3><p>{t.prices}</p></div>
+    </div>
+  </div>
+  <form id="history-form" class="research-card" style="margin:1rem 0">
+    <fieldset id="history-controls" disabled>
+      <div class="history-filters">
+        <label>{t.cutoff}<input type="date" name="cutoff" value={model.catalog_cutoff} required /></label>
+        <label>{t.mode}<select name="mode"><option value="captured">{t.captured}</option><option value="retrospective">{t.retrospective}</option></select></label>
+        <label>{t.provider}<select name="provider"><option value="">{t.all}</option>{options('provider').map(v=><option value={v}>{v}</option>)}</select></label>
+        <label>{t.kind}<select name="kind"><option value="">{t.all}</option>{options('kind').map(v=><option value={v}>{v}</option>)}</select></label>
+        <label>{t.year}<select name="year"><option value="">{t.all}</option>{yearRows.map(v=><option value={v.id}>{v.id}</option>)}</select></label>
+      </div>
+      <button class="btn" type="reset">{t.reset}</button>
+    </fieldset>
+    <noscript><p>{t.nojs}</p></noscript>
+  </form>
+  <p>{t.warning}</p><p id="history-late-capture" hidden>{t.later}</p>
+  <div class="research-card history-chart">
+    <h2>{t.years}</h2><p>{t.yearNote}</p>
+    {yearRows.map(g=><div class="history-year-row" data-history-year={g.id}><div class="history-bar-label"><strong>{g.id}</strong><span data-year-count={g.id}>{g.count}</span></div><div class="history-bar" aria-hidden="true"><span data-year-fill={g.id} style={'width:'+100*g.count/maxYear+'%'}></span></div></div>)}
+  </div>
+  <p id="history-empty" hidden>{t.empty}</p>
+  <div class="history-events">
+    {model.events.map(e=><article class="research-card" data-history-event={e.id} id={'history-'+e.id}>
+      <p class="kicker">{e.occurred_on} · {e.provider}</p><h3>{e.model_key}</h3><p class="status">{e.kind} · {e.availability_at_event}</p>
+      <p lang="en">{e.claim}</p><dl class="history-dates"><dt>{t.event}</dt><dd>{e.occurred_on}</dd><dt>{t.published}</dt><dd>{e.published_on}</dd><dt>{t.capturedOn}</dt><dd>{e.first_captured_on}</dd></dl>
+      {e.price&&<div class="history-price" data-history-price={e.id}><p><strong>{t.point}</strong></p><dl class="history-dates"><dt>{t.input}</dt><dd>{e.price.uncached_input}</dd><dt>{t.cache}</dt><dd>{e.price.cached_input??t.unknown}</dd><dt>{t.output}</dt><dd>{e.price.output}</dd></dl></div>}
+      <p><strong>{t.limit}:</strong> <span lang="en">{e.proof_limit}</span></p>
+      <p>{e.identifier_kind} · {e.channels.join(' / ')}</p><a href={e.source_url}>{t.source}</a>
+    </article>)}
+  </div>
+  <section class="section" id="history-anchors"><h2>{t.anchors}</h2><p>{t.anchorNote}</p>
+    {anchors.map(a=><details data-history-anchor={a.id}><summary>{a.kind} · {a.occurred_on}</summary><p lang="en">{a.claim}</p><p>{a.relation}</p><a href={'#history-'+a.event_id} data-anchor-target={a.event_id}>{a.event_id}</a></details>)}
+  </section>
+  <section class="section" id="history-source-files"><h2>{t.sourceFiles}</h2>
+    {model.source_files.map(f=><article class="research-card" data-history-source-file={f.path}><a href={f.repository_url}>{f.path}</a><p>SHA-256 <code>{f.sha256}</code></p><p>Git blob <code>{f.git_blob_sha}</code></p></article>)}
+  </section>
+  <div class="actions"><a class="btn" href="/observatory/history/index.json">{t.json}</a><a class="btn" href={hrefFor('observatory',lang)}>{t.back}</a></div>
+</section>
+<script>
+import {filterHistory,validateHistoryModel} from '../lib/history-model.mjs';
+const root=document.querySelector<HTMLElement>('#history-explorer');
+if(root){
+  const model=validateHistoryModel(JSON.parse(root.dataset.model??'null'));
+  const form=root.querySelector<HTMLFormElement>('#history-form')!;
+  const controls=root.querySelector<HTMLFieldSetElement>('#history-controls')!;
+  const cards=[...root.querySelectorAll<HTMLElement>('[data-history-event]')];
+  const anchorCards=[...root.querySelectorAll<HTMLElement>('[data-history-anchor]')];
+  const set=(id,n)=>{root.querySelector<HTMLElement>('#'+id)!.textContent=String(n);};
+  function apply(){
+    const data=new FormData(form),cutoff=String(data.get('cutoff')??'');
+    if(!cutoff||!form.checkValidity())return;
+    const out=filterHistory(model.events,{cutoff,mode:String(data.get('mode')),provider:String(data.get('provider')),kind:String(data.get('kind')),year:String(data.get('year'))});
+    const visible=new Set(out.events.map(e=>e.id)),s=out.summary;
+    for(const el of cards)el.hidden=!visible.has(el.dataset.historyEvent);
+    for(const el of anchorCards){const a=model.anchors.find(x=>x.id===el.dataset.historyAnchor);el.hidden=!visible.has(a?.event_id);}
+    set('history-count',s.event_count);set('history-source-count',s.source_record_count);set('history-price-count',s.price_quote_count);
+    root.querySelector<HTMLElement>('#history-empty')!.hidden=s.event_count!==0;
+    root.querySelector<HTMLElement>('#history-late-capture')!.hidden=!out.events.some(e=>e.first_captured_on>cutoff);
+    const max=Math.max(1,...s.by_year.map(y=>y.count));
+    for(const y of model.summary.by_year){const n=s.by_year.find(g=>g.id===y.id)?.count??0;root.querySelector<HTMLElement>('[data-year-count="'+y.id+'"]')!.textContent=String(n);root.querySelector<HTMLElement>('[data-year-fill="'+y.id+'"]')!.style.width=100*n/max+'%';}
+  }
+  form.addEventListener('input',apply);form.addEventListener('change',apply);form.addEventListener('submit',e=>{e.preventDefault();apply();});form.addEventListener('reset',()=>queueMicrotask(apply));
+  controls.disabled=false;apply();root.dataset.ready='true';
+}
+</script>
+<style>
+.history-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.history-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+#history-controls{border:0;padding:0;min-width:0;display:grid;gap:1rem}
+#history-controls label{display:grid;gap:.35rem;font-size:.85rem;font-weight:600}
+#history-controls input,#history-controls select{width:100%;min-width:0;max-width:100%;padding:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);font:inherit}
+.history-chart{margin:1rem 0}.history-bar-label{display:flex;justify-content:space-between}
+.history-bar{height:14px;border-radius:4px;overflow:hidden;background:var(--paper-deep);margin:.4rem 0 .8rem}
+.history-bar span{display:block;height:100%;background:#5269a8}
+.history-events{display:grid;gap:1rem}
+.history-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.35rem .8rem;font-size:.85rem}
+.history-dates dt{font-weight:600}.history-dates dd{margin:0;overflow-wrap:anywhere}
+.history-price{background:var(--paper-deep);padding:.8rem;border-radius:4px}
+#history-explorer [hidden]{display:none!important}
+#history-anchors details{margin:.6rem 0;padding:.8rem;border:1px solid var(--line);border-radius:4px}
+@media(max-width:760px){.history-filters,.history-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

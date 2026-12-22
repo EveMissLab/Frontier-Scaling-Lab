@@ -1,0 +1,252 @@
+---
+import { catalog, hrefFor, pick } from '../lib/site.mjs';
+import { papers, seriesList } from '../lib/reader-catalog.mjs';
+import { translationFor } from '../lib/translation-catalog.mjs';
+import { publicationFor } from '../lib/publication-standards.mjs';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+
+const papersBySeries = seriesList.map(s => ({
+  ...s,
+  items: papers.filter(p => p.series === s.series),
+}));
+
+const t = zh ? {
+  kicker: 'P6 / FULL RESEARCH LIBRARY · EML-PS INDEX',
+  title: '完整研究與理論圖書館（131 篇）',
+  sub: '預設以高密度學術名錄排列，一頁即可快速掃描系列、題名、公式量與 EML-PS 證據位階；也可隨時切換為摘要卡片視圖。',
+  allSeries: '全部系列',
+  allDomains: '全部領域',
+  filterPlaceholder: '輸入關鍵字快速過濾（例：奇點、神諭、供應商悖論、FCRTGIH、RSI、表徵場、泡沫）…',
+  showing: '目前顯示',
+  unit: '篇論文',
+  reset: '重設篩選',
+  viewLedger: '名錄',
+  viewCards: '卡片',
+  empty: '沒有符合目前篩選條件的論文，請清除篩選條件。',
+  read: '閱讀全文',
+} : {
+  kicker: 'P6 / FULL RESEARCH LIBRARY · EML-PS INDEX',
+  title: 'Complete Research & Theory Library (131 Papers)',
+  sub: 'Arranged by default as a high-density scholarly ledger for rapid scanning across series, formulas, and EML-PS evidence tiers; switch to card summaries anytime.',
+  allSeries: 'All series',
+  allDomains: 'All domains',
+  filterPlaceholder: 'Filter by keyword (e.g. singularity, supplier paradox, FCRTGIH, RSI, representation, bubble)…',
+  showing: 'Showing',
+  unit: 'papers',
+  reset: 'Reset',
+  viewLedger: 'Ledger',
+  viewCards: 'Cards',
+  empty: 'No manuscripts match the current filters.',
+  read: 'Read',
+};
+---
+<section class="section" id="reader-previews">
+  <div id="library-browser"></div>
+  <div class="section-title">
+    <p class="kicker">{t.kicker}</p>
+    <h2>{t.title}</h2>
+    <p>{t.sub}</p>
+  </div>
+
+  <div class="library-toolbar research-card" id="library-toolbar">
+    <div class="series-pills" role="group" aria-label={zh ? '依系列篩選' : 'Filter by series'}>
+      <button type="button" class="pill-btn active" data-filter-series="">
+        {t.allSeries} <span>{papers.length}</span>
+      </button>
+      {seriesList.map(s => (
+        <button type="button" class="pill-btn" data-filter-series={s.series}>
+          {s.series} <span>{s.count}</span>
+        </button>
+      ))}
+    </div>
+    <div class="library-controls-row">
+      <input
+        type="search"
+        id="library-query"
+        class="library-input"
+        placeholder={t.filterPlaceholder}
+        aria-label={t.filterPlaceholder}
+        autocomplete="off"
+      />
+      <select id="library-domain" class="library-select" aria-label={t.allDomains}>
+        <option value="">{t.allDomains}</option>
+        {catalog.domains.map(d => (
+          <option value={d.id}>{pick(d.title, lang)}</option>
+        ))}
+      </select>
+      <div class="view-switcher" role="group" aria-label={zh ? '切換檢視模式' : 'Toggle view mode'}>
+        <button type="button" class="view-btn" data-view-set="ledger" aria-pressed="true">{t.viewLedger}</button>
+        <button type="button" class="view-btn" data-view-set="cards" aria-pressed="false">{t.viewCards}</button>
+      </div>
+      <button type="button" id="library-reset" class="btn">{t.reset}</button>
+    </div>
+    <p class="library-count" id="library-count" aria-live="polite">
+      {t.showing} <strong id="library-visible-num">{papers.length}</strong> / {papers.length} {t.unit}
+    </p>
+  </div>
+
+  <p id="library-empty" class="research-card" hidden style="margin-top:1rem">{t.empty}</p>
+
+  <div id="library-groups">
+    {papersBySeries.map(group => (
+      <div class="library-series-group" id={group.id} data-series-group={group.series}>
+        <div class="series-group-header">
+          <div>
+            <p class="kicker">{group.series} · {group.count} {zh ? '篇論文' : 'MANUSCRIPTS'} · {group.total_math.toLocaleString('en-US')} {zh ? '公式' : 'FORMULAS'}</p>
+            <h3>{zh ? group.name.zh : group.name.en}</h3>
+            <p class="muted-line">{zh ? group.description.zh : group.description.en}</p>
+          </div>
+        </div>
+        <div class="library-paper-grid" data-view-mode="ledger">
+          {group.items.map(p => {
+            const tr = translationFor(p);
+            const hasEn = tr?.preview_eligible === true;
+            const pub = publicationFor(p.id);
+            const tierLabel = pub.review_axes.evidence_tiers.join('/');
+            const searchBlob = `${p.id} ${p.series} ${p.domain} ${p.original_title} ${p.navigation_title_en} ${p.excerpt_zh} ${p.version} ${tierLabel}`.toLowerCase();
+            return (
+              <article
+                class="research-card paper-item-card"
+                data-paper-card={p.id}
+                data-series={p.series}
+                data-domain={p.domain}
+                data-search={searchBlob}
+              >
+                <div class="card-meta-row">
+                  <span class="badge-series">{p.id.toUpperCase()}</span>
+                  <span class="card-date">{p.version} · {p.date}</span>
+                </div>
+                <h4>
+                  <a href={hrefFor('papers/' + p.id, lang)}>
+                    {zh ? p.original_title : (hasEn ? tr.record.title : p.navigation_title_en)}
+                  </a>
+                </h4>
+                {!zh && !hasEn && <p class="card-orig-title" lang="zh-Hant">{p.original_title}</p>}
+                <p class="card-excerpt">{zh ? (p.excerpt_zh || p.source_status) : p.status_en}</p>
+                <div class="card-foot-row">
+                  <div class="card-badges">
+                    <span class="status">{zh ? (hasEn ? '中 + 英初稿' : '繁中原稿') : (hasEn ? 'EN Draft' : 'ZH Original')}</span>
+                    <span class="status">{zh ? `位階 ${tierLabel}` : `Tier ${tierLabel}`}</span>
+                    <span class="card-math">{p.math_count} {zh ? '公式' : 'eqs'} · {(p.bytes / 1024).toFixed(1)} KB</span>
+                  </div>
+                  <div class="card-inline-links">
+                    <a href={hrefFor('papers/' + p.id, lang)}>{t.read} →</a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p style="margin-top:1.5rem">
+    <a href="/papers/index.json">{zh ? '閱讀器機器可讀索引' : 'Machine-readable reader index'}</a> ·
+    <a href="/translations/index.json">{zh ? '譯文版本登錄' : 'Translation registry'}</a>
+  </p>
+</section>
+
+<script>
+  const toolbar = document.getElementById('library-toolbar');
+  if (toolbar) {
+    let activeSeries = '';
+    const queryEl = document.getElementById('library-query') as HTMLInputElement | null;
+    const domainEl = document.getElementById('library-domain') as HTMLSelectElement | null;
+    const resetEl = document.getElementById('library-reset');
+    const countNum = document.getElementById('library-visible-num');
+    const emptyEl = document.getElementById('library-empty');
+    const pills = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-filter-series]')];
+    const viewBtns = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-view-set]')];
+    const grids = [...document.querySelectorAll<HTMLElement>('.library-paper-grid')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-series-group]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-paper-card]')];
+
+    function setView(mode: string) {
+      for (const g of grids) g.dataset.viewMode = mode;
+      for (const b of viewBtns) b.setAttribute('aria-pressed', String(b.dataset.viewSet === mode));
+      try { localStorage.setItem('asiright_library_view', mode); } catch {}
+    }
+
+    try {
+      const savedView = localStorage.getItem('asiright_library_view');
+      if (savedView === 'cards' || savedView === 'ledger') setView(savedView);
+    } catch {}
+
+    for (const b of viewBtns) {
+      b.addEventListener('click', () => setView(b.dataset.viewSet || 'ledger'));
+    }
+
+    function applyFilter() {
+      const q = (queryEl?.value || '').trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const dom = domainEl?.value || '';
+      let visible = 0;
+
+      for (const card of cards) {
+        const okSeries = !activeSeries || card.dataset.series === activeSeries;
+        const okDomain = !dom || card.dataset.domain === dom;
+        const hay = card.dataset.search || '';
+        const okQuery = terms.every(term => hay.includes(term));
+        const show = okSeries && okDomain && okQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      }
+
+      for (const group of groups) {
+        const hasVisible = group.querySelector('[data-paper-card]:not([hidden])') !== null;
+        group.hidden = !hasVisible;
+      }
+
+      if (countNum) countNum.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+    }
+
+    function setSeries(series: string) {
+      activeSeries = series;
+      for (const p of pills) {
+        p.classList.toggle('active', (p.dataset.filterSeries || '') === activeSeries);
+      }
+      applyFilter();
+    }
+
+    for (const p of pills) {
+      p.addEventListener('click', () => setSeries(p.dataset.filterSeries || ''));
+    }
+    queryEl?.addEventListener('input', applyFilter);
+    domainEl?.addEventListener('change', applyFilter);
+    resetEl?.addEventListener('click', () => {
+      if (queryEl) queryEl.value = '';
+      if (domainEl) domainEl.value = '';
+      setSeries('');
+    });
+
+    for (const dCard of document.querySelectorAll<HTMLElement>('[data-pick-domain]')) {
+      dCard.addEventListener('click', () => {
+        const dom = dCard.dataset.pickDomain || '';
+        if (domainEl) domainEl.value = dom;
+        setSeries('');
+      });
+    }
+
+    function syncFromHash() {
+      const h = location.hash.replace(/^#/, '');
+      if (!h) return;
+      const seriesGroup = groups.find(g => g.id === h);
+      if (seriesGroup && seriesGroup.dataset.seriesGroup) {
+        setSeries(seriesGroup.dataset.seriesGroup);
+        document.getElementById('library-browser')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (domainEl && [...domainEl.options].some(o => o.value === h)) {
+        domainEl.value = h;
+        setSeries('');
+        document.getElementById('library-browser')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+  }
+</script>

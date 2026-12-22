@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0.0",
+  "source_repo": "EveMissLab/Frontier-Scaling-Lab",
+  "source_commit": "3e7a2009883a9ba3f8c202a30eaf50537c71551b",
+  "source_tree": "d04255ae807613f73a36f2522efc92268fca58ed",
+  "scope": "all tracked JSON and JSONL files under data/ and validation/ at pinned revision; file classification provisional; nine selected source adapters",
+  "entries": [
+    {
+      "path": "data/access_plan_reference_2026-11-07.json",
+      "git_blob_sha": "d109fa73fb6ce9d82ecccb11c3abda2e496484cc",
+      "bytes": 5140,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/adaptive_scenarios.json",
+      "git_blob_sha": "4771b681aab95f1b17ee3b9edddf9e0896ba3191",
+      "bytes": 2628,
+      "candidate_class": "scenario_configuration",
+      "preview": {
+        "id": "adaptive-scenarios",
+        "evidence_class": "synthetic_configuration"
+      }
+    },
+    {
+      "path": "data/agi_asi_public_interviews_seed_2026-11-07.json",
+      "git_blob_sha": "149341f4dd915e7d8755d988057819096b5e1aeb",
+      "bytes": 31492,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/ai_connectivity_capability_catalog_v0.16.json",
+      "git_blob_sha": "d04ebb6e2ce42cb077d1a2ff6dae507e5b08c13d",
+      "bytes": 24699,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/ai_datacenter_legal_governance_2026-11-08_v0.18.json",
+      "git_blob_sha": "a1239270401e844cfe111dbdfa1cf4f0e69c88b3",
+      "bytes": 34589,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/ai_documented_divergences_2019_2026_v0.12.json",
+      "git_blob_sha": "984d14eaaee3453daed2112e841bac26f3dc67ee",
+      "bytes": 26802,
+      "candidate_class": "historical_candidate",
+      "preview": null
+    },
+    {
+      "path": "data/ai_geopolitical_frontier_competition_v0.19.json",
+      "git_blob_sha": "a7a1bcb133b9730d0906570c50cca2f3648eed66",
+      "bytes": 18254,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/ai_network_orbit_narrative_candidates_2026-11-08_v0.15.json",
+      "git_blob_sha": "99056e136e2f5408b731e9e260256753cc9441c7",
+      "bytes": 14522,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/ai_physical_manufacturing_quality_catalog_v0.20.json",
+      "git_blob_sha": "c7271bbf6c5870c0f7e45056cf399552f37a74d7",
+      "bytes": 32024,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/ai_physical_manufacturing_quality_sources_v0.20.json",
+      "git_blob_sha": "cea6f0fe3c3e1c08d9867c4bfd9ef6ab9abac45d",
+      "bytes": 8286,
+      "candidate_class": "source_directory",
+      "preview": null
+    },
+    {
+      "path": "data/asso_indicator_catalog_v0.21.json",
+      "git_blob_sha": "90a69c639156948bf8272e41bc52f39c920da0bb",
+      "bytes": 4459,
+      "candidate_class": "indicator_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/asso_observation_schema_v0.21.json",
+      "git_blob_sha": "79a31901248c894fb70b9dd6bbdb4ff4c58a141d",
+      "bytes": 23541,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/das_arl_engineering_contract_v0.1.schema.json",
+      "git_blob_sha": "18b9c787f53f9f4ff3009ede6ae6dd18be220ebb",
+      "bytes": 14028,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/das_arl_experiment_preregistration_template_v0.1.json",
+      "git_blob_sha": "be421ebd147323adab047b03e6a4018744032679",
+      "bytes": 3242,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/das_arl_indicator_catalog_v0.1.json",
+      "git_blob_sha": "b3ed7edfdf2bb82973b12f3f7d9d8fbe31cac952",
+      "bytes": 25742,
+      "candidate_class": "indicator_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/dcq_oriit_indicator_catalog_v0.1.json",
+      "git_blob_sha": "81ba714f223ffe76081380ebe88386595d27c7ee",
+      "bytes": 13936,
+      "candidate_class": "indicator_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/dcq_oriit_indicator_catalog_v0.2.json",
+      "git_blob_sha": "1863ecb2b034c7319fc2e24fad457a3874e0c80f",
+      "bytes": 58444,
+      "candidate_class": "indicator_catalog",
+      "preview": {
+        "id": "dcq-oriit",
+        "evidence_class": "unmeasured_definition"
+      }
+    },
+    {
+      "path": "data/dcq_oriit_observation_schema_v0.2.json",
+      "git_blob_sha": "3b0e4be9359baad9c82ab6da9cfd5f8620807caa",
+      "bytes": 17692,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/discourse_to_model_history_links_v0.10.json",
+      "git_blob_sha": "b4ef506fae04b64776bb7d5725699ce0e1727f2f",
+      "bytes": 5367,
+      "candidate_class": "historical_candidate",
+      "preview": null
+    },
+    {
+      "path": "data/evidence.jsonl",
+      "git_blob_sha": "d4750cf50643deb57a1a15d3fdfd6ca02ac0b91f",
+      "bytes": 734,
+      "candidate_class": "evidence_ledger",
+      "preview": {
+        "id": "vendor-ledger",
+        "evidence_class": "provider_assertion"
+      }
+    },
+    {
+      "path": "data/frontier_participation_cost_opportunity_v0.19.json",
+      "git_blob_sha": "0d9d90ae80e861efdd6adc85afc59cb78d7eb66a",
+      "bytes": 21608,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/giccf_capability_catalog_v0.13.json",
+      "git_blob_sha": "ea7ecb1374c6f8215d35be4d7c0bd09def9030fb",
+      "bytes": 104438,
+      "candidate_class": "research_data_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/giccf_counterfactual_protocol_v0.14.json",
+      "git_blob_sha": "7d2ba3b83959cf43abd13ab94dada3609aaaf360",
+      "bytes": 3814,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/giccf_observation_schema_v0.13.json",
+      "git_blob_sha": "9cb9fb4916c8f6a9b2b31142f14b704455f03f4c",
+      "bytes": 9590,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/hcao_indicator_catalog_v0.23.json",
+      "git_blob_sha": "cb19c347325d0812438a5c921a2c7dc3f33acde1",
+      "bytes": 9065,
+      "candidate_class": "indicator_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/hcao_observation_schema_v0.23.json",
+      "git_blob_sha": "8dd274c866d67713e5ec00df6b452c02d500d160",
+      "bytes": 56721,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/historical_source_catalog_2026-11-07.json",
+      "git_blob_sha": "abc1f227c223065deb2d873efac8b6d265ecac70",
+      "bytes": 3624,
+      "candidate_class": "source_directory",
+      "preview": null
+    },
+    {
+      "path": "data/kif_indicator_catalog_v0.22.json",
+      "git_blob_sha": "4bcf8039c75bdbe4e403b52bdb2a87906153d2b1",
+      "bytes": 5154,
+      "candidate_class": "indicator_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/kif_observation_schema_v0.22.json",
+      "git_blob_sha": "323e5b70657b6e933251ca84958084fce391e4e8",
+      "bytes": 35504,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/longitudinal_narrative_cases_v0.11.json",
+      "git_blob_sha": "fac93390447660cb969abd86a1d0d74ac8262fcb",
+      "bytes": 18296,
+      "candidate_class": "historical_candidate",
+      "preview": null
+    },
+    {
+      "path": "data/official_ai_history_2024_2026_v0.9.json",
+      "git_blob_sha": "c7dee6a6713dab7ecc6cc87a99b240845c686405",
+      "bytes": 40759,
+      "candidate_class": "historical_candidate",
+      "preview": null
+    },
+    {
+      "path": "data/rrao_indicator_catalog_v0.25.json",
+      "git_blob_sha": "520e74c77b5801b6ce99a0e622e672abc9a9b6f6",
+      "bytes": 3619,
+      "candidate_class": "indicator_catalog",
+      "preview": {
+        "id": "rrao",
+        "evidence_class": "unmeasured_definition"
+      }
+    },
+    {
+      "path": "data/rrao_observation_schema_v0.25.json",
+      "git_blob_sha": "e66686b10b8cc40be35bec37bd328937e1915700",
+      "bytes": 79759,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/rsdo_indicator_catalog_v0.24.json",
+      "git_blob_sha": "6fb98c883f2729dc152394443df9603b2ef20c42",
+      "bytes": 9270,
+      "candidate_class": "indicator_catalog",
+      "preview": null
+    },
+    {
+      "path": "data/rsdo_observation_schema_v0.24.json",
+      "git_blob_sha": "efcc7d1f3c60b4bc9861fd2d677797ee173bf6e8",
+      "bytes": 69144,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/scenarios.json",
+      "git_blob_sha": "3f9f070991ebcd8bd7f1b8b4f21b976011e65e1c",
+      "bytes": 2645,
+      "candidate_class": "scenario_configuration",
+      "preview": {
+        "id": "reference-scenarios",
+        "evidence_class": "conditional_scenario"
+      }
+    },
+    {
+      "path": "data/systemic_singularity_protocol_v0.17.json",
+      "git_blob_sha": "440e63e88f37ffed95502b9554b635b2a430b4e0",
+      "bytes": 8151,
+      "candidate_class": "schema_or_protocol",
+      "preview": null
+    },
+    {
+      "path": "data/verified_release_and_price_vintage_2026-11-07.json",
+      "git_blob_sha": "a27439b29bc26f294f07b177ac2f810b0dc4e101",
+      "bytes": 3876,
+      "candidate_class": "historical_candidate",
+      "preview": {
+        "id": "historical-vintage",
+        "evidence_class": "recorded_public_assertion"
+      }
+    },
+    {
+      "path": "validation/DCQ_ORIIT_V02_SYNTHETIC_ACCEPTANCE_2026-12-03.json",
+      "git_blob_sha": "725dd33c43e9f7079e564c11d76793ff8ede4ee2",
+      "bytes": 1165,
+      "candidate_class": "synthetic_receipt",
+      "preview": {
+        "id": "dcq-synthetic",
+        "evidence_class": "synthetic_validation"
+      }
+    },
+    {
+      "path": "validation/RAI_GSE_P00.json",
+      "git_blob_sha": "44331a6f63aa4a8142546d5b0751d9f182916936",
+      "bytes": 3578,
+      "candidate_class": "validation_receipt",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P01.json",
+      "git_blob_sha": "26ec9dc0a258f62430495a51e930a1fb5596349b",
+      "bytes": 4061,
+      "candidate_class": "validation_receipt",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P02_summary.json",
+      "git_blob_sha": "5996bbe4cbaeddf9341180c0bc9cb0216465b589",
+      "bytes": 1194,
+      "candidate_class": "validation_summary",
+      "preview": {
+        "id": "rai-gse-p02-summary",
+        "evidence_class": "synthetic_summary"
+      }
+    },
+    {
+      "path": "validation/RAI_GSE_P03_summary.json",
+      "git_blob_sha": "a065cbd03bb5d9e9c3eb32892501c4157517b2fc",
+      "bytes": 1513,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P04.json",
+      "git_blob_sha": "9e9cbfc9604f450002d2e1fa33511eded0164f2e",
+      "bytes": 1721,
+      "candidate_class": "validation_receipt",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P05.json",
+      "git_blob_sha": "fa48ca85da27ffe47bae6464828843f9df3f63cb",
+      "bytes": 4770,
+      "candidate_class": "validation_receipt",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P06_summary.json",
+      "git_blob_sha": "16cee99b31e6534475dee4ca894de1f0251d9613",
+      "bytes": 1114,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P07_summary.json",
+      "git_blob_sha": "78a1ef3d291392e58c195f7150aecc82a3fd8648",
+      "bytes": 2518,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P08_summary.json",
+      "git_blob_sha": "7a4e633b77c322320a6c168cafe78ec7308a3d0c",
+      "bytes": 2493,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P09_summary.json",
+      "git_blob_sha": "a405b1a5f27465ee640db3dc9629d7454c79dae9",
+      "bytes": 2296,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P10_summary.json",
+      "git_blob_sha": "d13b6582102dc6e6a76310d89620c7f12ab0bf76",
+      "bytes": 7577,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P11_summary.json",
+      "git_blob_sha": "ec3a5fe8cd841f9afdce6d575bec37118aa976ec",
+      "bytes": 3774,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P12_summary.json",
+      "git_blob_sha": "b2e5e1c51ff9486a58ca27a77c581d7cbe10eec7",
+      "bytes": 2505,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P13_summary.json",
+      "git_blob_sha": "e03faef62d9c128f555f7ad82b75d6b6ae5def8f",
+      "bytes": 2836,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P14_summary.json",
+      "git_blob_sha": "dba4958e90f2e8e148ff969a893ed22f4d84aa81",
+      "bytes": 5247,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P15_summary.json",
+      "git_blob_sha": "b57c2a02e44c484fc469a72325da2f574823770a",
+      "bytes": 6735,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P16_summary.json",
+      "git_blob_sha": "443e586bd11e4d11ccfd88ecf6605dc3d2dd4305",
+      "bytes": 8781,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P17_summary.json",
+      "git_blob_sha": "3bfaf3a1bd421ecd62ccf7c34fd58c06dfa4127a",
+      "bytes": 5911,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P18_summary.json",
+      "git_blob_sha": "4af3ccfd5b167dceba7366b1928ec440a415827d",
+      "bytes": 645,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P19_summary.json",
+      "git_blob_sha": "1cb48d7760f5a5cd65a432e1445a95979b2407a3",
+      "bytes": 2890,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P20_summary.json",
+      "git_blob_sha": "37bdda80d23f125681d83da1c598ad98fae93115",
+      "bytes": 1968,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P21_summary.json",
+      "git_blob_sha": "d158aef08e512627235743c4a5ebe91d518cf377",
+      "bytes": 917,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P22_summary.json",
+      "git_blob_sha": "0464677cf69f5305415531b1092256956984a36f",
+      "bytes": 533,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P23_summary.json",
+      "git_blob_sha": "9a06d28b6abeae26162f59eb744075fd3dfb338c",
+      "bytes": 695,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P24_summary.json",
+      "git_blob_sha": "ecd3ca52fe4d4d61e64b381c79bcb7c495fae30d",
+      "bytes": 533,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P25_summary.json",
+      "git_blob_sha": "dcd830fcc305781ba9bc59faa2f272576a3d86fb",
+      "bytes": 663,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P26_summary.json",
+      "git_blob_sha": "6f2e573861f482ffe789beabeba72968375a038e",
+      "bytes": 858,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P27_summary.json",
+      "git_blob_sha": "01a4fa7c9e2755ab509fee153fc354615618c03d",
+      "bytes": 607,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P28_summary.json",
+      "git_blob_sha": "14b593d2360649865ea403fbc9b7d5fd51668bb9",
+      "bytes": 787,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P29_summary.json",
+      "git_blob_sha": "a9be89732a04aae95b3f2169570675f57c1cc270",
+      "bytes": 937,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P30_summary.json",
+      "git_blob_sha": "67ff0436ea10252facd4dba0678bb15a7ad90380",
+      "bytes": 688,
+      "candidate_class": "validation_summary",
+      "preview": {
+        "id": "rai-gse-p30-summary",
+        "evidence_class": "finite_fixture_summary"
+      }
+    },
+    {
+      "path": "validation/RAI_GSE_P31_summary.json",
+      "git_blob_sha": "81b0bbaf5767b0819e94e15f54717be5c7471e05",
+      "bytes": 645,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P32_summary.json",
+      "git_blob_sha": "b4e21a39e5478e9909438960d62c009fbcb051be",
+      "bytes": 566,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P33_summary.json",
+      "git_blob_sha": "63ce6e8895418f08b1da57b661849a155c6417c8",
+      "bytes": 509,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P34_summary.json",
+      "git_blob_sha": "243f953f7ea2c75cf7d6b1ea3c3d13c0e1d95c7f",
+      "bytes": 443,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P35_summary.json",
+      "git_blob_sha": "f583681547d31543feaca6453a90c21fa0d619ee",
+      "bytes": 466,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P36_summary.json",
+      "git_blob_sha": "ba2b270f20b7e4e4498cbf7d09f148841f5627e3",
+      "bytes": 542,
+      "candidate_class": "validation_summary",
+      "preview": null
+    },
+    {
+      "path": "validation/RAI_GSE_P37_summary.json",
+      "git_blob_sha": "9e902b41d8908ed5a63586d04bdd7e17f052f88b",
+      "bytes": 624,
+      "candidate_class": "validation_summary",
+      "preview": null
+    }
+  ],
+  "expected_missing": [
+    {
+      "path": "validation/RAI_GSE_P02.json",
+      "summary_path": "validation/RAI_GSE_P02_summary.json"
+    },
+    {
+      "path": "validation/RAI_GSE_P30_full.json",
+      "summary_path": "validation/RAI_GSE_P30_summary.json"
+    }
+  ]
+}

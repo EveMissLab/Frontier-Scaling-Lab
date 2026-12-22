@@ -1,0 +1,364 @@
+---
+import { readPaper } from '../lib/reader-source.mjs';
+import { paperOptional, seriesMetaFor } from '../lib/reader-catalog.mjs';
+import { translationFor } from '../lib/translation-catalog.mjs';
+import { readTranslation } from '../lib/translation-source.mjs';
+import { renderPaper } from '../lib/paper-renderer.mjs';
+import { canonicalFor, hrefFor } from '../lib/site.mjs';
+import { INSTITUTION } from '../data/institution.mjs';
+import { publicationFor, buildBibtex, buildRis, buildJsonLd } from '../lib/publication-standards.mjs';
+
+const { lang, route } = Astro.props;
+const original = readPaper(route.paperId);
+const p = original.paper;
+const pub = publicationFor(p.id);
+const zh = lang === 'zh';
+const candidate = translationFor(p);
+const translated = !zh && candidate?.preview_eligible === true ? readTranslation(p.id, candidate.record.revision) : null;
+const contentLang = translated ? 'en' : 'zh-Hant';
+const title = translated ? translated.record.title : p.original_title;
+const rendered = renderPaper(translated ? translated.text : original.text, title);
+const viewState = zh ? 'original' : candidate?.state ?? 'not_translated';
+const prevPaper = paperOptional(p.prev_id);
+const nextPaper = paperOptional(p.next_id);
+const seriesMeta = seriesMetaFor(p.series);
+
+const canonicalPaperUrl = canonicalFor(route.slug, lang);
+const canonicalZhUrl = canonicalFor(route.slug, 'zh');
+const canonicalRawUrl = 'https://asiright.org' + p.download_url;
+const activeEdition = translated && pub.editions.en ? pub.editions.en : pub.editions.zh;
+const bibtex = buildBibtex(p, pub, { lang, translated, canonicalUrl: canonicalPaperUrl });
+const ris = buildRis(p, pub, { lang, translated, canonicalUrl: canonicalPaperUrl });
+const jsonLd = buildJsonLd(p, pub, { lang, translated, canonicalUrl: canonicalPaperUrl, canonicalZhUrl });
+const authorDisplay = pub.identity.authors.map(a => a.name).join(', ');
+const ps04StatusLabel = (v) => zh ? ({
+  unknown: '未知',
+  not_applicable: '不適用',
+  not_started: '尚未開始',
+  in_progress: '進行中',
+  completed: '已完成',
+}[v] || v) : v;
+
+const t = zh ? {
+  preview: `${p.series} · 專著閱讀室 · ${pub.standard}`,
+  notice: candidate?.preview_eligible
+    ? '本頁為正式繁體中文原稿；英文另有 AI 協作譯文初稿（尚未獨立語義審查）。'
+    : '本頁直接由 Frontier Scaling Lab 固定 Git 原稿即時渲染，保留完整 LaTeX 原始下載與 SHA-256 指紋。',
+  download: '下載原始 .md',
+  copyRaw: '複製 Raw 網址（給 AI 讀）',
+  copyBib: '複製 BibTeX',
+  copyRis: '複製 RIS',
+  copiedRaw: '✓ 已複製 Raw Markdown 網址（可直接貼給 AI 閱讀）',
+  copiedBib: '✓ 已複製 BibTeX 學術引用格式（EML-PS PS-07）',
+  copiedRis: '✓ 已複製 RIS 學術引用格式（EML-PS PS-07）',
+  citeTitle: '學術引用格式（BibTeX / RIS）',
+  source: 'GitHub 原稿',
+  back: '返回研究文庫',
+  toc: '章節目錄',
+  identity: 'EML-PS 出版治理與指紋',
+  version: '版本',
+  date: '日期',
+  size: '原始位元組',
+  license: '授權參照',
+  status: '研究定位與證據邊界',
+  licenseNote: 'Apache-2.0 倉庫授權參照；第三方材料權利不因本網站顯示而變更。',
+  math: '公式以原生 MathML 渲染供閱讀，下載原稿保留完整 LaTeX 原始碼。',
+  prevLabel: '← 同系列上一篇',
+  nextLabel: '同系列下一篇 →',
+  backSeries: '同系列全部論文',
+} : {
+  preview: `${p.series} · MONOGRAPH READING ROOM · ${pub.standard}`,
+  notice: translated
+    ? (viewState === 'reviewed'
+        ? 'English translation review recorded; canonical source remains Traditional Chinese.'
+        : 'AI-assisted English translation draft. Not independently reviewed for semantic fidelity; not the canonical source or a production publication.')
+    : 'Canonical Traditional Chinese manuscript from Frontier Scaling Lab. Verbatim UTF-8 Markdown download and native MathML equations are provided below.',
+  download: 'Download raw .md',
+  copyRaw: 'Copy raw URL (AI)',
+  copyBib: 'Copy BibTeX',
+  copyRis: 'Copy RIS',
+  copiedRaw: '✓ Copied raw Markdown URL (ready for AI agents / translators)',
+  copiedBib: '✓ Copied BibTeX citation (EML-PS PS-07)',
+  copiedRis: '✓ Copied RIS citation (EML-PS PS-07)',
+  citeTitle: 'Citations (BibTeX / RIS)',
+  source: 'GitHub source',
+  back: 'Library index',
+  toc: 'Contents',
+  identity: 'EML-PS Governance & Provenance',
+  version: 'Version',
+  date: 'Date',
+  size: 'Original bytes',
+  license: 'License reference',
+  status: 'Research scope & evidence boundaries',
+  licenseNote: 'Repository Apache-2.0 reference only; third-party rights are unchanged.',
+  math: 'Equations are rendered in native MathML for reading; the download preserves exact LaTeX source.',
+  prevLabel: '← Previous in series',
+  nextLabel: 'Next in series →',
+  backSeries: 'All papers in series',
+};
+---
+<section class="page-heading">
+  <div class="container-site">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge-series">{p.series}</span>
+        <span class="kicker">{t.preview}</span>
+      </div>
+      <span class="status status-accent" data-translation-status={viewState}>
+        {zh ? '繁中正式原稿' : translated ? 'EN · ' + viewState : 'ZH Original · ' + viewState}
+      </span>
+    </div>
+
+    <h1 lang={contentLang}>{title}</h1>
+    {translated && <p class="lead" lang="zh-Hant">{p.original_title}</p>}
+    {!zh && !translated && <p class="lead">{p.navigation_title_en} <span class="status">EN Navigation Title</span></p>}
+
+    <dl class="masthead-strip" aria-label={zh ? '出版表頭摘要' : 'Publication masthead summary'}>
+      <div class="masthead-cell">
+        <dt>{zh ? '主要作者（PS-01）' : 'Primary Author (PS-01)'}</dt>
+        <dd><strong>{authorDisplay}</strong> · {zh ? '本人確認' : 'self-confirmed'}</dd>
+      </div>
+      <div class="masthead-cell">
+        <dt>{zh ? 'AI 研究協作' : 'AI Collaboration'}</dt>
+        <dd>{pub.identity.research_collaboration_declared || (zh ? 'ChatGPT / GPT-6.2(6.3) / Aletheia' : 'ChatGPT / GPT-6.2(6.3) / Aletheia')}</dd>
+      </div>
+      <div class="masthead-cell">
+        <dt>{zh ? '版本・日期・規模' : 'Version · Date · Scale'}</dt>
+        <dd>{p.version} · {p.date} · {rendered.math.length} {zh ? '公式' : 'eqs'} / {rendered.headings.length} {zh ? '章節' : 'secs'}</dd>
+      </div>
+      <div class="masthead-cell">
+        <dt>{zh ? '證據位階（PS-04）' : 'Evidence Tier (PS-04)'}</dt>
+        <dd>{pub.review_axes.evidence_tiers.join(' / ')} · {zh ? '外部審查：尚未開始' : 'Peer review: not_started'}</dd>
+      </div>
+    </dl>
+
+    <p style="font-size:.88rem;color:var(--muted)">{t.notice}</p>
+
+    <div class="actions">
+      {candidate?.preview_eligible && (
+        <a class="btn primary" href={hrefFor(route.slug, zh ? 'en' : 'zh')}>
+          {zh ? '閱讀英文譯文初稿' : 'Read Chinese original'}
+        </a>
+      )}
+      <a class="btn" href={p.download_url} download={p.id + '.md'}>{t.download}</a>
+      {candidate?.preview_eligible && (
+        <a class="btn" href={candidate.record.download_url} download={candidate.record.id + '.md'}>
+          {zh ? '下載英文 .md' : 'Download EN .md'}
+        </a>
+      )}
+      <button type="button" class="btn btn-sm" id="btnCopyBib" data-copy-text={bibtex} data-copied-msg={t.copiedBib}>{t.copyBib}</button>
+      <button type="button" class="btn btn-sm" id="btnCopyRis" data-copy-text={ris} data-copied-msg={t.copiedRis}>{t.copyRis}</button>
+      <button type="button" class="btn btn-sm" id="btnCopyRaw" data-copy-text={canonicalRawUrl} data-copied-msg={t.copiedRaw}>{t.copyRaw}</button>
+      <a class="btn btn-sm" href={p.source_url}>{t.source}</a>
+      {seriesMeta && <a class="btn btn-sm" href={hrefFor('research', lang) + '#' + seriesMeta.id}>{t.backSeries}</a>}
+      <a class="btn btn-sm" href={hrefFor('research', lang)}>{t.back}</a>
+    </div>
+    <p class="copy-feedback" id="readerCopyFeedback" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="container-site reader-layout">
+  <aside class="reader-sidebar">
+    {rendered.headings.length > 0 && (
+      <section class="research-card reader-toc-card">
+        <h2>{t.toc}</h2>
+        <ol class="reader-toc" id="readerTocList" lang={contentLang}>
+          {rendered.headings.map(h => (
+            <li class={h.level >= 3 ? 'toc-sub' : undefined}>
+              <a href={'#' + h.id} data-toc-link={h.id}>{h.title}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <details class="research-card reader-meta">
+      <summary class="reader-meta-summary">{t.citeTitle}</summary>
+      <p style="font-size:.75rem;margin:.5rem 0 .2rem;color:var(--muted)">BibTeX (PS-07)</p>
+      <pre class="cite-box">{bibtex}</pre>
+      <p style="font-size:.75rem;margin:.6rem 0 .2rem;color:var(--muted)">RIS (PS-07)</p>
+      <pre class="cite-box">{ris}</pre>
+    </details>
+
+    <details class="research-card reader-meta" open={!rendered.headings.length}>
+      <summary class="reader-meta-summary">{t.identity}</summary>
+      <dl>
+        <dt>{zh ? '主要作者（PS-01）' : 'Primary Author (PS-01)'}</dt><dd>{authorDisplay} · {zh ? `本人確認（${pub.identity.author_confirmation.reviewed_on}，非獨立第三方審查）` : `self-confirmed (${pub.identity.author_confirmation.reviewed_on}; not independent third-party review)`}</dd>
+        <dt>{zh ? '原稿原始署名' : 'Original Source Byline'}</dt><dd>{pub.identity.original_byline ?? (zh ? '原稿表頭未記載（依 PS-09 保留空缺並以旁掛紀錄確認）' : 'Unstated in source header (preserved empty per PS-09; confirmed in sidecar ledger)')}</dd>
+        <dt>{zh ? 'AI 研究協作（PS-01）' : 'AI Research Collaboration (PS-01)'}</dt><dd>{pub.identity.research_collaboration_display}</dd>
+        <dt>{zh ? '所屬法人 / 研究品牌' : 'Legal Entity / Brand'}</dt><dd>{zh ? `${INSTITUTION.legal_entity_zh}（${INSTITUTION.legal_entity_en}）· ${INSTITUTION.research_brand}` : `${INSTITUTION.legal_entity_en} (${INSTITUTION.legal_entity_zh}) · ${INSTITUTION.research_brand}`}</dd>
+        <dt>{zh ? '研究計畫 / 平台' : 'Program / Platform'}</dt><dd>{INSTITUTION.research_program} · {INSTITUTION.platform}</dd>
+        <dt>{zh ? '出版規範（EML-PS）' : 'Publication Standard'}</dt><dd>{pub.standard} · {pub.manuscript_type} · {pub.review_axes.status}</dd>
+        <dt>Document ID (PS-02)</dt><dd><code>{pub.document_id}</code></dd>
+        <dt>Edition ID (PS-02)</dt><dd><code>{activeEdition.edition_id}</code></dd>
+        <dt>Snapshot ID (PS-02)</dt><dd><code>{activeEdition.snapshot_id}</code></dd>
+        <dt>{t.version}</dt><dd>{p.version}</dd>
+        <dt>{t.date}</dt><dd>{p.date}</dd>
+        <dt>{t.size}</dt><dd>{p.bytes.toLocaleString('en-US')} bytes</dd>
+        <dt>SHA-256</dt><dd><code>{p.source_sha256}</code></dd>
+        <dt>Git blob</dt><dd><code>{p.git_blob_sha}</code></dd>
+        <dt>Git commit</dt><dd><code>{p.source_commit}</code></dd>
+        <dt>{zh ? '三條審查軸（PS-03/04）' : 'Review Axes (PS-03/04)'}</dt><dd>{zh ? `外部同儕審查：${ps04StatusLabel(pub.review_axes.external_peer_review)}｜形式驗證：${ps04StatusLabel(pub.review_axes.formal_verification)}｜實證驗證：${ps04StatusLabel(pub.review_axes.empirical_validation)}` : `external_peer_review: ${pub.review_axes.external_peer_review} | formal_verification: ${pub.review_axes.formal_verification} | empirical_validation: ${pub.review_axes.empirical_validation}`}</dd>
+        <dt>{zh ? '權利審查（PS-06）' : 'Rights Review (PS-06)'}</dt><dd>rights_review: {pub.rights.rights_review} · publish: {String(pub.rights.publish)}</dd>
+        <dt>{t.license}</dt><dd><a href={'https://github.com/' + p.source_repo + '/blob/' + p.source_commit + '/LICENSE'}>Apache-2.0</a> · <a href={'https://github.com/' + p.source_repo + '/blob/' + p.source_commit + '/NOTICE'}>NOTICE</a></dd>
+      </dl>
+      <p style="margin-top:.6rem">{t.licenseNote}</p>
+      <div style="margin-top:.5rem;display:flex;gap:.75rem;flex-wrap:wrap;font-size:.8rem">
+        <a href={hrefFor('archive', lang) + '#' + p.id + '-original'}>{zh ? '原稿典藏紀錄' : 'Archive record'}</a>
+      </div>
+    </details>
+
+    {candidate && (
+      <details class="research-card reader-meta" id="translation-provenance" open={!zh}>
+        <summary class="reader-meta-summary">{zh ? '譯文來源與一致性（PS-05）' : 'Translation provenance (PS-05)'}</summary>
+        <dl>
+          <dt>{zh ? '譯文版本' : 'Translation revision'}</dt><dd>{candidate.record.id}</dd>
+          <dt>{zh ? '來源快照狀態' : 'Source status'}</dt><dd>{candidate.source_current ? 'current' : 'outdated'} ({String(candidate.source_current)})</dd>
+          <dt>{zh ? '譯稿語義複核' : 'Translation review'}</dt><dd>{candidate.state === 'reviewed' ? 'verified' : 'pending'} ({candidate.state})</dd>
+          {pub.editions.en && <><dt>translation_of</dt><dd><code>{pub.editions.en.translation_of.snapshot_id}</code></dd></>}
+          <dt>Translation SHA-256</dt><dd><code>{candidate.record.translation.sha256}</code></dd>
+          <dt>{zh ? '譯文製作' : 'Translator'}</dt><dd>{candidate.record.translation.author}</dd>
+          <dt>{zh ? '建立日期' : 'Translation date'}</dt><dd>{candidate.record.translation.created_on}</dd>
+        </dl>
+        <p style="margin-top:.5rem">{zh ? '結構驗證不代表語義審查；原稿為正式來源。' : 'Structural verification does not imply semantic review; the original remains authoritative.'}</p>
+        <a href="/translations/index.json">{zh ? '機器可讀譯文登錄' : 'Machine-readable translation registry'}</a>
+      </details>
+    )}
+  </aside>
+
+  <div class="reader-main">
+    <section class="reader-boundary-note">
+      <p class="kicker">{t.status}</p>
+      <p lang="zh-Hant">{p.source_status}</p>
+      {!zh && <p>{p.status_en}</p>}
+      <p class="boundary-sub">
+        {zh
+          ? `EML-PS 證據位階（PS-04）：${pub.review_axes.evidence_tiers.join(' / ')} · 外部同儕審查：${ps04StatusLabel(pub.review_axes.external_peer_review)} · 形式驗證：${ps04StatusLabel(pub.review_axes.formal_verification)} · 實證驗證：${ps04StatusLabel(pub.review_axes.empirical_validation)} · ${t.math}`
+          : `${pub.review_axes.evidence_note} ${t.math}`}
+      </p>
+    </section>
+
+    <article
+      lang={contentLang}
+      class="reader-article"
+      data-paper-id={p.id}
+      data-content-state={viewState}
+      data-translation-revision={translated?.record.id ?? undefined}
+      data-inline-math={rendered.inlineCount}
+      data-display-math={rendered.displayCount}
+    >
+      <div class="reader-prose-inner" set:html={rendered.html} />
+    </article>
+
+    {(prevPaper || nextPaper) && (
+      <nav class="series-pager" aria-label={zh ? '同系列上下篇導覽' : 'Series navigation'}>
+        {prevPaper ? (
+          <a class="research-card pager-card" href={hrefFor('papers/' + prevPaper.id, lang)}>
+            <span class="kicker">{t.prevLabel}</span>
+            <strong>{zh ? prevPaper.original_title : prevPaper.navigation_title_en}</strong>
+          </a>
+        ) : <div />}
+        {nextPaper ? (
+          <a class="research-card pager-card pager-next" href={hrefFor('papers/' + nextPaper.id, lang)}>
+            <span class="kicker">{t.nextLabel}</span>
+            <strong>{zh ? nextPaper.original_title : nextPaper.navigation_title_en}</strong>
+          </a>
+        ) : <div />}
+      </nav>
+    )}
+  </div>
+</div>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<script>
+  const fb = document.getElementById('readerCopyFeedback');
+  function wireCopy(id: string) {
+    const btn = document.getElementById(id) as HTMLButtonElement | null;
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      const msg = btn.dataset.copiedMsg || 'Copied';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (fb) fb.textContent = msg;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        if (fb) fb.textContent = msg;
+      }
+      setTimeout(() => {
+        if (fb && fb.textContent === msg) fb.textContent = '';
+      }, 4000);
+    });
+  }
+  wireCopy('btnCopyBib');
+  wireCopy('btnCopyRis');
+  wireCopy('btnCopyRaw');
+
+  // Calm active-section highlight in sticky TOC
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const linkById = new Map(tocLinks.map(a => [a.dataset.tocLink || '', a]));
+    const headings = tocLinks.map(a => document.getElementById(a.dataset.tocLink || '')).filter(Boolean) as HTMLElement[];
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          for (const a of tocLinks) a.classList.remove('toc-active');
+          linkById.get(entry.target.id)?.classList.add('toc-active');
+          break;
+        }
+      }
+    }, { rootMargin: '-18% 0px -72% 0px' });
+    for (const h of headings) obs.observe(h);
+  }
+</script>
+
+<style>
+.reader-layout{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:2rem;padding:2rem 0;align-items:start}
+.reader-sidebar{position:sticky;top:5.4rem;max-height:calc(100vh - 6.4rem);overflow-y:auto;min-width:0;display:grid;gap:.85rem;padding-right:.2rem}
+.reader-main{min-width:0;display:grid;gap:1.25rem}
+.reader-sidebar h2{font-size:.98rem;margin-bottom:.25rem}
+.reader-toc{list-style:none;padding-left:0;margin:0;font-size:.84rem;border-left:1px solid var(--line)}
+.reader-toc li{margin-top:.32rem;line-height:1.42}
+.reader-toc li.toc-sub{padding-left:.7rem;font-size:.79rem;opacity:.9}
+.reader-toc a{display:block;padding:.12rem 0 .12rem .75rem;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--muted)}
+.reader-toc a:hover{color:var(--navy);border-left-color:var(--line-strong)}
+.reader-toc a.toc-active{color:var(--primary);font-weight:600;border-left-color:var(--primary)}
+.reader-meta-summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:.88rem;letter-spacing:.01em}
+.reader-meta dt{font:600 .7rem/1.35 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:.6rem}
+.reader-meta dd{margin:.12rem 0 0;overflow-wrap:anywhere;font-size:.79rem;color:var(--ink)}
+.reader-boundary-note{padding:.95rem 1.2rem;border-left:3px solid var(--primary);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:.38rem;font-size:.88rem}
+.boundary-sub{font-size:.8rem;color:var(--muted)}
+.reader-article{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--line-strong);border-radius:var(--radius);padding:clamp(1.5rem,3.6vw,3rem) clamp(1.3rem,4vw,3.4rem);min-width:0;line-height:1.88}
+.reader-prose-inner{max-width:70ch;margin-inline:auto}
+.reader-article :global(h2),.reader-article :global(h3),.reader-article :global(h4){margin:2rem 0 .75rem;scroll-margin-top:6.8rem}
+.reader-article :global(h2){font-size:clamp(1.28rem,2.4vw,1.65rem);padding-bottom:.38rem;border-bottom:1px solid var(--line)}
+.reader-article :global(p){margin:.92rem 0;font-size:1.01rem}
+.reader-article :global(blockquote){margin:1.1rem 0;padding:.8rem 1.15rem;border-left:2px solid var(--primary);background:var(--paper);color:var(--muted);font-size:.94rem}
+.reader-article :global(ul),.reader-article :global(ol){padding-left:1.65rem;margin:.85rem 0;list-style:revert}
+.reader-article :global(pre){white-space:pre;overflow:auto;max-width:100%;background:var(--paper-deep);padding:1rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.82rem}
+.reader-article :global(code){font-family:var(--mono);font-size:.87em}
+.reader-article :global(table){display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.86rem;margin:1.15rem 0;border-top:2px solid var(--line-strong);border-bottom:2px solid var(--line-strong)}
+.reader-article :global(th),.reader-article :global(td){border-bottom:1px solid var(--line);padding:.55rem .7rem;min-width:5rem;vertical-align:top;text-align:left}
+.reader-article :global(th){background:var(--paper);font-family:var(--mono);font-size:.76rem;letter-spacing:.03em;color:var(--navy);border-bottom:1px solid var(--line-strong)}
+.reader-article :global(.reader-math-block){overflow-x:auto;max-width:100%;padding:.85rem .75rem;margin:.75rem 0;background:var(--paper);border-left:2px solid var(--line);text-align:center;overflow-wrap:normal}
+.reader-article :global(.reader-math-inline){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;overflow-wrap:normal}
+.reader-article :global(math){font-size:1.04em}
+.series-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:.5rem}
+.series-pager > .pager-card{border:0;border-radius:0}
+.pager-card{gap:.35rem}
+.pager-card strong{font-family:var(--serif);font-size:1rem;line-height:1.4;color:var(--navy)}
+.pager-next{text-align:right}
+@media(max-width:900px){
+  .reader-layout{grid-template-columns:minmax(0,1fr)}
+  .reader-sidebar{position:static;max-height:none;overflow:visible}
+  .series-pager{grid-template-columns:minmax(0,1fr)}
+  .pager-next{text-align:left}
+}
+</style>

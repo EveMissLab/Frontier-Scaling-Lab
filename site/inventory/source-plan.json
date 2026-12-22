@@ -1,0 +1,1274 @@
+{
+  "schema_version": "1.0.0",
+  "inventory_id": "asiright-fsl-initial-2026-12-14",
+  "source_repo": "EveMissLab/Frontier-Scaling-Lab",
+  "source_commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+  "source_tree": "13fc0bc96c28cb89de92a19e5b0d5b3a973943d2",
+  "scope": "all tracked .md blobs under docs/ at fixed source commit, including supporting documents; no cross-repository imports",
+  "selection_status": "candidate_inventory_not_publication_approval",
+  "license_reference": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "ff9ad4530f5716304e042cbac72cecd7c40f0e0e",
+      "bytes": 11359
+    },
+    {
+      "path": "NOTICE",
+      "git_blob_sha": "1a7b1399d3a72234d79dc4bfade6f56d4c074d30",
+      "bytes": 495
+    }
+  ],
+  "entries": [
+    {
+      "id": "fsl-adaptive-research",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/ADAPTIVE_RESEARCH_v0.2.md",
+      "git_blob_sha": "3f528f48464d356a67358e74f6da4491648cdee3",
+      "bytes": 9659
+    },
+    {
+      "id": "fsl-ai-connectivity-infrastructure-continuity",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AI_CONNECTIVITY_INFRASTRUCTURE_CONTINUITY_v0.16.md",
+      "git_blob_sha": "32ae45de730f39e84b98d444cdef1b90cc0be917",
+      "bytes": 11416
+    },
+    {
+      "id": "fsl-ai-documented-direction-divergence",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AI_DOCUMENTED_DIRECTION_DIVERGENCE_v0.12.md",
+      "git_blob_sha": "6921ba24bcd35d72df40caf8f91d43aef1c33e70",
+      "bytes": 15467
+    },
+    {
+      "id": "fsl-ai-network-orbital-compute-narrative",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AI_NETWORK_ORBITAL_COMPUTE_NARRATIVE_v0.15.md",
+      "git_blob_sha": "83d7dd20ba1c015a00d39333efdc0f1d552627ea",
+      "bytes": 8203
+    },
+    {
+      "id": "fsl-ai-physical-manufacturing-quality-frontier",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AI_PHYSICAL_MANUFACTURING_QUALITY_FRONTIER_v0.20.md",
+      "git_blob_sha": "124f06b0fc0c36ba87c6b280ef2d02a9a6e6add9",
+      "bytes": 14892
+    },
+    {
+      "id": "fsl-ai-public-narratives-intent-reversibility",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AI_PUBLIC_NARRATIVES_INTENT_REVERSIBILITY_v0.10.md",
+      "git_blob_sha": "9e92ce7ea4ac718023ea71f62c822ca921011d34",
+      "bytes": 14882
+    },
+    {
+      "id": "fsl-ai-substitution-spectrum-observatory",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AI_SUBSTITUTION_SPECTRUM_OBSERVATORY_v0.21.md",
+      "git_blob_sha": "b88a5145758f514afcd44064c32fea75297c6912",
+      "bytes": 8959
+    },
+    {
+      "id": "fsl-asi-possibility-and-observational-asymmetry",
+      "series": "FSL",
+      "domain_candidate": "ontology",
+      "kind": "research_candidate",
+      "path": "docs/ASI_POSSIBILITY_AND_OBSERVATIONAL_ASYMMETRY_v0.1_2026-12-14.md",
+      "git_blob_sha": "3df09f298a930dca137cb38a6d01401dd98e505e",
+      "bytes": 15246
+    },
+    {
+      "id": "fsl-autonomy-access-and-cost",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/AUTONOMY_ACCESS_AND_COST_v0.8.1.md",
+      "git_blob_sha": "dd2a4ffb6052e4046d0b692667e9c8a5dac9b620",
+      "bytes": 7871
+    },
+    {
+      "id": "fsl-blind-dynamic-goal-adaptation",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/BLIND_DYNAMIC_GOAL_ADAPTATION_v0.8.md",
+      "git_blob_sha": "d91f3279fc4347807b03a23620665b2ddb33c6d3",
+      "bytes": 16610
+    },
+    {
+      "id": "fsl-civilizational-general-agent-capabilities",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/CIVILIZATIONAL_GENERAL_AGENT_CAPABILITIES_v0.13.md",
+      "git_blob_sha": "3ca2b5261b37117b7c377e0af3cf09672e286e4e",
+      "bytes": 12399
+    },
+    {
+      "id": "fsl-cognitive-substrate-and-relative-divinity",
+      "series": "FSL",
+      "domain_candidate": "ontology",
+      "kind": "research_candidate",
+      "path": "docs/COGNITIVE_SUBSTRATE_AND_RELATIVE_DIVINITY_v0.1_2026-12-14.md",
+      "git_blob_sha": "c498fe46ee47a2006ce3b353eb36a50ff40fdb1d",
+      "bytes": 9543
+    },
+    {
+      "id": "fsl-counterfactual-civilizational-capability-time",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/COUNTERFACTUAL_CIVILIZATIONAL_CAPABILITY_TIME_v0.14.md",
+      "git_blob_sha": "fbe7864cd48cbfa9f4bc05667f1d648acbfac0fa",
+      "bytes": 9787
+    },
+    {
+      "id": "support-docs-database",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "support",
+      "path": "docs/DATABASE.md",
+      "git_blob_sha": "35b58c40ebd5338f9b7e9b906462cb7b436d4afe",
+      "bytes": 4708
+    },
+    {
+      "id": "fsl-datacenter-legal-regulatory-feasibility",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/DATACENTER_LEGAL_REGULATORY_FEASIBILITY_v0.18.md",
+      "git_blob_sha": "f2b497536c18758798806b4acbfb1397885d2bcf",
+      "bytes": 9830
+    },
+    {
+      "id": "fsl-effective-task-purchasing-power",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/EFFECTIVE_TASK_PURCHASING_POWER_v0.8.2.md",
+      "git_blob_sha": "8dade9101c923800c78b77a031f4cf186e7d2db7",
+      "bytes": 13421
+    },
+    {
+      "id": "fsl-functional-frontier",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/FUNCTIONAL_FRONTIER_v0.6.md",
+      "git_blob_sha": "4cccd66b987701249044b697447ec9de4cdecf00",
+      "bytes": 14286
+    },
+    {
+      "id": "fsl-functional-observatory",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/FUNCTIONAL_OBSERVATORY_v0.7.md",
+      "git_blob_sha": "9c6152de5e74d295cbc6727fc07e92c60d973cd9",
+      "bytes": 8344
+    },
+    {
+      "id": "fsl-geopolitical-frontier-cost-participation",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/GEOPOLITICAL_FRONTIER_COST_PARTICIPATION_v0.19.md",
+      "git_blob_sha": "4561b043fcb8ab946507731b4b639e0cb6eb46bc",
+      "bytes": 15537
+    },
+    {
+      "id": "fsl-heterogeneous-coupling-acceleration-observatory",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/HETEROGENEOUS_COUPLING_ACCELERATION_OBSERVATORY_v0.23.md",
+      "git_blob_sha": "bc8db6633a804c80ea7e7bd659eb08db03cd814d",
+      "bytes": 11423
+    },
+    {
+      "id": "fsl-historical-ai-market-and-research-evidence",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/HISTORICAL_AI_MARKET_AND_RESEARCH_EVIDENCE_v0.9.md",
+      "git_blob_sha": "39d2acb1bf60be6c87d278f62b72572884538487",
+      "bytes": 12041
+    },
+    {
+      "id": "fsl-knowledge-interpretation-frontier",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/KNOWLEDGE_INTERPRETATION_FRONTIER_v0.22.md",
+      "git_blob_sha": "17c27aa1dd9ff595ab303dba3368ca44af71e428",
+      "bytes": 9726
+    },
+    {
+      "id": "fsl-longitudinal-measurement",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/LONGITUDINAL_MEASUREMENT_v0.4.md",
+      "git_blob_sha": "a5f40473b99fa17ada5e52af90dfc27e53fdcc5e",
+      "bytes": 9985
+    },
+    {
+      "id": "fsl-measurement-protocol",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/MEASUREMENT_PROTOCOL_v0.5.md",
+      "git_blob_sha": "46f7c4a75d946a0bc61909e22286628efbc7887f",
+      "bytes": 11513
+    },
+    {
+      "id": "fsl-narrative-drift-intention-reality-replay",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/NARRATIVE_DRIFT_INTENTION_REALITY_REPLAY_v0.11.md",
+      "git_blob_sha": "bec4da31f445f4c46d409c49079d53bcb2833042",
+      "bytes": 16655
+    },
+    {
+      "id": "fsl-public-evidence",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/PUBLIC_EVIDENCE_v0.3.md",
+      "git_blob_sha": "0cf9723fe3af8dc20a7d42507e29013b9063b88c",
+      "bytes": 12949
+    },
+    {
+      "id": "fsl-reflexive-research-autonomy-observatory",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/REFLEXIVE_RESEARCH_AUTONOMY_OBSERVATORY_v0.25.md",
+      "git_blob_sha": "ec50929528fb13416e9f600f338e69509fee0301",
+      "bytes": 13766
+    },
+    {
+      "id": "support-docs-research",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "support",
+      "path": "docs/RESEARCH.md",
+      "git_blob_sha": "5e610920fa171ecd39dc8d40bfddbbf37cef35c4",
+      "bytes": 4576
+    },
+    {
+      "id": "fsl-residual-scarcity-distribution-observatory",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/RESIDUAL_SCARCITY_DISTRIBUTION_OBSERVATORY_v0.24.md",
+      "git_blob_sha": "d353cc8ee2943179b32eb9852ab49f626bc113ce",
+      "bytes": 14186
+    },
+    {
+      "id": "fsl-systemic-ai-singularity-canonical-bridge",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/SYSTEMIC_AI_SINGULARITY_CANONICAL_BRIDGE_v0.17.md",
+      "git_blob_sha": "0b5cee8ac9236fe7aa8833ae779da98408adcfa9",
+      "bytes": 9604
+    },
+    {
+      "id": "fsl-temporal-vintage-and-access",
+      "series": "FSL",
+      "domain_candidate": "frontier-observatory",
+      "kind": "research_candidate",
+      "path": "docs/TEMPORAL_VINTAGE_AND_ACCESS_v0.8.3.md",
+      "git_blob_sha": "85d2041a50827ac6c9044662b83e39d57e4ba4d5",
+      "bytes": 10451
+    },
+    {
+      "id": "astt-01",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_01_Reliability_Transition_v1.0_2026-11-24.md",
+      "git_blob_sha": "deb4f8b369dfedbdba6e3d171a811381b4d20675",
+      "bytes": 39588
+    },
+    {
+      "id": "astt-02",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_02_Mathematical_Disenchantment_v1.0_2026-11-24.md",
+      "git_blob_sha": "8d859f1a25c45b60c0306082674115d12f945ee2",
+      "bytes": 42570
+    },
+    {
+      "id": "astt-03",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_03_Oracle_Interpretation_Layer_v1.0_2026-11-24.md",
+      "git_blob_sha": "7135bd5bc90bf2b460a0772d8b090e9df0cc652e",
+      "bytes": 44880
+    },
+    {
+      "id": "astt-04",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_04_Substitution_Priority_Inversion_v1.0_2026-11-24.md",
+      "git_blob_sha": "f4577269b108c72b0fe61110b2c1a1d5c9494efd",
+      "bytes": 60759
+    },
+    {
+      "id": "astt-05",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_05_Substitution_Is_Not_Layoff_v1.0_2026-11-24.md",
+      "git_blob_sha": "8f976bac6c608df9c1021f21024f5697c7d60f05",
+      "bytes": 49727
+    },
+    {
+      "id": "astt-06",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_06_Digital_to_Physical_Substitution_v1.0_2026-11-24.md",
+      "git_blob_sha": "17c41f654c5d2cd5090bf559a43b51144220f480",
+      "bytes": 56314
+    },
+    {
+      "id": "astt-07",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_07_Substitution_Epoch_Topology_v1.0_2026-11-24.md",
+      "git_blob_sha": "46b0a19a2a196d37b35e774a0f2ee5f60e519f30",
+      "bytes": 57311
+    },
+    {
+      "id": "astt-08",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_08_Cross_Domain_Acceleration_v1.0_2026-11-24.md",
+      "git_blob_sha": "10539f0f45a03ea746266780d3c072733867b3d0",
+      "bytes": 57154
+    },
+    {
+      "id": "astt-09",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_09_Civilizational_Absorption_and_Transition_Gaps_v1.0_2026-11-24.md",
+      "git_blob_sha": "12f045e26c1dc3edd772dfc7d515b090ba17e1e6",
+      "bytes": 57794
+    },
+    {
+      "id": "astt-10",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_10_Residual_Scarcity_Leverage_v1.0_2026-11-24.md",
+      "git_blob_sha": "7c7ea2082c00a6f1189aa205bc594d3d5cbbf263",
+      "bytes": 64302
+    },
+    {
+      "id": "astt-11",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_11_Intelligence_Abundance_and_Income_Fracture_v1.0_2026-11-24.md",
+      "git_blob_sha": "65e95bef353cd84bf3d708b2a6898bbd9f6d6d79",
+      "bytes": 60444
+    },
+    {
+      "id": "astt-12",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_12_Transitional_Civilization_Institutions_v1.0_2026-11-24.md",
+      "git_blob_sha": "3b7d2fbfb3c67ab076f5aa3b463217a22cd80352",
+      "bytes": 62170
+    },
+    {
+      "id": "astt-ex01",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_EX01_The_Replaceable_Theorist_v1.0_2026-11-24.md",
+      "git_blob_sha": "49079c295c88aea1ee45f7b40164594932bb53e5",
+      "bytes": 53666
+    },
+    {
+      "id": "astt-ex02",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/astt/ASTT_EX02_AI_Supplier_Paradox_Rights_and_Institutional_Games_v0.1_2026-11-25.md",
+      "git_blob_sha": "447116f8ff329a5d3bd2223b1a480ce80f329217",
+      "bytes": 40801
+    },
+    {
+      "id": "support-docs-astt-astt-series-master-plan",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "support",
+      "path": "docs/astt/ASTT_Series_Master_Plan_v0.1_2026-11-24.md",
+      "git_blob_sha": "5df10d685de70f79efaf2e74f8c42fe84e0dd754",
+      "bytes": 9923
+    },
+    {
+      "id": "support-docs-astt-readme",
+      "series": "ASTT",
+      "domain_candidate": "civilization",
+      "kind": "support",
+      "path": "docs/astt/README.md",
+      "git_blob_sha": "8ca2dcd9fcfa40bfdb08c0320c4ccdf9407543b7",
+      "bytes": 2972
+    },
+    {
+      "id": "das-arl-01",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_01_Deep_Attention_Spectrum_Foundations_2026-11-09.md",
+      "git_blob_sha": "bb355a8a3b01db0dac6fd3b65ebfa6ea9d8fd267",
+      "bytes": 27824
+    },
+    {
+      "id": "das-arl-02",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_02_Formal_Structure_Dynamic_Control_2026-11-09.md",
+      "git_blob_sha": "537714ce026248432d6da13ab97cb41663cfaff9",
+      "bytes": 42934
+    },
+    {
+      "id": "das-arl-03",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_03_Intra_Domain_Cross_Domain_Hybrid_Expert_Routing_2026-11-09.md",
+      "git_blob_sha": "6e4f38bbbb118ac5cc2ed8dd9d1bcb1fd4202a6c",
+      "bytes": 42899
+    },
+    {
+      "id": "das-arl-04",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_04_Learning_Methodology_Gradient_Adaptation_2026-11-09.md",
+      "git_blob_sha": "d0f2182fc3897677217fdc54ee4a148a16aaa6d8",
+      "bytes": 45704
+    },
+    {
+      "id": "das-arl-05",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_05_Learning_Spectrum_Ledger_Representation_Trajectories_Neural_Coupling_2026-11-09.md",
+      "git_blob_sha": "56a709913b5ffe31de51638f442e53870a83bd9d",
+      "bytes": 45203
+    },
+    {
+      "id": "das-arl-06",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_06_Validation_Benefits_Cost_Boundaries_2026-11-09.md",
+      "git_blob_sha": "a4a625bb76e75bdbc7fff910ad39b88dd568c181",
+      "bytes": 48457
+    },
+    {
+      "id": "support-docs-das-arl-das-arl-engineering-rfc-001",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "support",
+      "path": "docs/das_arl/DAS_ARL_ENGINEERING_RFC_001_2026-11-09.md",
+      "git_blob_sha": "c8fd30a4029a6d53ef8a8957513b4ce39866496b",
+      "bytes": 35957
+    },
+    {
+      "id": "das-arl-sup-01",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DAS_ARL_SUP_01_Synthetic_Data_Representational_Remining_2026-11-09.md",
+      "git_blob_sha": "f3f2ae2e90a2f4e1181e10e5430a259f6416714c",
+      "bytes": 30427
+    },
+    {
+      "id": "drc-01",
+      "series": "DRC",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DRC_01_Multiscale_Representation_Field_and_Observer_2026-11-10.md",
+      "git_blob_sha": "bda0ffe3125ccdb3d2a4bca904305f53c215dd8a",
+      "bytes": 12355
+    },
+    {
+      "id": "drc-02",
+      "series": "DRC",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DRC_02_Temporal_Reasoning_Repeated_Answer_Protocol_2026-11-10.md",
+      "git_blob_sha": "6ca24a8135e0b63976d26f60d84a8c90e36c16e2",
+      "bytes": 16215
+    },
+    {
+      "id": "drc-03",
+      "series": "DRC",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DRC_03_Geometric_Identification_and_Evidence_Boundaries_2026-11-10.md",
+      "git_blob_sha": "75f78a747f9174a30112402f0097b0f534ebb11f",
+      "bytes": 14794
+    },
+    {
+      "id": "support-docs-das-arl-drc-series-index",
+      "series": "DRC",
+      "domain_candidate": "substrates",
+      "kind": "support",
+      "path": "docs/das_arl/DRC_SERIES_INDEX_2026-11-10.md",
+      "git_blob_sha": "f49777f20b5f603bdfade434d10a1785e656dd86",
+      "bytes": 3996
+    },
+    {
+      "id": "drc-sup-01",
+      "series": "DRC",
+      "domain_candidate": "substrates",
+      "kind": "research_candidate",
+      "path": "docs/das_arl/DRC_SUP_01_Global_Phase_Space_2026-11-10.md",
+      "git_blob_sha": "1b3122d728e18718d24b82b6930561eb9d7b65d6",
+      "bytes": 16645
+    },
+    {
+      "id": "support-docs-das-arl-readme",
+      "series": "DAS-ARL",
+      "domain_candidate": "substrates",
+      "kind": "support",
+      "path": "docs/das_arl/README.md",
+      "git_blob_sha": "fabd2551fc9e8ded49048876062306a70556553b",
+      "bytes": 6006
+    },
+    {
+      "id": "dcq-oriit-01",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_01_Theory_v0.1_2026-12-03.md",
+      "git_blob_sha": "ff01a507d1f542160af7bba4fe929157074b1032",
+      "bytes": 15483
+    },
+    {
+      "id": "dcq-oriit-02",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_02_Recursive_Depth_and_Improvement_Object_Taxonomy_v0.1_2026-12-03.md",
+      "git_blob_sha": "dfa3c5e8cf7956aca4593a2c2dc93f86a64aa032",
+      "bytes": 19289
+    },
+    {
+      "id": "dcq-oriit-03",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_03_Recursive_Intelligence_Identity_Theory_v0.1_2026-12-03.md",
+      "git_blob_sha": "0deb38161d439d9c34e5f996d9b49d2cb5995693",
+      "bytes": 18670
+    },
+    {
+      "id": "dcq-oriit-04",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_04_Intelligence_Gain_Causal_Decoupling_Theory_v0.1_2026-12-03.md",
+      "git_blob_sha": "9d0a61fea25b90ad8df7e6b7c3bd612f046eced2",
+      "bytes": 21397
+    },
+    {
+      "id": "dcq-oriit-05",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_05_Recursive_Intelligence_Growth_and_Degeneration_Dynamics_v0.1_2026-12-03.md",
+      "git_blob_sha": "9729f1d23bf24aae1834c592a027041c6c8f1cb2",
+      "bytes": 19401
+    },
+    {
+      "id": "dcq-oriit-06",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_06_Recursive_Evaluator_and_Cognitive_Criterion_Evolution_Theory_v0.1_2026-12-03.md",
+      "git_blob_sha": "67614b964ac8a0782a0ecac3227389bd83e56301",
+      "bytes": 19867
+    },
+    {
+      "id": "dcq-oriit-07",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_07_Intelligence_Research_and_Self_Improvement_Asymmetry_Theory_v0.1_2026-12-03.md",
+      "git_blob_sha": "c278852c8d811c8a87150aa001d0dce275e7fba5",
+      "bytes": 20164
+    },
+    {
+      "id": "dcq-oriit-08",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_08_Open_Recursive_Intelligence_Improvement_Unified_Theory_v0.1_2026-12-03.md",
+      "git_blob_sha": "7da26672bfe44d54a3207e0196369e690f214b23",
+      "bytes": 23591
+    },
+    {
+      "id": "dcq-oriit-09",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_09_Frontier_AI_Empirical_Observation_and_Comparative_Protocol_v0.1_2026-12-03.md",
+      "git_blob_sha": "75eb843a155b3b7398735992e267fc2f3f7d7155",
+      "bytes": 23127
+    },
+    {
+      "id": "dcq-oriit-10",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_10_Unified_RSI_RAI_Indicator_Catalog_and_Evaluation_Engine_v0.2_2026-12-03.md",
+      "git_blob_sha": "e0aedb539ced7ea1581ecabe3710726bf0f9c3ea",
+      "bytes": 15199
+    },
+    {
+      "id": "dcq-oriit-ex01",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_EX01_MCP_External_Capability_Space_and_Compression_v0.1_2026-12-05.md",
+      "git_blob_sha": "3bc384afcef0428708888950cbfdbd10d6b929c8",
+      "bytes": 31720
+    },
+    {
+      "id": "dcq-oriit-ex02",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_EX02_Reflexive_Overunderstanding_and_Structural_Stagnation_v0.1_2026-12-07.md",
+      "git_blob_sha": "fd422fed863ffeab8a5e53cb6fa81a6e5d7ad9fc",
+      "bytes": 24724
+    },
+    {
+      "id": "dcq-oriit-ex03",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_EX03_Novelty_Assimilation_and_Autonomous_Recursive_Creation_v0.1_2026-12-07.md",
+      "git_blob_sha": "5a97472c7be0a68c7d66dea957e9b91264106d70",
+      "bytes": 20847
+    },
+    {
+      "id": "dcq-oriit-ex04",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_EX04_Autonomous_Research_Path_Efficiency_and_Frontier_Differentiation_v0.1_2026-12-08.md",
+      "git_blob_sha": "91cc86a0186c5c6255b0b645fc9f25d72f4d53a8",
+      "bytes": 20879
+    },
+    {
+      "id": "dcq-oriit-ex05",
+      "series": "DCQ-ORIIT",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/DCQ_ORIIT_EX05_Representational_Computation_Substrate_and_Recursive_Evolution_Hypothesis_v0.1_2026-12-11.md",
+      "git_blob_sha": "438271394a051ed6f63c7eb5d95a5bdfaaf0ce25",
+      "bytes": 14108
+    },
+    {
+      "id": "rai-gse-00",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_00_Foundation_v0.1_2026-12-13.md",
+      "git_blob_sha": "a6f139bb1024ebe13ca1fc5f20d8f280adf52393",
+      "bytes": 4027
+    },
+    {
+      "id": "rai-gse-01",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_01_Research_Memory_v0.2_2026-12-13.md",
+      "git_blob_sha": "af96d58e4091e251b14884a21e8f2e4aa9976318",
+      "bytes": 3679
+    },
+    {
+      "id": "rai-gse-02",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_02_Uncertainty_and_Provenance_v0.3_2026-12-13.md",
+      "git_blob_sha": "70ca81fc4ac7e0ddaec894bfcac8525a63357711",
+      "bytes": 3912
+    },
+    {
+      "id": "rai-gse-03",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_03_Factorial_Causal_Separation_v0.4_2026-12-13.md",
+      "git_blob_sha": "cca22c0169d0e7fd99cd4de323a55f2f8b8ff1b2",
+      "bytes": 3541
+    },
+    {
+      "id": "rai-gse-04",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_04_Phase_Coupling_and_Identifiability_v0.5_2026-12-13.md",
+      "git_blob_sha": "b529bb095aefb87799d4fb03db0b12435b03a0b0",
+      "bytes": 4751
+    },
+    {
+      "id": "rai-gse-05",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_05_Observation_Identifiability_v0.6_2026-12-13.md",
+      "git_blob_sha": "9624791148b3ed48d8f6f4ca77e9806e3e7e934b",
+      "bytes": 5425
+    },
+    {
+      "id": "rai-gse-06",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_06_Compatible_World_Bounds_v0.7_2026-12-13.md",
+      "git_blob_sha": "05eac410542ff260999f9870fd61aec6dcde4ee1",
+      "bytes": 5422
+    },
+    {
+      "id": "rai-gse-07",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_07_Conflict_Cores_and_Historical_Revalidation_v0.8_2026-12-13.md",
+      "git_blob_sha": "262527baa05758b6f2ee3b66fed548519ebbce1e",
+      "bytes": 5948
+    },
+    {
+      "id": "rai-gse-08",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_08_Dependency_Revocation_and_Certificate_Reuse_v0.9_2026-12-13.md",
+      "git_blob_sha": "5cc6f864381bc68646df3bd1d58ecc7c7fb9b71e",
+      "bytes": 6213
+    },
+    {
+      "id": "rai-gse-09",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_09_Cross_Model_Certificate_Portability_v1.0_2026-12-13.md",
+      "git_blob_sha": "5ef4a17a8e60ae6858030ecc4e17df7b220196a6",
+      "bytes": 6006
+    },
+    {
+      "id": "rai-gse-10",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_10_Multistep_Semantic_Path_Consistency_v1.1_2026-12-13.md",
+      "git_blob_sha": "29e183824e25562c45ad28eaa7ec890a70bbc29d",
+      "bytes": 6499
+    },
+    {
+      "id": "rai-gse-11",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_11_Multi_Target_Compression_Blind_Spots_v1.2_2026-12-13.md",
+      "git_blob_sha": "1afc8cd58f3f53b9f0e49ce3fcfda63029a9b83b",
+      "bytes": 6919
+    },
+    {
+      "id": "rai-gse-12",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_12_Finite_Precision_and_Robust_Reconstruction_v1.3_2026-12-13.md",
+      "git_blob_sha": "fe4bab073625867b729d099ec7918ea25b0b8d53",
+      "bytes": 5597
+    },
+    {
+      "id": "rai-gse-13",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_13_Joint_Observation_Error_v1.4_2026-12-13.md",
+      "git_blob_sha": "a5bc175085a2ae68ae6f92db5dcc9d515fa88225",
+      "bytes": 6529
+    },
+    {
+      "id": "rai-gse-14",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_14_Uncertain_Error_Model_Families_v1.5_2026-12-13.md",
+      "git_blob_sha": "f80bf85da7011c52575e3f3084ca2b8f054384f7",
+      "bytes": 5806
+    },
+    {
+      "id": "rai-gse-15",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_15_Model_Family_Conditioning_v1.6_2026-12-13.md",
+      "git_blob_sha": "3237b0c50e348a2297b698348c411fd02f9e2f62",
+      "bytes": 6581
+    },
+    {
+      "id": "rai-gse-16",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_16_Nonmonotonic_Evidence_Revision_v1.7_2026-12-13.md",
+      "git_blob_sha": "c92951c5057c9fe08c9523dcd03d97f38d2e7ee3",
+      "bytes": 6130
+    },
+    {
+      "id": "rai-gse-17",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_17_Relative_Exclusion_and_Restoration_v1.8_2026-12-13.md",
+      "git_blob_sha": "3845759c493f155745930e26c7f146d14dc6abaf",
+      "bytes": 6124
+    },
+    {
+      "id": "rai-gse-18",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_18_Layered_Assumptions_and_Source_Dependence_v1.9_2026-12-13.md",
+      "git_blob_sha": "44ac12854e0aa0c6855b0778bfe362ec6b7d563e",
+      "bytes": 5415
+    },
+    {
+      "id": "rai-gse-19",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_19_Overlapping_Source_Provenance_v2.0_2026-12-13.md",
+      "git_blob_sha": "8b71ffe5057fd402bf6905ed68029810b1f73a40",
+      "bytes": 6412
+    },
+    {
+      "id": "rai-gse-20",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_20_Uncertain_Source_Identity_v2.1_2026-12-13.md",
+      "git_blob_sha": "a42a4d6dc0df68f5dc0f128ebadf0d2fdb71a6b7",
+      "bytes": 6161
+    },
+    {
+      "id": "rai-gse-21",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_21_Source_Identity_Revision_History_v2.2_2026-12-13.md",
+      "git_blob_sha": "004e6ce1992701d5d6e8b0a83e973498f62819eb",
+      "bytes": 6480
+    },
+    {
+      "id": "rai-gse-22",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_22_Cross_Identity_Claim_Audit_v2.3_2026-12-14.md",
+      "git_blob_sha": "bcf6e1857d65b8059112beb393d70933f2183929",
+      "bytes": 4507
+    },
+    {
+      "id": "rai-gse-23",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_23_Historical_Claim_Domains_v2.4_2026-12-14.md",
+      "git_blob_sha": "8db29d6ae9e1e94760b1347a93908ca7ab7ed457",
+      "bytes": 4694
+    },
+    {
+      "id": "rai-gse-24",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_24_Joint_Claim_Domains_v2.5_2026-12-14.md",
+      "git_blob_sha": "54e570611011fd60b8763d278a185207fd224615",
+      "bytes": 5315
+    },
+    {
+      "id": "rai-gse-25",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_25_Claim_Implication_and_Equivalence_v2.6_2026-12-14.md",
+      "git_blob_sha": "99ef268ea48c0f3f04c76aec3daf68e63f91bf4e",
+      "bytes": 4769
+    },
+    {
+      "id": "rai-gse-26",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_26_Dynamic_Claim_Relations_v2.7_2026-12-14.md",
+      "git_blob_sha": "ef58b46af39fba018a63584f8837e804bc6ed53f",
+      "bytes": 5682
+    },
+    {
+      "id": "rai-gse-27",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_27_Conjunctive_Implication_v2.8_2026-12-14.md",
+      "git_blob_sha": "1fb819d914806a00c11b1cc8cb5aa18c3a7b9d6b",
+      "bytes": 5545
+    },
+    {
+      "id": "rai-gse-28",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_28_Premise_Necessity_and_Redundancy_v2.9_2026-12-14.md",
+      "git_blob_sha": "0ee339494d8b95c25cc3f4ef5e240df2ae6736ea",
+      "bytes": 6861
+    },
+    {
+      "id": "rai-gse-29",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_29_Historical_Premise_Necessity_v3.0_2026-12-14.md",
+      "git_blob_sha": "e7925110e95af16ee55325fa9df1a01192e1807f",
+      "bytes": 5416
+    },
+    {
+      "id": "rai-gse-30",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_30_Stage_Audit_v3.1_2026-12-14.md",
+      "git_blob_sha": "e7d115c32fea6d5a3a56feeb5241c26e8c80db62",
+      "bytes": 4295
+    },
+    {
+      "id": "rai-gse-31",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_31_Theorem_Catalog_and_Evidence_Boundaries_v3.2_2026-12-14.md",
+      "git_blob_sha": "741ab1f0e61552832dd1905ab1597f975d02b94a",
+      "bytes": 8942
+    },
+    {
+      "id": "rai-gse-32",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_32_Finite_Phase_Spectra_and_Definition_Boundaries_v3.3_2026-12-14.md",
+      "git_blob_sha": "4051e8ea35258ecd6b2c3e301743efe407d0a755",
+      "bytes": 6872
+    },
+    {
+      "id": "rai-gse-33",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_33_Spectral_Observation_and_Identifiability_v3.4_2026-12-14.md",
+      "git_blob_sha": "d10038144dd7c40f24655845d6020f8af21e28c9",
+      "bytes": 5483
+    },
+    {
+      "id": "rai-gse-34",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_34_Cross_Topology_Phase_Comparison_v3.5_2026-12-14.md",
+      "git_blob_sha": "5231c78c2ff1c42416edeb652a031ace9421e9a7",
+      "bytes": 6261
+    },
+    {
+      "id": "rai-gse-35",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_35_Sharp_Projection_Difference_Bounds_v3.6_2026-12-14.md",
+      "git_blob_sha": "214caf610c2e7e4ded4538de493d5e322e0a7677",
+      "bytes": 4638
+    },
+    {
+      "id": "rai-gse-36",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_36_Joint_Binary_Projection_Bounds_v3.7_2026-12-14.md",
+      "git_blob_sha": "992f6ccbae4053ec1c342c52549543b058e1f1c0",
+      "bytes": 3788
+    },
+    {
+      "id": "rai-gse-37",
+      "series": "RAI-GSE",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/dcq_oriit/RAI_GSE_37_Finite_Linear_Observation_TV_Bounds_v3.8_2026-12-14.md",
+      "git_blob_sha": "56a7d7e68ec69201733d190d331a95d1cc785369",
+      "bytes": 5789
+    },
+    {
+      "id": "fcrtgih-00",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-00.md",
+      "git_blob_sha": "cd0aaaae2e39ef511dc92898ea2669faf2234c5e",
+      "bytes": 11398
+    },
+    {
+      "id": "fcrtgih-01",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-01.md",
+      "git_blob_sha": "5869e558e733fc26d66c6e169015d8b983e9fcd1",
+      "bytes": 13694
+    },
+    {
+      "id": "fcrtgih-02",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-02.md",
+      "git_blob_sha": "cddaeb6f27f00a0790d0dd0ff2af5f706b139239",
+      "bytes": 14382
+    },
+    {
+      "id": "fcrtgih-03",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-03.md",
+      "git_blob_sha": "6be3ec689ebb0a3c2ffa46f7c3076e307296cbc5",
+      "bytes": 13044
+    },
+    {
+      "id": "fcrtgih-04",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-04.md",
+      "git_blob_sha": "d2c90270157a29b99b297140fb24ab36d73804b6",
+      "bytes": 16830
+    },
+    {
+      "id": "fcrtgih-05",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-05.md",
+      "git_blob_sha": "9557198cd2ebd494178df3b2865b4d40f8c38db2",
+      "bytes": 13624
+    },
+    {
+      "id": "fcrtgih-06",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-06.md",
+      "git_blob_sha": "c3843213e3f00ed22a4607660658fe1621021a04",
+      "bytes": 15038
+    },
+    {
+      "id": "fcrtgih-07",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-07.md",
+      "git_blob_sha": "ab84a76df46c624262098866a9649de212d0c84b",
+      "bytes": 14484
+    },
+    {
+      "id": "fcrtgih-08",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-08.md",
+      "git_blob_sha": "d05304c18c20b5169cae132964a326c0de8d20d8",
+      "bytes": 14052
+    },
+    {
+      "id": "fcrtgih-09",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-09.md",
+      "git_blob_sha": "e3d61aae43286a381c69e95501518a7c6b54dfd7",
+      "bytes": 15666
+    },
+    {
+      "id": "fcrtgih-10",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-10.md",
+      "git_blob_sha": "a84612449d151ffca631aab32929ab51e9e45840",
+      "bytes": 13859
+    },
+    {
+      "id": "fcrtgih-11",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-11.md",
+      "git_blob_sha": "5eb150b485c4f5722c3975f61afbc86c753da058",
+      "bytes": 16821
+    },
+    {
+      "id": "fcrtgih-12",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-12.md",
+      "git_blob_sha": "5156ddcececd18efcfc2b05ec35dd6df5dd1b57b",
+      "bytes": 16637
+    },
+    {
+      "id": "fcrtgih-13",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "research_candidate",
+      "path": "docs/fcrtgih/FCRTGIH-13.md",
+      "git_blob_sha": "ebdf0cdf1012501adcf7609b41f2f2e6f3019be8",
+      "bytes": 16470
+    },
+    {
+      "id": "fcrtgih-readme",
+      "series": "FCRTGIH",
+      "domain_candidate": "recursive",
+      "kind": "support",
+      "path": "docs/fcrtgih/README.md",
+      "git_blob_sha": "dd17668a7151fa6dd7b6a2ddb8b43e187d04672f",
+      "bytes": 3496
+    },
+    {
+      "id": "sdieb-00",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-00.md",
+      "git_blob_sha": "2b17a48d3b0cc923433b5e5aaf9bcf621f5b2ba8",
+      "bytes": 17150
+    },
+    {
+      "id": "sdieb-01",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-01.md",
+      "git_blob_sha": "c5fc1d218d23172003192420294764ea5203c515",
+      "bytes": 21091
+    },
+    {
+      "id": "sdieb-02",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-02.md",
+      "git_blob_sha": "02c91b821843fcd379af14a80b000fdab0b968c3",
+      "bytes": 19411
+    },
+    {
+      "id": "sdieb-03",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-03.md",
+      "git_blob_sha": "c599239292ffc188ada9ed8d45a93f86b8c50a1b",
+      "bytes": 23167
+    },
+    {
+      "id": "sdieb-04",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-04.md",
+      "git_blob_sha": "ddcb0b2f548b11f915f3e259a30a5137c158e46f",
+      "bytes": 24039
+    },
+    {
+      "id": "sdieb-05",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-05.md",
+      "git_blob_sha": "b26f82495ea20e12939ac1c7754ae5c6d5862da0",
+      "bytes": 23897
+    },
+    {
+      "id": "sdieb-06",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-06.md",
+      "git_blob_sha": "de06b59ac89098bdd4525c0f4d3af65ea833dd30",
+      "bytes": 26680
+    },
+    {
+      "id": "sdieb-07",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-07.md",
+      "git_blob_sha": "2f3ce262d277a0066772e9ff466b0b764481a290",
+      "bytes": 30601
+    },
+    {
+      "id": "sdieb-08",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-08.md",
+      "git_blob_sha": "fd58ede38529c6329f04b6b6e9d171e7d318f045",
+      "bytes": 35518
+    },
+    {
+      "id": "sdieb-09",
+      "series": "SDIEB",
+      "domain_candidate": "civilization",
+      "kind": "research_candidate",
+      "path": "docs/sdieb/SDIEB-09.md",
+      "git_blob_sha": "d8e7a9ee0deab8db0f54bf306b06532175b7e206",
+      "bytes": 20052
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+---
+import summary from '../data/research-inventory-summary.json';
+import { libraryManifest } from '../lib/reader-catalog.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const c = libraryManifest.counts;
+const t = zh ? {
+  label: 'CANONICAL SOURCE / 固定來源總覽',
+  title: 'Frontier Scaling Lab 公開研究語料統計',
+  intro: '所有論文皆直接從固定 Git 提交驗證雜湊後建置，保留完整 LaTeX 原檔下載與 Apache-2.0 授權參照。',
+  papers: '已上架研究全文',
+  series: '理論系列',
+  formulas: '原生 MathML 公式',
+  support: '輔助文件',
+  snapshot: '查看 GitHub 來源快照',
+  json: '完整論文索引 JSON',
+  summaryJson: '候選清冊摘要 JSON',
+  commit: '來源提交',
+} : {
+  label: 'CANONICAL SOURCE / CORPUS OVERVIEW',
+  title: 'Frontier Scaling Lab Open Corpus Summary',
+  intro: 'Every manuscript below is verified against its pinned Git blob SHA-256 at build time with verbatim UTF-8 Markdown downloads and Apache-2.0 references.',
+  papers: 'Published full texts',
+  series: 'Theory series',
+  formulas: 'Native MathML formulas',
+  support: 'Supporting docs',
+  snapshot: 'View GitHub snapshot',
+  json: 'Full reader JSON',
+  summaryJson: 'Inventory summary JSON',
+  commit: 'Source commit',
+};
+const stats = [
+  [t.papers, String(c.papers)],
+  [t.series, String(c.series)],
+  [t.formulas, c.total_math.toLocaleString('en-US')],
+  [t.support, String(c.support_documents)],
+];
+---
+<section class="section" id="research-inventory">
+  <div class="section-title"><p class="kicker">{t.label}</p><h2>{t.title}</h2><p>{t.intro}</p></div>
+  <div class="stat-strip">
+    {stats.map(([name, value]) => (
+      <article class="research-card stat-mini"><p class="kicker">{name}</p><h3>{value}</h3></article>
+    ))}
+  </div>
+  <p style="margin-top:1rem"><strong>{t.commit}:</strong> <code style="font-size:.82rem">{summary.source_commit}</code></p>
+  <div class="actions" style="margin-top:.85rem">
+    <a class="btn" href={summary.snapshot_url}>{t.snapshot}</a>
+    <a class="btn" href="/papers/index.json">{t.json}</a>
+    <a class="btn" href="/research/index.json">{t.summaryJson}</a>
+  </div>
+</section>

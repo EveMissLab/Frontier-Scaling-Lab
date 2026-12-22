@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "inventory_id": "asiright-fsl-initial-2026-12-14",
+  "stage": "P2A",
+  "status": "candidate_inventory_only",
+  "production_ready": false,
+  "source_repository": "https://github.com/EveMissLab/Frontier-Scaling-Lab",
+  "source_commit": "5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8",
+  "snapshot_url": "https://github.com/EveMissLab/Frontier-Scaling-Lab/tree/5aff7eabb36f58cbfd4fa97f961b8c01acde9ff8/docs",
+  "counts": {
+    "source_documents": 139,
+    "research_candidates": 131,
+    "support_documents": 8,
+    "source_bytes": 2479727,
+    "approved_for_site": 0,
+    "full_texts_published": 0,
+    "reviewed_translations": 0,
+    "external_repositories_imported": 0
+  },
+  "series": [
+    {
+      "series": "ASTT",
+      "research_candidates": 14,
+      "support_documents": 2
+    },
+    {
+      "series": "DAS-ARL",
+      "research_candidates": 7,
+      "support_documents": 2
+    },
+    {
+      "series": "DCQ-ORIIT",
+      "research_candidates": 15,
+      "support_documents": 0
+    },
+    {
+      "series": "DRC",
+      "research_candidates": 4,
+      "support_documents": 1
+    },
+    {
+      "series": "FCRTGIH",
+      "research_candidates": 14,
+      "support_documents": 1
+    },
+    {
+      "series": "FSL",
+      "research_candidates": 29,
+      "support_documents": 2
+    },
+    {
+      "series": "RAI-GSE",
+      "research_candidates": 38,
+      "support_documents": 0
+    },
+    {
+      "series": "SDIEB",
+      "research_candidates": 10,
+      "support_documents": 0
+    }
+  ],
+  "limits": {
+    "classification": "provisional_path_based",
+    "research_claims_reviewed": false,
+    "publication_approval": false,
+    "individual_records_projected": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mode": "offline_rehearsal_only",
+  "baseline_source": "P0_documented_assumption_unverified",
+  "preserve": ["agiright.org", "www.agiright.org"],
+  "before": [
+    {"host": "asiright.org", "owner": "sister_alias", "redirect": "agiright.org"},
+    {"host": "www.asiright.org", "owner": "sister_alias", "redirect": "agiright.org"}
+  ],
+  "candidate": [
+    {"host": "asiright.org", "owner": "asiright-site", "redirect": null},
+    {"host": "www.asiright.org", "owner": "asiright-site", "redirect": "asiright.org"}
+  ],
+  "rollback": [
+    {"host": "asiright.org", "owner": "sister_alias", "redirect": "agiright.org"},
+    {"host": "www.asiright.org", "owner": "sister_alias", "redirect": "agiright.org"}
+  ]
+}

@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { canonicalFor, htmlLang, pick, ui } from '../lib/site.mjs';
+
+const { lang, route, notFound = false, extraMeta = [] } = Astro.props;
+const t = ui[lang];
+const pageTitle = notFound ? t.noPage : pick(route.title, lang);
+const title = pageTitle + ' · ASIRight.org';
+const description = pick(route.description, lang);
+const liveDeploy = process.env.ASIRIGHT_LIVE_DEPLOY !== '0';
+const robotsContent = liveDeploy && !notFound ? 'index, follow' : 'noindex, nofollow';
+const canonicalUrl = canonicalFor(route.slug, lang);
+const ogImage = 'https://asiright.org/og-card.svg';
+---
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <meta property="og:site_name" content="ASIRight.org" />
+    <meta property="og:type" content={route.kind === 'paper' ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {extraMeta.map(m => <meta name={m.name} content={m.content} />)}
+    {!notFound && <>
+      <link rel="canonical" href={canonicalUrl} />
+      {route.kind !== 'paper' && <>
+        <link rel="alternate" hreflang="en" href={canonicalFor(route.slug, 'en')} />
+        <link rel="alternate" hreflang="zh-Hant" href={canonicalFor(route.slug, 'zh')} />
+        <link rel="alternate" hreflang="x-default" href={canonicalFor(route.slug, 'en')} />
+      </>}
+    </>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#17191d" />
+    <script is:inline>
+      try {
+        var savedTheme = localStorage.getItem('asiright_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+        var savedPalette = localStorage.getItem('asiright_palette');
+        if (savedPalette === 'vermilion' || savedPalette === 'prussian' || savedPalette === 'viridian') {
+          document.documentElement.dataset.palette = savedPalette;
+        } else {
+          document.documentElement.dataset.palette = 'vermilion';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <Header lang={lang} slug={route.slug} />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

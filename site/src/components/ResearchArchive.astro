@@ -1,0 +1,105 @@
+---
+import { buildDiscovery } from '../lib/discovery-source.mjs';
+import { hrefFor } from '../lib/site.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const { archive } = buildDiscovery();
+const t = zh ? {
+  series: '八大研究系列典藏',
+  timeline: '原稿與譯文快照紀錄',
+  relation: '原稿明示關聯',
+  history: '所有 131 篇正典原稿均附固定 SHA-256 指紋與 UTF-8 下載；歷史譯文修訂僅列資料不開放過期下載。',
+  candidates: '研究論文',
+  support: '輔助文件',
+  active: '目前閱讀版本',
+  past: '歷史紀錄',
+  source: '來源雜湊',
+  artifact: '版本雜湊',
+  previous: '前一版本',
+  read: '閱讀',
+  download: '下載原稿',
+  index: '機器可讀典藏索引',
+  browse: '瀏覽全系列 →',
+  date: '日期為原稿記載日期。',
+} : {
+  series: 'Eight Research Series Archive',
+  timeline: 'Canonical Manuscripts & Translation Snapshots',
+  relation: 'Source-Declared Relationships',
+  history: 'All 131 canonical manuscripts retain pinned SHA-256 hashes and UTF-8 downloads; obsolete translation revisions remain metadata-only.',
+  candidates: 'Papers',
+  support: 'Support docs',
+  active: 'Current version',
+  past: 'Historical record',
+  source: 'Source hash',
+  artifact: 'Artifact hash',
+  previous: 'Predecessor',
+  read: 'Read',
+  download: 'Download',
+  index: 'Machine-readable archive index',
+  browse: 'Browse series →',
+  date: 'Dates reflect manuscript records.',
+};
+---
+<section class="section" id="archive-series">
+  <h2 class="section-title">{t.series}</h2>
+  <div class="card-grid">
+    {archive.series.map(s => (
+      <a class="research-card" id={s.id} href={hrefFor('research', lang) + '#' + s.id}>
+        <h3>{s.title[lang]}</h3>
+        <p>{t.candidates}: {s.research_candidates} · {t.support}: {s.support_documents}</p>
+        <div class="card-foot-row">
+          <span class="status">{zh ? '全文已上架' : 'Full texts live'}</span>
+          <span class="card-link-hint">{t.browse}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<section class="section" id="archive-timeline">
+  <div class="section-title"><h2>{t.timeline} ({archive.timeline.length})</h2><p>{t.history} {t.date}</p></div>
+  <div class="archive-timeline">
+    {archive.timeline.map(r => (
+      <article class="research-card" id={r.id} data-archive-kind={r.kind}>
+        <div class="card-meta-row">
+          <div class="card-badges">
+            <span class="badge-series">{r.series}</span>
+            <span class="status">{r.date}</span>
+            <span class="status">{r.status}</span>
+            <span class="status">{r.active ? t.active : t.past}</span>
+          </div>
+          <div class="card-inline-links">
+            {r.href && <a href={r.href[lang]}>{t.read} →</a>}
+            {r.download && <a href={r.download} download>{t.download}</a>}
+          </div>
+        </div>
+        <h3 style="font-size:1.05rem">{r.title[lang]} · {r.version}</h3>
+        <dl class="archive-meta">
+          <dt>{t.source}</dt><dd><code>{r.source_sha256}</code></dd>
+          {r.artifact_sha256 !== r.source_sha256 && <><dt>{t.artifact}</dt><dd><code>{r.artifact_sha256}</code></dd></>}
+          {r.previous_revision && <><dt>{t.previous}</dt><dd><a href={'#' + r.previous_revision}>{r.previous_revision}</a></dd></>}
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>
+<section class="section" id="archive-relations">
+  <h2 class="section-title">{t.relation}</h2>
+  {archive.relations.map(r => (
+    <article class="research-card" id={r.id}>
+      <p class="kicker">{r.from.toUpperCase()} → {r.to.toUpperCase()}</p>
+      <p>{r.description[lang]}</p>
+      <p lang="zh-Hant">{r.evidence_excerpt}</p>
+      <div class="actions">
+        <a class="btn" href={hrefFor('papers/' + r.from, lang)}>{r.from.toUpperCase()}</a>
+        <a class="btn" href={hrefFor('papers/' + r.to, lang)}>{r.to.toUpperCase()}</a>
+      </div>
+    </article>
+  ))}
+  <p style="margin-top:1rem"><a href="/archive/index.json">{t.index}</a></p>
+</section>
+<style>
+.archive-timeline{display:grid;gap:.75rem}
+.archive-meta{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:.3rem .8rem;font-size:.8rem}
+.archive-meta dt{font-weight:600;color:var(--muted)}.archive-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){.archive-meta{grid-template-columns:minmax(0,1fr)}}
+</style>

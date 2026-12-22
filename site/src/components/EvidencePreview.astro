@@ -1,0 +1,25 @@
+---
+import {buildObservatory} from '../lib/observation-source.mjs';
+import {evidenceClasses} from '../lib/observation-policy.mjs';
+import {hrefFor} from '../lib/site.mjs';
+const {lang}=Astro.props;
+const {index}=buildObservatory();
+const zh=lang==='zh';
+const t=zh?{receipts:'選定的驗證紀錄',missing:'缺失完整回執',note:'以下為既有來源收錄的驗證結果，網站並未重跑研究實驗，也沒有據此認證模型能力。',reported:'來源自報通過',summary:'僅摘要',declared:'摘要宣告的完整報告雜湊（尚無原檔可比對）',source:'原始紀錄',notAvailable:'固定 Git 快照中沒有完整回執',summaryAvailable:'摘要存在；不可替代完整證書',link:'查看摘要',index:'觀測索引',back:'返回觀測站',counts:'來源記載的計數'}:{receipts:'Selected validation records',missing:'Missing full receipts',note:'These are previously recorded results. The site has not reexecuted research experiments or certified model capabilities.',reported:'Source-reported passes',summary:'Summary only',declared:'Full-report digest declared by summary (original unavailable for comparison)',source:'Original record',notAvailable:'Full receipt absent from pinned Git snapshot',summaryAvailable:'Summary exists; not a substitute for the full receipt',link:'View summary',index:'Observation index',back:'Back to observatory',counts:'Source-reported counts'};
+---
+<section class="section" id="evidence-receipts">
+  <div class="section-title"><h2>{t.receipts}</h2><p>{t.note}</p></div>
+  <div class="card-grid">{index.validation_receipts.map(r=><article class="research-card" data-evidence-receipt={r.id}>
+    <span class="status">{evidenceClasses[r.evidence_class][lang]}</span><h3>{r.id}</h3>
+    {r.source_reported_passed!==undefined&&<p>{t.reported}: {r.source_reported_passed}</p>}
+    {r.record_kind==='summary_only'&&<><p>{t.summary} · {r.version}</p><p>{t.declared}</p><code>{r.declared_full_report_sha256}</code></>}
+    {r.source_test_counts&&<details><summary>{t.counts}</summary><dl>{Object.entries(r.source_test_counts).map(([k,v])=><><dt>{k}</dt><dd>{v}</dd></>)}</dl></details>}
+    {r.source_limitations&&<ul style="padding-left:1.2rem;list-style:disc">{r.source_limitations.map(l=><li lang="en">{l}</li>)}</ul>}
+    <a href={index.sources.find(s=>s.id===r.source_id).repository_url}>{t.source}</a>
+  </article>)}</div>
+</section>
+<section class="section" id="evidence-missing">
+  <div class="section-title"><h2>{t.missing}</h2></div>
+  <div class="split">{index.missing_receipts.map(m=><article class="research-card" data-missing-receipt={m.path}><h3>{m.path.split('/').at(-1)}</h3><p>{t.notAvailable}</p><p>{t.summaryAvailable}</p><a href={m.summary_url}>{t.link}</a></article>)}</div>
+  <div class="actions" style="margin-top:1rem"><a class="btn" href="/observatory/index.json">{t.index}</a><a class="btn" href={hrefFor('observatory',lang)}>{t.back}</a></div>
+</section>

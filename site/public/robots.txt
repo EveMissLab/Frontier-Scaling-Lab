@@ -1,0 +1,5 @@
+# ASIRight.org — Open Research Publication Surface
+User-agent: *
+Allow: /
+
+Sitemap: https://asiright.org/sitemap.xml

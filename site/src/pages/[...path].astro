@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomePage from '../components/HomePage.astro';
+import SectionPage from '../components/SectionPage.astro';
+import PaperReader from '../components/PaperReader.astro';
+import { variants } from '../lib/site.mjs';
+export function getStaticPaths() {
+  return variants().map(({ lang, route, path }) => ({ params: { path }, props: { lang, route } }));
+}
+const { lang, route } = Astro.props;
+---
+<BaseLayout lang={lang} route={route}>
+  {route.kind === 'home' ? <HomePage lang={lang} route={route} /> : route.kind==='paper' ? <PaperReader lang={lang} route={route} /> : <SectionPage lang={lang} route={route} />}
+</BaseLayout>

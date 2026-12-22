@@ -1,0 +1,112 @@
+---
+import { catalog, hrefFor, routeFor, ui } from '../lib/site.mjs';
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const zh = lang === 'zh';
+const paperRoute = slug.startsWith('papers/') ? routeFor(slug) : null;
+---
+<a class="skip" href="#main-content">{t.skip}</a>
+<header class="site-header">
+  <div class="container-site header-inner">
+    <a class="brand" href={hrefFor('', lang)}>
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span>ASIRight<span class="brand-dot">.org</span></span>
+    </a>
+    <nav class="nav" aria-label={t.nav}>
+      {catalog.nav.map(id => (
+        <a
+          href={hrefFor(id, lang)}
+          aria-current={slug === id || slug.startsWith(id + '/') || (id === 'research' && slug.startsWith('papers/')) ? 'page' : undefined}
+        >
+          {t[id]}
+        </a>
+      ))}
+    </nav>
+    <div class="header-tools">
+      <div class="palette-switcher" role="group" aria-label={zh ? '預覽三套視覺配色方向（A / B / C）' : 'Compare visual palettes (A / B / C)'}>
+        <button
+          type="button"
+          class="palette-btn"
+          data-set-palette="vermilion"
+          aria-pressed="true"
+          title={zh ? '方向 A：暖礦石專著紙 × 觀測朱紅' : 'Direction A: Archival Monograph & Signal Vermilion'}
+        >
+          <span class="palette-swatch swatch-a" aria-hidden="true"></span>A
+        </button>
+        <button
+          type="button"
+          class="palette-btn"
+          data-set-palette="prussian"
+          aria-pressed="false"
+          title={zh ? '方向 B：瑞士冷石白 × 普魯士深藍 × 黃銅刻度' : 'Direction B: Swiss Observatory & Brass'}
+        >
+          <span class="palette-swatch swatch-b" aria-hidden="true"></span>B
+        </button>
+        <button
+          type="button"
+          class="palette-btn"
+          data-set-palette="viridian"
+          aria-pressed="false"
+          title={zh ? '方向 C：純粹墨白社論 × 礦綠校準' : 'Direction C: Editorial Ink & Viridian'}
+        >
+          <span class="palette-swatch swatch-c" aria-hidden="true"></span>C
+        </button>
+      </div>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggleBtn"
+        aria-label={zh ? '切換淺色／深色模式' : 'Toggle light / dark mode'}
+        title={zh ? '切換淺色／深色模式' : 'Toggle light / dark mode'}
+      >
+        <span class="theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <nav class="language" aria-label={t.language}>
+        <a
+          href={hrefFor(slug, 'en')}
+          lang="en"
+          hreflang={slug.startsWith('papers/') ? undefined : 'en'}
+          aria-current={lang === 'en' ? 'page' : undefined}
+        >
+          {paperRoute ? (paperRoute.content_languages.en === 'en' ? 'EN · ' + paperRoute.translation_statuses.en : 'EN UI') : 'EN'}
+        </a>
+        <a
+          href={hrefFor(slug, 'zh')}
+          lang="zh-Hant"
+          hreflang={slug.startsWith('papers/') ? undefined : 'zh-Hant'}
+          aria-current={lang === 'zh' ? 'page' : undefined}
+        >
+          {paperRoute ? '繁中原稿' : '繁中'}
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('asiright_theme', next); } catch {}
+    });
+  }
+
+  const paletteBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-set-palette]')];
+  function syncPaletteUi(active: string) {
+    for (const b of paletteBtns) {
+      b.setAttribute('aria-pressed', String(b.dataset.setPalette === active));
+    }
+  }
+  const initialPalette = document.documentElement.dataset.palette || 'vermilion';
+  syncPaletteUi(initialPalette);
+  for (const b of paletteBtns) {
+    b.addEventListener('click', () => {
+      const next = b.dataset.setPalette || 'vermilion';
+      document.documentElement.dataset.palette = next;
+      syncPaletteUi(next);
+      try { localStorage.setItem('asiright_palette', next); } catch {}
+    });
+  }
+</script>

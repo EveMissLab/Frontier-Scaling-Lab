@@ -5,7 +5,7 @@ import { featuredPapers, libraryManifest, papers, seriesList } from '../lib/read
 export const prerender = true;
 
 export function GET() {
-  const live = process.env.ASIRIGHT_LIVE_DEPLOY === '1';
+  const live = process.env.ASIRIGHT_LIVE_DEPLOY !== '0';
   const lines = [
     '# ASIRight.org — Frontier Intelligence Research & Theory Library',
     '',

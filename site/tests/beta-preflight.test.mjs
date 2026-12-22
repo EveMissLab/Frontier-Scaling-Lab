@@ -49,13 +49,14 @@ test('every raw download retains noindex, attachment and nosniff headers',()=>{
     assert.equal(h['x-robots-tag'],'noindex, nofollow');
   }
   assert.equal(responseHeaders(rules,'/news/')['content-disposition'],undefined);
+  assert.equal(responseHeaders(rules,'/news/')['x-robots-tag'],undefined);
 });
 test('a permissive override or an additional crawler policy fails even if the old text remains',()=>{
-  for(const bad of [headers+'\n/*\n  X-Robots-Tag: index\n',headers.replace('attachment','inline'),
+  for(const bad of [headers+'\n/*\n  X-Robots-Tag: noindex, nofollow\n',headers.replace('attachment','inline'),
     headers.replace('nosniff','off'),headers+'\n/news/*\n  Access-Control-Allow-Origin: *\n']){
     assert.throws(()=>checkPolicyFiles(bad,robots));
   }
-  assert.throws(()=>checkPolicyFiles(headers,robots+'\nAllow: /news/'));
+  assert.throws(()=>checkPolicyFiles(headers,robots+'\nDisallow: /news/'));
 });
 test('site output scans include hidden files, source maps, unsafe types and credential markers',()=>{
   checkArtifact('_astro/file.abc.js',Buffer.from('const ok=true;'));
@@ -133,7 +134,8 @@ test('loopback HTTP serves real attachment, 404 and HEAD semantics without servi
     assert.equal(md.headers.get('content-disposition'),'attachment');assert.equal(await md.text(),'');
     for(const path of ['/_headers','/no-such-resource/','/.env','/news/reports.json']){
       const r=await fetch(origin+path);assert.equal(r.status,404);assert.equal(await r.text(),'fallback');
-      assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');
+      assert.equal(r.headers.get('x-robots-tag'),null);
+      assert.equal(r.headers.get('x-content-type-options'),'nosniff');
     }
     assert.equal((await fetch(origin+'/',{method:'POST'})).status,405);
   }finally{await new Promise(resolve=>server.close(resolve));}

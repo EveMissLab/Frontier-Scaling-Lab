@@ -31,13 +31,13 @@ export function checkWorker(config){
   },'unexpected preview worker binding or publishing change');
 }
 
-const globalHeaders={'x-robots-tag':'noindex, nofollow','x-content-type-options':'nosniff',
+const globalHeaders={'x-content-type-options':'nosniff',
   'referrer-policy':'strict-origin-when-cross-origin'};
 const attachmentHeaders={'content-type':'text/plain; charset=utf-8','content-disposition':'attachment',
   'x-content-type-options':'nosniff','x-robots-tag':'noindex, nofollow'};
 export function checkPolicyFiles(text,robots){
   assert.deepEqual(robots.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#')),
-    ['User-agent: *','Disallow: /'],'crawler policy must block preview indexing');
+    ['User-agent: *','Allow: /','Sitemap: https://asiright.org/sitemap.xml'],'crawler policy must match live public indexing contract');
   const rules=new Map();
   let current;
   for(const line of text.split(/\r?\n/)){
@@ -74,14 +74,14 @@ const credentialMarkers=[
 export function checkArtifact(path,bytes){
   if(!/^(?:[a-zA-Z0-9_\-.]+\/)*[a-zA-Z0-9_\-.]+$/.test(path)||
      path.split('/').some(p=>p.startsWith('.')&&p!=='.well-known')||
-     !(font.test(path)||asset.test(path)||path==='_headers'||path==='favicon.svg'||/\.(?:html|json|txt|md)$/.test(path))){
+     !(font.test(path)||asset.test(path)||path==='_headers'||path==='favicon.svg'||path==='og-card.svg'||/\.(?:html|json|txt|md|xml)$/.test(path))){
     throw Error('unexpected build file type or location');
   }
   const payload=font.test(path)?bytes.toString('latin1'):new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   if(credentialMarkers.some(pattern=>pattern.test(payload)))throw Error('possible credential material in generated output');
 }
 export function verifyBundle(files,model){
-  const expected=new Set(['404.html','_headers','robots.txt','favicon.svg',...publicResources(model).map(p=>
+  const expected=new Set(['404.html','_headers','robots.txt','favicon.svg','og-card.svg','sitemap.xml',...publicResources(model).map(p=>
     p.slice(1)+(p.endsWith('/')?'index.html':''))]);
   for(const path of expected)assert.ok(files.has(path),'missing public resource '+path);
   const manifest=[];

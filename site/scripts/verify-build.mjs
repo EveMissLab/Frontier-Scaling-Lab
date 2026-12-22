@@ -32,7 +32,7 @@ for(const {lang,route,href,path} of items){
   const file=path?path+'/index.html':'index.html';
   const page=read(file);
   assert.ok(page.includes('lang="'+htmlLang(lang)+'"'),file+': lang');
-  assert.ok(page.includes('noindex, nofollow'),file+': preview guard');
+  assert.ok(page.includes('index, follow'),file+': live search index tag');
   assert.ok(page.includes('href="'+canonicalFor(route.slug,lang)+'"'),file+': canonical');
   if(route.kind==='paper'){
     assert.ok(!/<link[^>]+rel="alternate"[^>]+hreflang=/.test(page),file+': untranslated alternate');
@@ -62,8 +62,11 @@ for(const {lang,route,href,path} of items){
 const htmlFiles=walk(dist).filter(p=>p.endsWith('.html')).map(p=>relative(dist,p).replaceAll('\\','/'));
 assert.equal(htmlFiles.length,items.length+1,'expected 34 content pages and 404');
 assert.ok(read('404.html').includes('noindex, nofollow'));
-assert.ok(read('robots.txt').includes('Disallow: /'));
-assert.ok(read('_headers').includes('X-Robots-Tag: noindex, nofollow'));
+assert.ok(read('robots.txt').includes('Allow: /')&&read('robots.txt').includes('Sitemap: https://asiright.org/sitemap.xml'));
+assert.ok(!read('_headers').split('/papers/')[0].includes('noindex'),'global _headers must allow HTML indexing');
+assert.ok(read('_headers').includes('X-Robots-Tag: noindex, nofollow'),'raw .md downloads must keep noindex');
+const sitemapXml=read('sitemap.xml');
+for(const {lang,route} of items)assert.ok(sitemapXml.includes('<loc>'+canonicalFor(route.slug,lang)+'</loc>'),'sitemap missing '+route.slug);
 assert.ok(!existsSync(join(dist,'evaluation'))&&!existsSync(join(dist,'zh/evaluation')));
 assert.deepEqual(JSON.parse(read('ai/manifest.json')),manifest());
 const map=JSON.parse(read('.well-known/agent-map.json'));
@@ -170,8 +173,8 @@ assert.deepEqual(JSON.parse(read('research/index.json')),inventorySummary);
 assert.equal(inventorySummary.counts.approved_for_site,0);
 assert.equal(inventorySummary.limits.individual_records_projected,false);
 for(const file of ['research/index.html','zh/research/index.html','archive/index.html','zh/archive/index.html'])assert.ok(read(file).includes('id="research-inventory"'),file);
-assert.equal(map.status,'preview_not_published');
-assert.ok(read('llms.txt').includes('not a live publication'));
+assert.equal(map.status,'live_open_research_library');
+assert.ok(read('llms.txt').includes('Official open research publication surface'));
 for(const f of walk(dist)){
   const rel=relative(dist,f).replaceAll('\\','/');
   assert.ok(!/(^|\/)(inventory|observation-receipts|source-inventory\.json|source-plan\.json|catalog\.json)(\/|$)/.test(rel),'internal inventory leaked: '+rel);

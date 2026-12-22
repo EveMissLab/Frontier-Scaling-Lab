@@ -18,7 +18,7 @@ export function readBundle(root){
   return files;
 }
 const mime={'.html':'text/html; charset=utf-8','.json':'application/json; charset=utf-8',
-  '.txt':'text/plain; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
+  '.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
   '.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.otf':'font/otf'};
 
 export async function startPreview(files,rules){

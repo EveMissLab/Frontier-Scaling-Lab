@@ -9,7 +9,7 @@ const t = ui[lang];
 const pageTitle = notFound ? t.noPage : pick(route.title, lang);
 const title = pageTitle + ' · ASIRight.org';
 const description = pick(route.description, lang);
-const liveDeploy = process.env.ASIRIGHT_LIVE_DEPLOY === '1';
+const liveDeploy = process.env.ASIRIGHT_LIVE_DEPLOY !== '0';
 const robotsContent = liveDeploy && !notFound ? 'index, follow' : 'noindex, nofollow';
 const canonicalUrl = canonicalFor(route.slug, lang);
 const ogImage = 'https://asiright.org/og-card.svg';

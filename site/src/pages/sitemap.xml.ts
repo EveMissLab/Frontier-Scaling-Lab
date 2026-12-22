@@ -3,7 +3,7 @@ import { canonicalFor, variants } from '../lib/site.mjs';
 export const prerender = true;
 
 export function GET() {
-  const lastmod = '2026-12-18';
+  const lastmod = '2026-12-22';
   const urls = variants().map(({ lang, route }) => {
     const loc = canonicalFor(route.slug, lang);
     const priority = route.slug === '' ? '1.0' : route.kind === 'paper' ? '0.8' : '0.9';

@@ -1,3 +1,5 @@
-# P1 preview: publication and search indexing are not enabled.
+# ASIRight.org — Open Research Publication Surface
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://asiright.org/sitemap.xml

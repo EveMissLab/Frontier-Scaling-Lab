@@ -286,8 +286,8 @@ const ledgerRecords = manifest.papers.map(p => {
       copyright_notice: 'Copyright 2026 EveMissLab contributors',
       license_reference: 'Apache-2.0',
       uses: {
-        read: 'preview_only',
-        index: 'withheld_noindex',
+        read: 'public_open_research',
+        index: 'index_follow_web_html_only',
         redistribute: 'pending',
         translate: 'preview_draft_only',
         ai_input: 'pending',
@@ -337,7 +337,7 @@ const adoption = {
     author_confirmation_scope: 'Self-confirmed batch attribution by primary author Neo.K on 2026-12-22 across all 131 Frontier Scaling Lab manuscripts; AI research collaboration (ChatGPT / GPT-6.2 or 6.3 / Aletheia / Theia) separated into research_collaboration while preserving verbatim original_byline and PS-09 raw extraction status.',
     exceptions: [
       'Existing docs/ manuscripts are preserved byte-for-byte without injecting PS-03 YAML frontmatter into archived originals (PS-03 §5, PS-09 §4).',
-      'Highwire citation_* meta tags remain withheld while ASIRIGHT_LIVE_DEPLOY is disabled (noindex preview mode per PS-07 §4).',
+      'Web search indexing (robots.txt Allow, sitemap.xml, and HTML index/follow) is enabled for public reading on asiright.org, while raw Markdown downloads retain X-Robots-Tag: noindex, nofollow and Highwire citation_* academic meta tags remain withheld pending formal PS-06 rights clearance.',
     ],
   },
 };

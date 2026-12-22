@@ -21,10 +21,10 @@ export function variants() {
 export function manifest() {
   return {
     schema_version: '0.1.0', site: 'ASIRight.org', version: catalog.version,
-    stage: catalog.stage, status: 'preview_not_published', production_ready: false,
+    stage: catalog.stage, status: 'live_open_research_library', production_ready: false,
     intended_origin: catalog.intendedOrigin, source_repository: catalog.repository,
     sister_site: catalog.sister, languages: catalog.locales.map(htmlLang),
-    routes: variants().map(({lang, route, href}) => ({id: route.slug || 'home', language: htmlLang(lang), href, status: 'preview', ...(route.kind==='paper'?{language_scope:'interface',content_language:route.content_languages[lang],translation_status:route.translation_statuses[lang]}:{})})),
+    routes: variants().map(({lang, route, href}) => ({id: route.slug || 'home', language: htmlLang(lang), href, status: 'live', ...(route.kind==='paper'?{language_scope:'interface',content_language:route.content_languages[lang],translation_status:route.translation_statuses[lang]}:{})})),
     capabilities: {research_catalog: 'full_open_research_library_131', research_discovery:'local_bilingual_full_library', research_archive:'full_revision_history', observatory: 'bounded_read_only_evidence_preview', indicator_explorer:'definition_coverage_only', historical_observatory:'retrospective_capture_aware_preview', periodic_news: 'four_period_edition_engine_preview', evaluation: 'deferred'},
     research_inventory: '/research/index.json',
     paper_reader: '/papers/index.json',

@@ -49,11 +49,11 @@ test('manifest is bounded and consistent with route catalog', () => {
   assert.equal(m.paper_reader,'/papers/index.json');
   assert.equal(m.research_inventory,'/research/index.json');
   assert.equal(m.capabilities.research_catalog,'full_open_research_library_131');
-  assert.equal(m.status,'preview_not_published');
+  assert.equal(m.status,'live_open_research_library');
   assert.equal(m.production_ready,false);
   assert.equal(m.capabilities.evaluation,'deferred');
   assert.deepEqual(m.routes.map(x => x.href),variants().map(x => x.href));
-  assert.ok(m.routes.every(x => x.status === 'preview'));
+  assert.ok(m.routes.every(x => x.status === 'live'));
 });
 test('source URLs remain separate from intended publication origin', () => {
   assert.equal(new URL(catalog.repository).hostname,'github.com');

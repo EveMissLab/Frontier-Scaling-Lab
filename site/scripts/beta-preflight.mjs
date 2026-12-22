@@ -22,9 +22,9 @@ const bundle=verifyBundle(files,model);
 const get=path=>JSON.parse(files.get(path).toString('utf8'));
 const rules=checkPolicyFiles(files.get('_headers').toString(),files.get('robots.txt').toString());
 checkWorker(json('wrangler.jsonc'));
-assert.equal(model.stage,'P5A');
+assert.equal(model.stage,'P6');
 assert.equal(model.production_ready,false);
-assert.equal(model.status,'preview_not_published');
+assert.equal(model.status,'live_open_research_library');
 assert.equal(model.intended_origin,'https://asiright.org');
 assert.equal(model.sister_site,'https://agiright.org');
 assert.deepEqual(get('ai/manifest.json'),model);
@@ -66,7 +66,7 @@ try{
       const response=await fetch(origin+path+'?check=preview',{method,redirect:'error',signal:AbortSignal.timeout(10000)});
       assert.equal(response.status,missing?404:200,path);
       assert.equal(response.headers.get('content-type').split(';')[0],mime);
-      assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');
+      assert.equal(response.headers.get('x-robots-tag'),key.endsWith('.md')?'noindex, nofollow':null);
       assert.equal(response.headers.get('x-content-type-options'),'nosniff');
       assert.equal(response.headers.get('content-disposition'),key.endsWith('.md')?'attachment':null);
       assert.equal(Number(response.headers.get('content-length')),expected.length);
@@ -74,7 +74,7 @@ try{
       assert.ok(method==='HEAD'?delivered.length===0:delivered.equals(expected),'response byte mismatch '+path);
       checked++;
     }
-    if(mime==='text/html')assert.match(expected.toString('utf8'),/<meta\s+name="robots"\s+content="noindex, nofollow"/);
+    if(mime==='text/html')assert.match(expected.toString('utf8'),missing?/<meta\s+name="robots"\s+content="noindex, nofollow"/: /<meta\s+name="robots"\s+content="index, follow"/);
   }
 }finally{await new Promise(done=>server.close(done));}
 

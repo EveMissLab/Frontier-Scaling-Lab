@@ -206,10 +206,15 @@ const metrics = [
 ---
 {!period && (
   <section class="section" id="research-dispatches">
-    <div class="section-title">
-      <p class="kicker">{t.dispatchKicker}</p>
-      <h2>{t.dispatchTitle}</h2>
-      <p>{t.dispatchSub}</p>
+    <div class="section-title section-head-row">
+      <div>
+        <p class="kicker">{t.dispatchKicker}</p>
+        <h2>{t.dispatchTitle}</h2>
+        <p>{t.dispatchSub}</p>
+      </div>
+      <a class="btn primary" href={hrefFor('observatory', lang) + '#quasi-singularity-chronicle'}>
+        {zh ? '類 AI 奇點時代編年（2025–2027）→' : 'Quasi-Singularity Era Chronicle →'}
+      </a>
     </div>
     <div class="dispatch-grid">
       {dispatches.map(item => (

@@ -1,0 +1,359 @@
+---
+import { ERA_CHRONICLE } from '../data/era-chronicle.mjs';
+import { hrefFor } from '../lib/site.mjs';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const data = ERA_CHRONICLE;
+---
+<section class="section era-chronicle" id="quasi-singularity-chronicle" aria-labelledby="era-chronicle-heading">
+  <div class="era-masthead">
+    <div class="era-masthead-copy">
+      <p class="kicker">{zh ? data.kicker.zh : data.kicker.en}</p>
+      <h2 id="era-chronicle-heading">{zh ? data.title.zh : data.title.en}</h2>
+      <p class="era-lead">{zh ? data.lead.zh : data.lead.en}</p>
+    </div>
+    <aside class="era-anchor-plate" aria-label={zh ? '編年錨點資訊' : 'Chronicle anchor metadata'}>
+      <p class="era-plate-kicker">{zh ? '公開時間錨點' : 'PUBLIC TIME ANCHOR'}</p>
+      <dl class="era-plate-grid">
+        <div>
+          <dt>{zh ? '鎖定日期' : 'Anchored'}</dt>
+          <dd><code>{data.anchored_on}</code></dd>
+        </div>
+        <div>
+          <dt>{zh ? '策展與定錨' : 'Curator'}</dt>
+          <dd>{data.curator}</dd>
+        </div>
+        <div>
+          <dt>{zh ? '能力階段' : 'Stages'}</dt>
+          <dd>{zh ? '6 階段（2025 H2 → 2027）' : '6 stages (2025 H2 → 2027)'}</dd>
+        </div>
+        <div>
+          <dt>{zh ? '證據分級' : 'Discipline'}</dt>
+          <dd>{zh ? '事件 / 待審主張 / 假說分離' : 'Events / Scrutiny / Forecast split'}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+
+  <p class="era-boundary-callout">
+    <strong>{zh ? '證據邊界 · ' : 'Evidence boundary · '}</strong>
+    {zh ? data.boundary_note.zh : data.boundary_note.en}
+  </p>
+
+  <div class="era-telemetry-grid" aria-label={zh ? '2026 年底關鍵實證遙測' : 'Late-2026 empirical telemetry'}>
+    {data.telemetry.map((metric) => (
+      <article class={`era-metric era-metric--${metric.tone}`} id={metric.id} data-era-metric={metric.id}>
+        <p class="era-metric-label">{zh ? metric.label.zh : metric.label.en}</p>
+        <p class="era-metric-value">{metric.value}</p>
+        <p class="era-metric-detail">{zh ? metric.detail.zh : metric.detail.en}</p>
+      </article>
+    ))}
+  </div>
+
+  <ol class="era-ladder">
+    {data.stages.map((stage) => (
+      <li class={`era-stage era-stage--${stage.epistemic}`} id={stage.id} data-era-stage={stage.id}>
+        <div class="era-stage-rail">
+          <span class="era-stage-code">{stage.code}</span>
+          <span class="era-stage-window">{zh ? stage.window.zh : stage.window.en}</span>
+          <span class={`era-epistemic-badge era-epistemic--${stage.epistemic}`}>
+            {zh ? stage.epistemic_label.zh : stage.epistemic_label.en}
+          </span>
+        </div>
+        <div class="era-stage-body">
+          <h3>{zh ? stage.title.zh : stage.title.en}</h3>
+          <p>{zh ? stage.summary.zh : stage.summary.en}</p>
+          <ul class="era-markers">
+            {(zh ? stage.markers.zh : stage.markers.en).map((m) => (
+              <li>{m}</li>
+            ))}
+          </ul>
+          <div class="era-theory-links">
+            <span class="era-theory-label">{zh ? '對應理論原稿：' : 'Linked FSL theory:'}</span>
+            {stage.theory_links.map((link) => (
+              <a href={hrefFor('papers/' + link.id, lang)}>
+                {zh ? link.label.zh : link.label.en} →
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .era-chronicle {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.25rem;
+    border-bottom: 2px solid var(--line-strong);
+  }
+  .era-masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 1.25rem;
+  }
+  .era-masthead-copy h2 {
+    margin: 0.35rem 0 0.7rem;
+    font-family: var(--serif);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    line-height: 1.22;
+    color: var(--navy);
+  }
+  .era-lead {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.72;
+    font-size: 0.96rem;
+  }
+  .era-anchor-plate {
+    background: var(--plate-bg);
+    color: var(--plate-ink);
+    border: 1px solid var(--plate-line);
+    border-top: 3px solid var(--plate-accent);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+  }
+  .era-plate-kicker {
+    margin: 0 0 0.65rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--plate-accent);
+    font-weight: 600;
+  }
+  .era-plate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+    margin: 0;
+  }
+  .era-plate-grid dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--plate-muted);
+    margin-bottom: 0.15rem;
+  }
+  .era-plate-grid dd {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--plate-ink);
+    line-height: 1.35;
+  }
+  .era-plate-grid code {
+    font-family: var(--mono);
+    color: var(--plate-ink);
+    background: transparent;
+    padding: 0;
+  }
+  .era-boundary-callout {
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1rem;
+    background: var(--paper-deep);
+    border-left: 3px solid var(--primary);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .era-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0 0 1.5rem;
+  }
+  .era-metric {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .era-metric--breakthrough {
+    border-top-color: var(--primary);
+  }
+  .era-metric--counterbalance {
+    border-top-style: dashed;
+    border-top-color: var(--accent);
+    background: var(--paper);
+  }
+  .era-metric-label {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .era-metric-value {
+    margin: 0.1rem 0;
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .era-metric-detail {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .era-ladder {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.95rem;
+  }
+  .era-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr);
+    gap: 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+  }
+  .era-stage--observatory_anchor,
+  .era-stage--convergence_wave {
+    border-left-color: var(--primary);
+  }
+  .era-stage--author_hypothesis {
+    border-left-style: dashed;
+    border-left-color: var(--accent);
+    background: var(--paper);
+  }
+  .era-stage-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+    padding-right: 0.8rem;
+    border-right: 1px solid var(--line);
+  }
+  .era-stage-code {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+  }
+  .era-stage-window {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .era-epistemic-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--line);
+    background: var(--paper-deep);
+    color: var(--ink);
+    border-radius: var(--radius);
+  }
+  .era-epistemic--observatory_anchor,
+  .era-epistemic--convergence_wave {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--soft);
+  }
+  .era-epistemic--verification_scrutiny {
+    border-color: var(--line-strong);
+    color: var(--navy);
+  }
+  .era-epistemic--author_hypothesis {
+    border-style: dashed;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .era-stage-body h3 {
+    margin: 0 0 0.45rem;
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    line-height: 1.32;
+    color: var(--navy);
+  }
+  .era-stage-body p {
+    margin: 0 0 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: var(--ink);
+  }
+  .era-markers {
+    margin: 0 0 0.75rem;
+    padding-left: 1.15rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .era-markers li + li {
+    margin-top: 0.25rem;
+  }
+  .era-theory-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    align-items: center;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+  .era-theory-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .era-theory-links a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .era-theory-links a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 960px) {
+    .era-telemetry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .era-masthead,
+    .era-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .era-stage-rail {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding-right: 0;
+      padding-bottom: 0.65rem;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .era-telemetry-grid,
+    .era-plate-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .era-stage {
+      padding: 0.95rem;
+    }
+  }
+</style>

@@ -42,12 +42,18 @@ const ogImage = 'https://asiright.org/og-card.svg';
       </>}
     </>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0b1528" />
+    <meta name="theme-color" content="#17191d" />
     <script is:inline>
       try {
-        var saved = localStorage.getItem('asiright_theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.dataset.theme = saved;
+        var savedTheme = localStorage.getItem('asiright_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+        var savedPalette = localStorage.getItem('asiright_palette');
+        if (savedPalette === 'vermilion' || savedPalette === 'prussian' || savedPalette === 'viridian') {
+          document.documentElement.dataset.palette = savedPalette;
+        } else {
+          document.documentElement.dataset.palette = 'vermilion';
         }
       } catch (e) {}
     </script>

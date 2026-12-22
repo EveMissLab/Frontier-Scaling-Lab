@@ -9,7 +9,7 @@ const paperRoute = slug.startsWith('papers/') ? routeFor(slug) : null;
 <header class="site-header">
   <div class="container-site header-inner">
     <a class="brand" href={hrefFor('', lang)}>
-      <img src="/favicon.svg" alt="" width="30" height="30" />
+      <img src="/favicon.svg" alt="" width="28" height="28" />
       <span>ASIRight<span class="brand-dot">.org</span></span>
     </a>
     <nav class="nav" aria-label={t.nav}>
@@ -23,12 +23,41 @@ const paperRoute = slug.startsWith('papers/') ? routeFor(slug) : null;
       ))}
     </nav>
     <div class="header-tools">
+      <div class="palette-switcher" role="group" aria-label={zh ? '預覽三套視覺配色方向（A / B / C）' : 'Compare visual palettes (A / B / C)'}>
+        <button
+          type="button"
+          class="palette-btn"
+          data-set-palette="vermilion"
+          aria-pressed="true"
+          title={zh ? '方向 A：暖礦石專著紙 × 觀測朱紅' : 'Direction A: Archival Monograph & Signal Vermilion'}
+        >
+          <span class="palette-swatch swatch-a" aria-hidden="true"></span>A
+        </button>
+        <button
+          type="button"
+          class="palette-btn"
+          data-set-palette="prussian"
+          aria-pressed="false"
+          title={zh ? '方向 B：瑞士冷石白 × 普魯士深藍 × 黃銅刻度' : 'Direction B: Swiss Observatory & Brass'}
+        >
+          <span class="palette-swatch swatch-b" aria-hidden="true"></span>B
+        </button>
+        <button
+          type="button"
+          class="palette-btn"
+          data-set-palette="viridian"
+          aria-pressed="false"
+          title={zh ? '方向 C：純粹墨白社論 × 礦綠校準' : 'Direction C: Editorial Ink & Viridian'}
+        >
+          <span class="palette-swatch swatch-c" aria-hidden="true"></span>C
+        </button>
+      </div>
       <button
         type="button"
         class="theme-toggle"
         id="themeToggleBtn"
-        aria-label={zh ? '切換明亮／深空暗黑主題' : 'Toggle light / dark observatory theme'}
-        title={zh ? '切換明亮／深空暗黑主題' : 'Toggle light / dark theme'}
+        aria-label={zh ? '切換淺色／深色模式' : 'Toggle light / dark mode'}
+        title={zh ? '切換淺色／深色模式' : 'Toggle light / dark mode'}
       >
         <span class="theme-icon-sun" aria-hidden="true">☀</span>
         <span class="theme-icon-moon" aria-hidden="true">☾</span>
@@ -55,12 +84,29 @@ const paperRoute = slug.startsWith('papers/') ? routeFor(slug) : null;
   </div>
 </header>
 <script>
-  const btn = document.getElementById('themeToggleBtn');
-  if (btn) {
-    btn.addEventListener('click', () => {
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('asiright_theme', next); } catch {}
+    });
+  }
+
+  const paletteBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-set-palette]')];
+  function syncPaletteUi(active: string) {
+    for (const b of paletteBtns) {
+      b.setAttribute('aria-pressed', String(b.dataset.setPalette === active));
+    }
+  }
+  const initialPalette = document.documentElement.dataset.palette || 'vermilion';
+  syncPaletteUi(initialPalette);
+  for (const b of paletteBtns) {
+    b.addEventListener('click', () => {
+      const next = b.dataset.setPalette || 'vermilion';
+      document.documentElement.dataset.palette = next;
+      syncPaletteUi(next);
+      try { localStorage.setItem('asiright_palette', next); } catch {}
     });
   }
 </script>

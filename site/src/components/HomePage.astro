@@ -2,6 +2,7 @@
 import { catalog, hrefFor, pick, ui } from '../lib/site.mjs';
 import { featuredPapers, libraryManifest, seriesList } from '../lib/reader-catalog.mjs';
 import { translationFor } from '../lib/translation-catalog.mjs';
+import { publicationFor } from '../lib/publication-standards.mjs';
 import DomainCards from './DomainCards.astro';
 import NewsCards from './NewsCards.astro';
 
@@ -9,6 +10,11 @@ const { lang, route } = Astro.props;
 const t = ui[lang];
 const zh = lang === 'zh';
 const c = libraryManifest.counts;
+
+const leadPaper = featuredPapers[0];
+const sidePapers = featuredPapers.slice(1);
+const leadTr = leadPaper ? translationFor(leadPaper) : null;
+const leadPub = leadPaper ? publicationFor(leadPaper.id) : null;
 
 const telemetry = [
   { value: String(c.papers), label: zh ? '篇公開研究論文' : 'Open manuscripts' },
@@ -21,9 +27,11 @@ const telemetry = [
 ---
 <section class="hero asi-hero">
   <div class="container-site hero-grid">
-    <div class="hero-copy" data-hero>
-      <p class="kicker">EVEMISSLAB · {pick(route.kicker, lang)}</p>
-      <div><span class="status status-accent">{t.preview}</span></div>
+    <div class="hero-copy">
+      <div class="hero-eyebrow-row">
+        <p class="kicker">EVEMISSLAB · {pick(route.kicker, lang)}</p>
+        <span class="status status-accent">{t.preview}</span>
+      </div>
       <h1>{pick(route.title, lang)}</h1>
       <p class="lead">{pick(route.description, lang)}</p>
       <p>{pick(route.body, lang)}</p>
@@ -33,11 +41,28 @@ const telemetry = [
         <a class="btn" href={hrefFor('search', lang)}>{zh ? '全文搜尋' : 'Search library'}</a>
       </div>
     </div>
+
     <div class="asi-telemetry" aria-label={t.meta}>
       <div class="asi-telemetry-head">
-        <span>{t.meta}</span>
+        <span>{zh ? '觀測校準銘牌 · CORPUS INDEX' : 'CALIBRATION PLATE · CORPUS INDEX'}</span>
         <a href="/papers/index.json">/papers/index.json</a>
       </div>
+      <svg class="asi-plate-svg" viewBox="0 0 360 46" fill="none" aria-hidden="true">
+        <line x1="0" y1="36" x2="360" y2="36" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+        <line x1="0" y1="12" x2="360" y2="12" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 4" />
+        <path d="M0 34 C 55 33, 95 29, 145 22 C 195 15, 240 16, 290 9 C 318 6, 342 5, 360 4" stroke="var(--plate-accent)" stroke-width="1.5" />
+        <path d="M0 36 C 70 35, 130 33, 190 29 C 248 25, 305 22, 360 20" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+        <circle cx="145" cy="22" r="2.5" fill="var(--plate-accent)" />
+        <circle cx="290" cy="9" r="2.5" fill="var(--plate-accent)" />
+        <g stroke="currentColor" stroke-opacity="0.35" stroke-width="1">
+          <line x1="36" y1="33" x2="36" y2="39" />
+          <line x1="90" y1="33" x2="90" y2="39" />
+          <line x1="145" y1="33" x2="145" y2="39" />
+          <line x1="200" y1="33" x2="200" y2="39" />
+          <line x1="255" y1="33" x2="255" y2="39" />
+          <line x1="310" y1="33" x2="310" y2="39" />
+        </g>
+      </svg>
       <div class="asi-telemetry-grid">
         {telemetry.map(item => (
           <div class="asi-stat-cell">
@@ -47,7 +72,7 @@ const telemetry = [
         ))}
       </div>
       <div class="asi-telemetry-foot">
-        <span>{zh ? '來源倉庫' : 'Pinned source'}: <code>Frontier-Scaling-Lab@{libraryManifest.source_commit.slice(0, 7)}</code></span>
+        <span>{zh ? '來源鎖定' : 'Pinned'}: <code>FSL@{libraryManifest.source_commit.slice(0, 7)}</code> · EML-PS v0.12</span>
         <a href="/ai/manifest.json">/ai/manifest.json</a>
       </div>
     </div>
@@ -58,52 +83,76 @@ const telemetry = [
   <section class="section" id="featured-theories">
     <div class="section-title section-head-row">
       <div>
-        <p class="kicker">01 / {zh ? '精選必讀理論' : 'FLAGSHIP THEORIES'}</p>
+        <p class="kicker">01 / {zh ? '精選必讀專著' : 'FLAGSHIP ANTHOLOGY'}</p>
         <h2>{zh ? '核心理論大作與閱讀起點' : 'Featured manuscripts & entry points'}</h2>
-        <p>{zh ? '精選六篇橫跨 ASI 存在論、遞迴智能統一理論、全域光譜公設、AI 供應商悖論與反身性觀測的代表作，點擊即可閱讀完整正文與公式。' : 'Six flagship entry points spanning ASI ontology, unified recursive intelligence, global-spectrum foundations, the AI supplier paradox, and reflexive autonomy.'}</p>
+        <p>{zh ? '精選六篇橫跨 ASI 存在論、遞迴智能統一理論、全域光譜公設、AI 供應商悖論與反身性觀測的代表作，點擊即可進入專著閱讀室。' : 'Six flagship entry points spanning ASI ontology, unified recursive intelligence, global-spectrum foundations, the AI supplier paradox, and reflexive autonomy.'}</p>
       </div>
-      <a class="btn" href={hrefFor('research', lang)}>{zh ? '查看全部 131 篇 →' : 'View all 131 papers →'}</a>
+      <a class="btn" href={hrefFor('research', lang)}>{zh ? '進入 131 篇名錄 →' : 'Open 131-paper index →'}</a>
     </div>
-    <div class="card-grid">
-      {featuredPapers.map(p => {
-        const tr = translationFor(p);
-        const hasEn = tr?.preview_eligible === true;
-        return (
-          <a class="research-card flagship-card" href={hrefFor('papers/' + p.id, lang)}>
-            <div class="card-meta-row">
-              <span class="badge-series">{p.series}</span>
-              <span class="card-date">{p.version} · {p.date}</span>
-            </div>
-            <h3>{zh ? p.original_title : (hasEn ? tr.record.title : p.navigation_title_en)}</h3>
-            <p class="card-excerpt">{zh ? (p.excerpt_zh || p.source_status) : (p.executive_summary_en || p.status_en)}</p>
-            <div class="card-foot-row">
-              <span class="status">{zh ? '繁中原稿' : (hasEn ? 'EN Draft + ZH' : 'ZH Original · EN Nav')}</span>
-              <span class="card-math">{p.math_count} {zh ? '公式' : 'eqs'} · {p.headings_count} {zh ? '章節' : 'secs'}</span>
-            </div>
-          </a>
-        );
-      })}
-    </div>
+
+    {leadPaper && (
+      <div class="anthology-grid">
+        <a class="anthology-lead" href={hrefFor('papers/' + leadPaper.id, lang)}>
+          <div class="card-meta-row">
+            <span class="badge-series">{leadPaper.series}</span>
+            <span class="card-date">{leadPaper.version} · {leadPaper.date}</span>
+          </div>
+          <p class="kicker">{zh ? '領銜代表作 · LEAD MONOGRAPH' : 'LEAD MONOGRAPH'}</p>
+          <h3>{zh ? leadPaper.original_title : (leadTr?.preview_eligible ? leadTr.record.title : leadPaper.navigation_title_en)}</h3>
+          <p>{zh ? (leadPaper.excerpt_zh || leadPaper.source_status) : (leadPaper.executive_summary_en || leadPaper.status_en)}</p>
+          <div class="card-foot-row" style="margin-top:auto">
+            <span class="status">{zh ? '證據位階 ' : 'Tier '}{leadPub?.review_axes.evidence_tiers.join('/')} · {zh ? '中 + 英初稿' : 'EN Draft + ZH'}</span>
+            <span class="card-math">{leadPaper.math_count} {zh ? '公式' : 'eqs'} · {leadPaper.headings_count} {zh ? '章節' : 'secs'}</span>
+          </div>
+        </a>
+
+        <div class="anthology-list">
+          {sidePapers.map(p => {
+            const tr = translationFor(p);
+            const hasEn = tr?.preview_eligible === true;
+            const pub = publicationFor(p.id);
+            return (
+              <a class="anthology-row" href={hrefFor('papers/' + p.id, lang)}>
+                <div>
+                  <div class="anthology-meta" style="margin-bottom:.25rem">
+                    <span class="badge-series">{p.series}</span>
+                    <span>{p.version} · {p.date}</span>
+                    <span>{zh ? '位階 ' : 'Tier '}{pub.review_axes.evidence_tiers.join('/')}</span>
+                  </div>
+                  <h3>{zh ? p.original_title : (hasEn ? tr.record.title : p.navigation_title_en)}</h3>
+                </div>
+                <span class="card-math">{p.math_count} {zh ? '公式' : 'eqs'} →</span>
+                <p>{zh ? (p.excerpt_zh || p.source_status) : (p.executive_summary_en || p.status_en)}</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    )}
   </section>
 
   <section class="section" id="theory-series">
     <div class="section-title">
-      <p class="kicker">02 / {zh ? '八大理論體系' : 'EIGHT RESEARCH SERIES'}</p>
-      <h2>{zh ? 'Frontier Scaling Lab 完整理論圖書館' : 'Complete Frontier Scaling Lab theory archive'}</h2>
-      <p>{zh ? '點選任一系列，直接檢視該系列全部公開原稿、章節與原生 MathML 公式。' : 'Select any series below to filter the full open research library.'}</p>
+      <p class="kicker">02 / {zh ? '八大理論體系目錄' : 'EIGHT FORMAL RESEARCH SERIES'}</p>
+      <h2>{zh ? 'Frontier Scaling Lab 完整理論帳本' : 'Complete Frontier Scaling Lab theory ledger'}</h2>
+      <p>{zh ? '全館八大形式化研究系列按建築式名錄排布，點選任一列直達該系列全部原稿與英文草稿。' : 'All eight formal research series arranged as a scannable archival ledger. Select any row to jump directly to its manuscripts.'}</p>
     </div>
-    <div class="series-grid">
+
+    <div class="series-ledger">
+      <div class="series-ledger-head" aria-hidden="true">
+        <span>{zh ? '系列代碼' : 'Series'}</span>
+        <span>{zh ? '研究主軸' : 'Focus'}</span>
+        <span>{zh ? '涵蓋範圍與核心命題' : 'Scope & Core Theses'}</span>
+        <span style="text-align:right">{zh ? '收錄規模' : 'Corpus'}</span>
+      </div>
       {seriesList.map(s => (
-        <a class="research-card series-card" href={hrefFor('research', lang) + '#' + s.id}>
-          <div class="card-meta-row">
-            <span class="badge-series">{s.series}</span>
-            <span class="series-count">{s.count} {zh ? '篇論文' : 'papers'}</span>
-          </div>
-          <h3>{zh ? s.short.zh : s.short.en}</h3>
-          <p>{zh ? s.description.zh : s.description.en}</p>
-          <div class="card-foot-row">
-            <span class="status">{s.total_math.toLocaleString('en-US')} {zh ? '條公式' : 'formulas'}</span>
-            <span class="card-link-hint">{zh ? '瀏覽系列 →' : 'Browse series →'}</span>
+        <a class="series-ledger-row" href={hrefFor('research', lang) + '#' + s.id}>
+          <div><span class="badge-series">{s.series}</span></div>
+          <div class="series-ledger-title">{zh ? s.short.zh : s.short.en}</div>
+          <div class="series-ledger-desc">{zh ? s.description.zh : s.description.en}</div>
+          <div class="series-ledger-metrics">
+            <strong>{s.count} {zh ? '篇論文' : 'papers'}</strong>
+            <span>{s.total_math.toLocaleString('en-US')} {zh ? '條公式' : 'formulas'}</span>
           </div>
         </a>
       ))}
@@ -118,11 +167,14 @@ const telemetry = [
     </div>
     <DomainCards lang={lang} linked={true} />
   </section>
+</div>
 
-  <section class="section">
+<section class="section-band" id="observatory-threshold">
+  <div class="container-site">
     <div class="section-title">
-      <p class="kicker">04 / {zh ? '前沿觀測站與可重現證據' : 'OBSERVATORY & REPRODUCIBLE EVIDENCE'}</p>
+      <p class="kicker">04 / {zh ? '前沿觀測站與可重現證據邊界' : 'OBSERVATORY & EMPIRICAL BOUNDARIES'}</p>
       <h2>{t.observatory}</h2>
+      <p>{zh ? '此區獨立於上方形式化理論庫，專注於可重算指標定義、缺值覆蓋率與附來源截止日的歷史觀測事件。' : 'Separated from theoretical monographs above, this observatory tracks auditable indicator definitions, missingness coverage, and dated source-bound events.'}</p>
     </div>
     <div class="card-grid">
       <a class="research-card" href={hrefFor('observatory', lang)}>
@@ -141,8 +193,10 @@ const telemetry = [
         <p>{zh ? '回溯 49 筆已收錄事件，明確區分事件日、發布日與收錄截止日。' : 'Trace 49 dated repository events separating event dates, publication dates, and capture cutoffs.'}</p>
       </a>
     </div>
-  </section>
+  </div>
+</section>
 
+<div class="container-site">
   <section class="section">
     <div class="section-title section-head-row">
       <div>
@@ -162,10 +216,3 @@ const telemetry = [
     </div>
   </section>
 </div>
-<script>
-  import gsap from 'gsap';
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const hero = document.querySelector('[data-hero]');
-    if (hero) gsap.from(hero, { y: 8, duration: 0.45, ease: 'power2.out', clearProps: 'transform' });
-  }
-</script>

@@ -2,6 +2,7 @@
 import { catalog, hrefFor, pick } from '../lib/site.mjs';
 import { papers, seriesList } from '../lib/reader-catalog.mjs';
 import { translationFor } from '../lib/translation-catalog.mjs';
+import { publicationFor } from '../lib/publication-standards.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -12,31 +13,33 @@ const papersBySeries = seriesList.map(s => ({
 }));
 
 const t = zh ? {
-  kicker: 'P6 / FULL RESEARCH LIBRARY',
+  kicker: 'P6 / FULL RESEARCH LIBRARY · EML-PS INDEX',
   title: '完整研究與理論圖書館（131 篇）',
-  sub: '點選上方系列標籤、研究領域或輸入關鍵字即時篩選；每一篇皆可直接在站內閱讀完整正文、公式與下載原稿。',
+  sub: '預設以高密度學術名錄排列，一頁即可快速掃描系列、題名、公式量與 EML-PS 證據位階；也可隨時切換為摘要卡片視圖。',
   allSeries: '全部系列',
   allDomains: '全部領域',
-  filterPlaceholder: '輸入關鍵字快速過濾（例：奇點、神諭、供應商悖論、RSI、表徵場、泡沫）…',
+  filterPlaceholder: '輸入關鍵字快速過濾（例：奇點、神諭、供應商悖論、FCRTGIH、RSI、表徵場、泡沫）…',
   showing: '目前顯示',
   unit: '篇論文',
   reset: '重設篩選',
+  viewLedger: '名錄',
+  viewCards: '卡片',
   empty: '沒有符合目前篩選條件的論文，請清除篩選條件。',
   read: '閱讀全文',
-  download: '原稿 .md',
 } : {
-  kicker: 'P6 / FULL RESEARCH LIBRARY',
+  kicker: 'P6 / FULL RESEARCH LIBRARY · EML-PS INDEX',
   title: 'Complete Research & Theory Library (131 Papers)',
-  sub: 'Filter instantaneously by theory series, conceptual domain, or keyword. Every manuscript opens directly in the MathML reader with verbatim Markdown download.',
+  sub: 'Arranged by default as a high-density scholarly ledger for rapid scanning across series, formulas, and EML-PS evidence tiers; switch to card summaries anytime.',
   allSeries: 'All series',
   allDomains: 'All domains',
-  filterPlaceholder: 'Filter by keyword (e.g. singularity, supplier paradox, RSI, representation, bubble)…',
+  filterPlaceholder: 'Filter by keyword (e.g. singularity, supplier paradox, FCRTGIH, RSI, representation, bubble)…',
   showing: 'Showing',
   unit: 'papers',
   reset: 'Reset',
+  viewLedger: 'Ledger',
+  viewCards: 'Cards',
   empty: 'No manuscripts match the current filters.',
-  read: 'Read paper',
-  download: 'Source .md',
+  read: 'Read',
 };
 ---
 <section class="section" id="reader-previews">
@@ -73,6 +76,10 @@ const t = zh ? {
           <option value={d.id}>{pick(d.title, lang)}</option>
         ))}
       </select>
+      <div class="view-switcher" role="group" aria-label={zh ? '切換檢視模式' : 'Toggle view mode'}>
+        <button type="button" class="view-btn" data-view-set="ledger" aria-pressed="true">{t.viewLedger}</button>
+        <button type="button" class="view-btn" data-view-set="cards" aria-pressed="false">{t.viewCards}</button>
+      </div>
       <button type="button" id="library-reset" class="btn">{t.reset}</button>
     </div>
     <p class="library-count" id="library-count" aria-live="polite">
@@ -87,16 +94,18 @@ const t = zh ? {
       <div class="library-series-group" id={group.id} data-series-group={group.series}>
         <div class="series-group-header">
           <div>
-            <p class="kicker">{group.series} · {group.count} {zh ? '篇論文' : 'MANUSCRIPTS'}</p>
+            <p class="kicker">{group.series} · {group.count} {zh ? '篇論文' : 'MANUSCRIPTS'} · {group.total_math.toLocaleString('en-US')} {zh ? '公式' : 'FORMULAS'}</p>
             <h3>{zh ? group.name.zh : group.name.en}</h3>
             <p class="muted-line">{zh ? group.description.zh : group.description.en}</p>
           </div>
         </div>
-        <div class="library-paper-grid">
+        <div class="library-paper-grid" data-view-mode="ledger">
           {group.items.map(p => {
             const tr = translationFor(p);
             const hasEn = tr?.preview_eligible === true;
-            const searchBlob = `${p.id} ${p.series} ${p.domain} ${p.original_title} ${p.navigation_title_en} ${p.excerpt_zh} ${p.version}`.toLowerCase();
+            const pub = publicationFor(p.id);
+            const tierLabel = pub.review_axes.evidence_tiers.join('/');
+            const searchBlob = `${p.id} ${p.series} ${p.domain} ${p.original_title} ${p.navigation_title_en} ${p.excerpt_zh} ${p.version} ${tierLabel}`.toLowerCase();
             return (
               <article
                 class="research-card paper-item-card"
@@ -119,6 +128,7 @@ const t = zh ? {
                 <div class="card-foot-row">
                   <div class="card-badges">
                     <span class="status">{zh ? (hasEn ? '中 + 英初稿' : '繁中原稿') : (hasEn ? 'EN Draft' : 'ZH Original')}</span>
+                    <span class="status">{zh ? `位階 ${tierLabel}` : `Tier ${tierLabel}`}</span>
                     <span class="card-math">{p.math_count} {zh ? '公式' : 'eqs'} · {(p.bytes / 1024).toFixed(1)} KB</span>
                   </div>
                   <div class="card-inline-links">
@@ -149,8 +159,25 @@ const t = zh ? {
     const countNum = document.getElementById('library-visible-num');
     const emptyEl = document.getElementById('library-empty');
     const pills = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-filter-series]')];
+    const viewBtns = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-view-set]')];
+    const grids = [...document.querySelectorAll<HTMLElement>('.library-paper-grid')];
     const groups = [...document.querySelectorAll<HTMLElement>('[data-series-group]')];
     const cards = [...document.querySelectorAll<HTMLElement>('[data-paper-card]')];
+
+    function setView(mode: string) {
+      for (const g of grids) g.dataset.viewMode = mode;
+      for (const b of viewBtns) b.setAttribute('aria-pressed', String(b.dataset.viewSet === mode));
+      try { localStorage.setItem('asiright_library_view', mode); } catch {}
+    }
+
+    try {
+      const savedView = localStorage.getItem('asiright_library_view');
+      if (savedView === 'cards' || savedView === 'ledger') setView(savedView);
+    } catch {}
+
+    for (const b of viewBtns) {
+      b.addEventListener('click', () => setView(b.dataset.viewSet || 'ledger'));
+    }
 
     function applyFilter() {
       const q = (queryEl?.value || '').trim().toLowerCase();
@@ -196,7 +223,6 @@ const t = zh ? {
       setSeries('');
     });
 
-    // Domain cards on the same page can filter directly
     for (const dCard of document.querySelectorAll<HTMLElement>('[data-pick-domain]')) {
       dCard.addEventListener('click', () => {
         const dom = dCard.dataset.pickDomain || '';
@@ -205,7 +231,6 @@ const t = zh ? {
       });
     }
 
-    // Respect incoming hash like #series-dcq-oriit or #ontology
     function syncFromHash() {
       const h = location.hash.replace(/^#/, '');
       if (!h) return;
